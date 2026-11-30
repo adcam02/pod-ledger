@@ -1072,6 +1072,80 @@ select.in.first-pick { max-width: 20rem; }
 .gt-pill-go { padding: 7px 13px; border-radius: 999px; background: var(--grad-sm, var(--mythic)); color: #fff; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .is-running .gt-dot, .just-filled { animation: none; } }
 
+/* ---------- Rules nights ---------- */
+.rn-next {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; margin-bottom: 20px;
+  padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
+}
+@media (max-width: 560px) { .rn-next { grid-template-columns: auto minmax(0, 1fr); } .rn-jump { grid-column: 1 / -1; justify-self: start; } }
+.rn-cal { display: grid; width: 66px; border-radius: 12px; overflow: hidden; text-align: center; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.rn-cal-m { padding: 3px 0; background: var(--grad-sm, var(--mythic)); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.rn-cal-d { padding-top: 3px; font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.1; }
+.rn-cal-w { padding-bottom: 6px; color: var(--muted); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.rn-next-body { display: grid; gap: 2px; min-width: 0; }
+.rn-kicker { margin: 0; color: var(--mythic); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.rn-next-title { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.15; }
+.rn-next-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 0 0; color: var(--ink-2); font-weight: 600; }
+.rn-tag { padding: 1px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-size: 12.5px; font-weight: 700; }
+.rn-tag.rn-soon { background: var(--mythic-soft); border-color: transparent; color: var(--ink); }
+.rn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.rn-rules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 760px) {
+  .rn-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "score budget" "combos budget" "sol budget"; align-items: start; }
+  .rn-score { grid-area: score; } .rn-budget { grid-area: budget; } .rn-combos { grid-area: combos; } .rn-sol { grid-area: sol; }
+}
+.rn-rule { min-width: 0; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.rn-rule h4, #h-rn-theme { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.rn-rule h4 { font-size: 18px; }
+.rn-ico { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--mythic-soft); color: var(--ink); }
+.rn-ico .icon { width: 19px; height: 19px; }
+.rn-rule p { margin: 0 0 6px; }
+.rn-rule ul { display: grid; gap: 5px; margin: 0; padding-left: 20px; }
+.rn-rule .rn-why { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+.rn-why b { color: var(--ink-2); }
+.rn-fig { margin: 12px 0 0; }
+.rn-fig a { display: block; }
+.rn-fig img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.rn-fig figcaption { margin-top: 6px; color: var(--muted); font-size: 13.5px; }
+#rnTheme { scroll-margin-top: 72px; }
+#h-rn-theme { margin: 2px 0 0; }
+.rn-theme { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 28px; }
+@media (min-width: 760px) { .rn-theme { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.rn-lead { margin: 0 0 10px; font-size: 17px; }
+.rn-pair { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rn-pair li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-size: 17px; }
+.rn-pair li > span:last-child { display: grid; gap: 1px; }
+.rn-num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--grad-sm, var(--mythic)); color: #fff; font-weight: 800; }
+.rn-note { color: var(--muted); font-size: 14.5px; }
+.rn-search h4 { margin: 0 0 6px; font-size: 16px; }
+.rn-search p { margin: 0 0 10px; color: var(--ink-2); }
+.rn-search code, .rn-query code { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); font-size: .92em; white-space: nowrap; }
+.rn-queries { display: grid; gap: 8px; }
+.rn-query {
+  display: grid; justify-items: start; gap: 6px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.rn-query:hover { border-color: var(--ink-2); }
+.rn-query span { color: var(--muted); font-size: 14px; font-weight: 600; }
+.rn-query span::after { content: " ↗"; }
+.rn-ideas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 900px) { .rn-ideas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rn-idea { min-width: 0; padding: 12px 14px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.rn-idea h4 { margin: 0 0 10px; font-size: 17px; }
+.rn-cards { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 8px; }
+.rn-plus { align-self: center; font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--muted); }
+.rn-card { display: grid; gap: 6px; color: var(--ink); text-decoration: none; }
+.rn-card .rc-img { display: block; }
+.rn-card .rc-fallback { font-size: 13px; padding: 10px; }
+.rn-card .rc-big { font-size: 28px; }
+.rn-card-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.rn-card:hover .rn-card-name { text-decoration: underline; }
+[data-look="arcade"] :is(.rn-next) {
+  background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  border-color: var(--glass-line); border-radius: 18px; box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow);
+}
+[data-look="arcade"] :is(.rn-rule, .rn-idea, .rn-pair li) { background: var(--glass-hi); border-color: var(--glass-line); border-radius: 14px; }
+
 /* ---------- Phones: the sections in a bar along the bottom (wider screens keep the tabs at the top) ---------- */
 .botnav { display: none; }
 .theme-btn-top { display: none; }
@@ -1079,7 +1153,7 @@ select.in.first-pick { max-width: 20rem; }
   .tabbar { display: none; }
   .theme-btn-top { display: inline-flex; margin-left: auto; align-self: flex-start; }
   .botnav {
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end;
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
     background: color-mix(in oklab, var(--bg) 86%, transparent);
@@ -1095,7 +1169,7 @@ select.in.first-pick { max-width: 20rem; }
 }
 .bn-item {
   appearance: none; display: grid; justify-items: center; gap: 2px; min-height: 54px; padding: 7px 0 5px; border: 0; background: none; cursor: pointer;
-  color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+  color: var(--muted); font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0; white-space: nowrap;
 }
 .bn-item .icon { width: 23px; height: 23px; }
 .bn-item[aria-current="page"] { color: var(--ink); }
@@ -1350,6 +1424,7 @@ select.in.first-pick { max-width: 20rem; }
       <button type="button" class="tab" data-go="stats" aria-current="false">Stats</button>
       <button type="button" class="tab" data-go="tables" aria-current="false"><span class="lbl-long">Group generator</span><span class="lbl-short">Groups</span></button>
       <button type="button" class="tab" data-go="discover" aria-current="false">Discover</button>
+      <button type="button" class="tab" data-go="rules" aria-current="false"><span class="lbl-long">Rules nights</span><span class="lbl-short">Rules</span></button>
     </div>
     <div class="tabbar-end">
       <button type="button" class="theme-btn" id="themeBtn"></button>
@@ -1359,14 +1434,15 @@ select.in.first-pick { max-width: 20rem; }
     </div>
   </div>
 </nav>
-<!-- On phones the sections sit in a bar along the bottom, with a big + to log a game; wider screens use the tabs above. -->
+<!-- On phones the sections sit in a bar along the bottom, with a big + in the middle to log a game; wider screens use the tabs above. -->
 <nav class="botnav" id="botnav" aria-label="Ledger sections">
   <button type="button" class="bn-item" data-go="standings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.9 3.9M16 6h2.5a2.5 2.5 0 0 1-2.9 3.9"/><path d="M12 13v4M9 20h6M10 17h4"/></svg><span>Standings</span></button>
   <button type="button" class="bn-item" data-go="games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="11" height="13" rx="2"/><path d="M9 4h9a2 2 0 0 1 2 2v11"/></svg><span>Games</span></button>
-  <button type="button" class="bn-log" data-go="log" aria-label="Log a game"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" class="bn-item" data-go="stats"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V6M17 16V9"/></svg><span>Stats</span></button>
+  <button type="button" class="bn-log" data-go="log" aria-label="Log a game"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" class="bn-item" data-go="tables" aria-label="Group generator"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="10" r="2.5"/><path d="M15.6 14.6a4.4 4.4 0 0 1 5.4 4.3"/></svg><span>Groups</span></button>
   <button type="button" class="bn-item" data-go="discover"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z"/></svg><span>Discover</span></button>
+  <button type="button" class="bn-item" data-go="rules" aria-label="Rules nights"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5v-14Z"/><path d="M5 19.5A2.5 2.5 0 0 0 7.5 22H19v-5"/><path d="M9 7.5h6M9 11h4"/></svg><span>Rules</span></button>
 </nav>
 
 <div class="wrap"><div class="banner" id="banner" hidden></div></div>
@@ -1647,6 +1723,102 @@ select.in.first-pick { max-width: 20rem; }
     </div>
   </section>
 
+  <section class="view" id="view-rules" aria-labelledby="h-rules" hidden>
+    <!-- Rules nights. Everything here is written out by hand: for each new event, change the date (in the box at the top,
+         its data-rn-countdown and the theme's subtitle), the theme and the ideas, and add it to What's new. -->
+    <div class="section-head"><div><h2 id="h-rules">Rules nights</h2><p class="count">Our custom rules nights: the rules that always apply, the next event’s theme and some ideas to get you building.</p></div></div>
+    <div class="rn-next">
+      <div class="rn-cal" aria-hidden="true"><span class="rn-cal-m">Jan</span><span class="rn-cal-d">10</span><span class="rn-cal-w">Sun</span></div>
+      <div class="rn-next-body">
+        <p class="rn-kicker">Next rules night</p>
+        <p class="rn-next-title">Arthur and his sword</p>
+        <p class="rn-next-when">Sunday 10 January 2027, 4pm to 10pm <span class="rn-tag">Pencilled in, flexible</span> <span class="rn-tag rn-soon" data-rn-countdown="2027-01-10" hidden></span></p>
+      </div>
+      <button type="button" class="btn btn-quiet rn-jump" data-rn-jump="rnTheme">See the theme</button>
+    </div>
+    <div class="rn-grid">
+      <section class="panel" aria-labelledby="h-rn-standing">
+        <div class="chart-head"><div><h3 id="h-rn-standing">Standing rules</h3><p class="chart-sub">These apply at every rules night</p></div></div>
+        <div class="rn-rules">
+          <article class="rn-rule rn-score" aria-labelledby="h-rn-score">
+            <h4 id="h-rn-score"><span class="rn-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.9 3.9M16 6h2.5a2.5 2.5 0 0 1-2.9 3.9"/><path d="M12 13v4M9 20h6M10 17h4"/></svg></span>Scoring</h4>
+            <ul>
+              <li>Games of 3 or 4 players, with a <b>1.5 hour timer</b>.</li>
+              <li>At the end of the game the <b>winner gets 1 point</b>.</li>
+              <li>Each player also <b>gives 1 point to their favourite deck</b> at the table (not their own).</li>
+              <li>If the game <b>goes to time</b>, there are no points for winning, but each player still alive gives a point.</li>
+            </ul>
+            <p class="rn-why"><b>Why:</b> to reward interesting deck building.</p>
+          </article>
+          <article class="rn-rule rn-budget" aria-labelledby="h-rn-budget">
+            <h4 id="h-rn-budget"><span class="rn-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3c-.5-.9-1.5-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2.1 2.8.9 2.8 2.2-1.2 2.1-2.8 2.1c-1.2 0-2.3-.6-2.8-1.5M12 6.3v1.6M12 16.4v1.4"/></svg></span>$100 budget</h4>
+            <ul>
+              <li><b>Your commander and lands:</b> no limit. Have the fanciest lands you want.</li>
+              <li><b>Everything else:</b> $100 max in total, at <b>Card Kingdom</b> prices.</li>
+            </ul>
+            <figure class="rn-fig">
+              <a href="rules-budget.webp" target="_blank" rel="noopener"><img src="rules-budget.webp" width="1280" height="645" loading="lazy" decoding="async"
+                alt="Budget explainer. Commander and lands: $infinity, go crazy (The Gitrog Monster, Forest, Command Tower, Underground Sea). Everything else: $100 max at Card Kingdom (Arcane Signet, Lightning Greaves, Counterspell), with the deck's price sources set to Card Kingdom."></a>
+              <figcaption>Circled: the price sources set to Card Kingdom.</figcaption>
+            </figure>
+            <p class="rn-why"><b>Why:</b> to get you all playing more lands and getting creative with them, and to cut down on the same staples in everyone’s decks.</p>
+          </article>
+          <article class="rn-rule rn-combos" aria-labelledby="h-rn-combos">
+            <h4 id="h-rn-combos"><span class="rn-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-1.8-2.4-3.3-3.6-5-3.6a3.6 3.6 0 0 0 0 7.2c1.7 0 3.2-1.2 5-3.6Zm0 0c1.8 2.4 3.3 3.6 5 3.6a3.6 3.6 0 0 0 0-7.2c-1.7 0-3.2 1.2-5 3.6Z"/></svg></span>Combos</h4>
+            <p>Combos are allowed, but each one must either:</p>
+            <ul>
+              <li>use <b>3 or more cards</b> other than your commander, or</li>
+              <li>add up to <b>12 or more mana value</b> across all the cards involved.</li>
+            </ul>
+            <p class="rn-why"><b>Why:</b> combos are only a problem when they’re cheap and easy to set up. This rewards goofy combos rather than banning them outright.</p>
+          </article>
+          <article class="rn-rule rn-sol" aria-labelledby="h-rn-sol">
+            <h4 id="h-rn-sol"><span class="rn-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.3"/><path d="m6 18 12-12"/></svg></span>No Sol Ring</h4>
+            <p>Leave Sol Ring out of your deck.</p>
+            <p class="rn-why"><b>Why:</b> there are points for winning, so Sol Ring variance shouldn’t decide games. Make your decks consistent, people!</p>
+          </article>
+        </div>
+      </section>
+      <section class="panel rn-theme-panel" id="rnTheme" aria-labelledby="h-rn-theme">
+        <div class="chart-head"><div><p class="rn-kicker">Next event’s rule</p><h3 id="h-rn-theme"><span class="rn-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h2v2L9.5 16.5l-2-2L19 3Z"/><path d="m6 13 5 5M7.5 16.5 4 20"/></svg></span>Arthur and his sword</h3><p class="chart-sub">Sunday 10 January 2027, 4pm to 10pm (pencilled in, and flexible)</p></div></div>
+        <div class="rn-theme">
+          <div>
+            <p class="rn-lead">You get <b>two commanders</b>:</p>
+            <ol class="rn-pair">
+              <li><span class="rn-num" aria-hidden="true">1</span><span><b>Any common creature</b><span class="rn-note">It doesn’t have to be legendary</span></span></li>
+              <li><span class="rn-num" aria-hidden="true">2</span><span><b>Any rare or uncommon equipment</b></span></li>
+            </ol>
+          </div>
+          <div class="rn-search">
+            <h4>Finding them on Scryfall</h4>
+            <p>Search by rarity with <code>rarity:</code>, or <code>r:</code> for short: <code>r:c</code> common, <code>r:u</code> uncommon, <code>r:r</code> rare and <code>r:m</code> mythic. Start with:</p>
+            <div class="rn-queries">
+              <a class="rn-query" href="https://scryfall.com/search?q=t%3Aequipment+%28r%3Ar+or+r%3Au%29" target="_blank" rel="noopener"><code>t:equipment (r:r or r:u)</code><span>Rare and uncommon equipment</span></a>
+              <a class="rn-query" href="https://scryfall.com/search?q=r%3Ac+t%3Acreature" target="_blank" rel="noopener"><code>r:c t:creature</code><span>Common creatures</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="h-rn-ideas">
+        <div class="chart-head"><div><h3 id="h-rn-ideas">Some ideas</h3><p class="chart-sub">Pairs to get you started on Arthur and his sword. Tap a card to see it on Scryfall.</p></div></div>
+        <ul class="rn-ideas">
+          <li class="rn-idea">
+            <h4>Lore-accurate Arthur and his sword</h4>
+            <div class="rn-cards"><span data-rn-card="Eastfarthing Farmer"></span><span class="rn-plus" aria-hidden="true">+</span><span data-rn-card="Excalibur, Sword of Eden"></span></div>
+          </li>
+          <li class="rn-idea">
+            <h4>Go for one-shots</h4>
+            <div class="rn-cards"><span data-rn-card="Viashino Slaughtermaster"></span><span class="rn-plus" aria-hidden="true">+</span><span data-rn-card="Colossus Hammer"></span></div>
+          </li>
+          <li class="rn-idea">
+            <h4>Reliable ramp</h4>
+            <div class="rn-cards"><span data-rn-card="Llanowar Elves"></span><span class="rn-plus" aria-hidden="true">+</span><span data-rn-card="Explorer's Scope"></span></div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
   <section class="view" id="view-player" aria-labelledby="plName" hidden>
     <button type="button" class="link back" id="plBack">← Standings</button>
     <div class="section-head"><div><div class="eyebrow">Player</div><h2 id="plName"></h2><p class="count" id="plSub"></p></div></div>
@@ -1816,11 +1988,11 @@ select.in.first-pick { max-width: 20rem; }
   <div class="cd-body">
     <h2 id="newsTitle">What’s new</h2>
     <ul class="news-list">
+      <li><b>Rules nights</b> (Rules in the bar along the bottom on phones): the standing rules (scoring, the $100 budget, combos and no Sol Ring), the next event’s theme, <b>Arthur and his sword</b>, pencilled in for Sunday 10 January, and some ideas to get you building</li>
       <li><b>A game timer</b> at the top of Log a game: start it when the game begins, stop it at the end and the length fills itself in</li>
       <li><b>Same table again:</b> after saving a game, or with Again on any game, the next one starts with the same players and decks</li>
       <li><b>The colours change:</b> each day the page takes on a different deck that’s doing well, and on game night it’s the latest winner’s. Tap the line under the pod’s name for another.</li>
       <li><b>Commander picks that know how you play:</b> how you win and knock people out, how you go out, the cards that won your games, how each deck does and what wins at your table, matched to thousands of real decks. Open “What these picks are based on” to see it. <b>Save</b> one for more like it, or <b>Not for me</b> for fewer.</li>
-      <li><b>Discover is back</b> (in the bar along the bottom on phones): roll a random commander, take the commander quiz (now on real deck data, with a question on how serious your table is), and tap Save to keep a shortlist</li>
     </ul>
     <div class="cd-actions"><button type="button" class="btn btn-mythic" id="newsDone">Got it</button></div>
   </div>
@@ -1837,8 +2009,8 @@ select.in.first-pick { max-width: 20rem; }
    (made by tools/commanders.py; the tags are explained in THEMES below). */
 const COMMANDER_TSV = /*__COMMANDERS__*/"";
 
-const VIEWS = ["standings", "games", "stats", "tables", "discover", "player", "log"];
-const VIEW_NAMES = { standings: "Standings", games: "Games", stats: "Stats", tables: "Group generator", discover: "Discover" };
+const VIEWS = ["standings", "games", "stats", "tables", "discover", "rules", "player", "log"];
+const VIEW_NAMES = { standings: "Standings", games: "Games", stats: "Stats", tables: "Group generator", discover: "Discover", rules: "Rules nights" };
 /* Where the ledger lives (used when sharing to the group chat), and the Apps Script that keeps the sheet.
    The page sends it requests; the old Apps Script link itself now shows a "we've moved" page. */
 const LEDGER_LINK = "https://adcam02.github.io/pod-ledger/";
@@ -2438,7 +2610,7 @@ function render() {
     $("#loadingMsg").textContent = state.loadError ? "Couldn't load your pod's games. " + state.loadError : "Loading your pod's games…";
     $("#retryBtn").hidden = !state.loadError;
   }
-  const empty = !loading && state.view !== "log" && state.view !== "tables" && state.view !== "discover" && !state.games.length;
+  const empty = !loading && state.view !== "log" && state.view !== "tables" && state.view !== "discover" && state.view !== "rules" && !state.games.length;
   $("#emptyState").hidden = !empty;
   if (empty) {
     $("#emptyState").innerHTML = state.phase === "offline"
@@ -2451,6 +2623,7 @@ function render() {
   if (state.view === "log") { updateLogChrome(); return; }
   if (state.view === "tables") { renderTables(); return; }
   if (state.view === "discover") { renderDiscover(); return; }
+  if (state.view === "rules") { renderRules(); return; }
   const all = currentGames();
   const games = periodGames(all);
   const st = computeStats(games);
@@ -5888,6 +6061,32 @@ function toggleDyslexia() {
   else redraw();
 }
 
+/* ---------- Rules nights ---------- */
+/* The rules, the next event and the ideas are written out in #view-rules; this fills in how long there is to go and the
+   card pictures (from Scryfall, like the rest of the art). */
+function rnCountdown(iso) {
+  const d = parseISO(iso), today = parseISO(todayISO());
+  if (!d) return "";
+  const n = Math.round((d - today) / 864e5);
+  return n < 0 ? "" : n === 0 ? "Today!" : n === 1 ? "Tomorrow" : "In " + n + " days";
+}
+function renderRules() {
+  $$("#view-rules [data-rn-countdown]").forEach((el) => {
+    el.textContent = rnCountdown(el.dataset.rnCountdown);
+    el.hidden = !el.textContent;
+  });
+  $$("#view-rules [data-rn-card]").forEach((el) => {
+    const name = el.dataset.rnCard, k = norm(name), st = cardState(name), ok = typeof st === "object";
+    if (el.firstChild) return; // drawn already: the picture fills itself in when it arrives
+    el.innerHTML = '<a class="rn-card" href="' + esc(scryfall(name)) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="rc-img"><img data-card="' + esc(k) + '" alt="" referrerpolicy="no-referrer"' + (ok ? ' src="' + esc(st.img) + '"' : " hidden") + ">" +
+        '<span class="rc-fallback" data-card-wait="' + esc(k) + '"' + (ok ? " hidden" : "") + ">" +
+          (st === "miss" ? '<span class="rc-big" aria-hidden="true">🃏</span><span>No picture for this one</span>' : '<span class="rc-big" aria-hidden="true">✨</span><span>Fetching the card…</span>') +
+        "</span></span>" +
+      '<span class="rn-card-name">' + esc(name) + "</span></a>";
+  });
+}
+
 /* ---------- navigation ---------- */
 function go(view) {
   if (VIEWS.indexOf(view) < 0) view = "standings";
@@ -6766,6 +6965,8 @@ function bindEvents() {
       toggleStar(star.dataset.star);
       return;
     }
+    const rnJump = t.closest("[data-rn-jump]");
+    if (rnJump) { const el = $("#" + rnJump.dataset.rnJump); if (el) el.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); return; }
     const nfm = t.closest("[data-nfm]");
     if (nfm) { dismissPick(nfm.dataset.nfmFor, nfm.dataset.nfm); return; }
     const nfmBack = t.closest("[data-nfm-reset]");

@@ -30,7 +30,7 @@ Every game is stored as one row in a Google Sheet that you own, so nobody else n
 | `src/cards.json` | For about 6,000 cards that shape decks, the commanders whose decks lean on them most (EDHREC synergy), so the cards named in a player's wins can drive their picks (made by `tools/picks.py`; the build copies it next to the page) |
 | `src/picks.json` | The data behind the commander picks: for each commander, the ones whose real decks are most alike, its EDHREC themes, deck count, signature cards, bracket, first printing, popularity trend and best combo (made by `tools/picks.py`; the build copies it next to the page) |
 | `src/moved.html` | Source for the "We've moved" page the old link shows |
-| `src/site/` | The app icons, the web app manifest and `sw.js` (keeps the page on phones so it opens without signal), copied into `docs/` by the build |
+| `src/site/` | The app icons, the web app manifest, `sw.js` (keeps the page on phones so it opens without signal) and `rules-budget.webp` (the budget explainer on Rules nights), copied into `docs/` by the build |
 | `src/icons/` | Versions of the icon for iPhones and Android; `sh tools/icons.sh` turns them into the PNGs in `src/site/` |
 | `docs/` | The published site (built; don't edit by hand) |
 | `apps-script/Code.gs` | The server: reads and writes the "Games" tab, stores photos, answers the page's requests |
@@ -133,10 +133,18 @@ web apps. Use a personal Google account instead.
   ends with the ledger link, which is the `LEDGER_LINK` constant near the top of the page's script. The build also
   puts that link on the moved page, so change it there if the site ever moves again.
 - **Sections:** Standings (the player standings, the rivalry of the month, then the Commanders list with its player
-  filter and sort), Games, Stats, the Group generator and Discover. On phones they sit in a bar along the bottom
-  (Standings, Games, a big + to log a game, Stats, Groups, Discover); wider screens show them as tabs along the top.
+  filter and sort), Games, Stats, the Group generator, Discover and Rules nights. On phones they sit in a bar along the
+  bottom (Standings, Games, Stats, a big + in the middle to log a game, Groups, Discover, Rules); wider screens show them
+  as tabs along the top.
   Everything counts all time: the period picker was taken out on 27 September 2026 at Adam's request. Old links to
   `#commanders` open Standings.
+- **Rules nights:** added on 30 November 2026 for the pod's custom rules nights, from the organiser's explainer. A
+  box at the top with the next event (date, theme and a countdown), then three panels: **Standing rules** (scoring, the
+  $100 budget with the explainer picture, combos, no Sol Ring), the **next event's rule** (the theme, with links to
+  the Scryfall searches it suggests) and **Some ideas** (pairs of cards, pictures from Scryfall). It's all written out
+  by hand in `#view-rules` in the template, so for each new event change the date (the calendar box, the
+  `data-rn-countdown` date, the line under the box's title and the theme's subtitle), the theme and the ideas
+  (`data-rn-card` takes a card's exact Scryfall name), and add it to What's new. Nothing is stored in the sheet.
 - **Discover:** taken out on 27 September 2026 and brought back on 20 October 2026 at Adam's request. Four panels:
   **Random commander** rolls any commander that can lead a deck, filtered by colours (with "Exactly these colours"),
   theme and popularity, and shows the whole card with a "Rolled before" row; the **Commander quiz** asks six questions
