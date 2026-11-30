@@ -1077,7 +1077,9 @@ select.in.first-pick { max-width: 20rem; }
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; margin-bottom: 20px;
   padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
 }
-@media (max-width: 560px) { .rn-next { grid-template-columns: auto minmax(0, 1fr); } .rn-jump { grid-column: 1 / -1; justify-self: start; } }
+.rn-next-acts { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.rn-next-acts .icon, #rnScores .panel-actions .icon { width: 18px; height: 18px; }
+@media (max-width: 560px) { .rn-next { grid-template-columns: auto minmax(0, 1fr); } .rn-next-acts { grid-column: 1 / -1; } }
 .rn-cal { display: grid; width: 66px; border-radius: 12px; overflow: hidden; text-align: center; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .rn-cal-m { padding: 3px 0; background: var(--grad-sm, var(--mythic)); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .rn-cal-d { padding-top: 3px; font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.1; }
@@ -1140,6 +1142,83 @@ select.in.first-pick { max-width: 20rem; }
 .rn-card .rc-big { font-size: 28px; }
 .rn-card-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .rn-card:hover .rn-card-name { text-decoration: underline; }
+.rn-warn { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--line-strong); background: var(--surface-2); color: var(--ink-2); font-size: 14.5px; }
+.rn-board { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rn-row {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "rank who pts" "rank split pts"; align-items: center; gap: 1px 12px;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2);
+}
+.rn-row.is-top { border-color: var(--mythic); box-shadow: inset 0 0 0 1px var(--mythic); }
+.rn-rank { grid-area: rank; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-weight: 800; font-variant-numeric: tabular-nums; }
+.rn-row.is-top .rn-rank { border-color: transparent; background: var(--grad-sm, var(--mythic)); color: #fff; }
+.rn-who { grid-area: who; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+.rn-who b { font-size: 17px; }
+.rn-deck { color: var(--muted); font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.rn-pts { grid-area: pts; color: var(--ink-2); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.rn-pts b { font-family: var(--font-display); font-size: 28px; color: var(--ink); }
+.rn-split { grid-area: split; color: var(--muted); font-size: 13.5px; }
+.rn-fav { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--mythic-soft); color: var(--ink); }
+.rn-fav .icon { flex: none; width: 20px; height: 20px; }
+.rn-how { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
+.rn-games-h { margin: 20px 0 8px; font-size: 16px; }
+.rn-games { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 760px) { .rn-games { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.rn-game { min-width: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.rn-game-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.rn-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 700; }
+.rn-chip .icon { width: 15px; height: 15px; }
+.rn-chip.rn-won { border-color: transparent; background: var(--mythic-soft); }
+.rn-chip.rn-time { border-style: dashed; border-color: var(--line-strong); }
+.rn-game-meta { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.rn-game ul { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.rn-game li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+.rn-gp { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; text-align: right; font-variant-numeric: tabular-nums; }
+.rn-gp.is-zero { color: var(--muted); }
+.rn-gw { display: grid; min-width: 0; }
+.rn-gw small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.rn-notes { margin: 10px 0 0; color: var(--ink-2); font-size: 14px; white-space: pre-line; }
+.rn-game-acts { display: flex; gap: 16px; margin-top: 10px; }
+.rn-timer.is-up { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, #E5484D, #F76B15) border-box; animation: rn-pulse 1.6s ease-in-out infinite; }
+@keyframes rn-pulse { 50% { box-shadow: 0 0 0 7px rgba(229, 72, 77, .22), var(--shadow); } }
+.rn-timer.is-up .gt-clock { color: #E5484D; }
+.rn-bar { height: 8px; overflow: hidden; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); }
+.rn-bar span { display: block; width: 0; height: 100%; background: var(--grad-sm, var(--mythic)); transition: width .5s linear; }
+.rn-timer.is-up .rn-bar span { background: #E5484D; }
+.rn-timer .gt-done { color: var(--ink); }
+.rn-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.rn-pick {
+  appearance: none; display: inline-grid; justify-items: start; align-content: center; min-height: 44px; padding: 7px 14px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font: inherit; font-weight: 700; text-align: left;
+}
+.rn-pick:hover { border-color: var(--ink-2); }
+.rn-pick-main { display: inline-flex; align-items: center; gap: 6px; }
+.rn-pick .icon { width: 16px; height: 16px; }
+.rn-pick small { max-width: 24ch; color: var(--muted); font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.rn-pick[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.rn-pick[aria-pressed="true"] small { color: color-mix(in oklab, var(--surface) 78%, transparent); }
+#rnAlive .hint { margin: 6px 0 8px; }
+.rn-vote { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.rn-vote + .rn-vote { margin-top: 10px; }
+.rn-vote.is-out { color: var(--muted); }
+.rn-vote-who b { color: var(--ink); }
+.rn-seats { display: grid; gap: 10px; }
+.rn-seat { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.rn-seat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 17px; }
+.rn-guest { display: inline-flex; flex: 1 1 240px; gap: 6px; }
+.rn-guest .in { flex: 1; min-width: 0; }
+.rn-empty { margin: 0; }
+.rn-preview { padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--line-strong); }
+.rn-preview p { margin: 0; }
+.rn-preview h4 { margin: 0 0 8px; font-size: 16px; }
+.rn-prev { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rn-prev li { display: grid; min-width: 76px; padding: 6px 12px; border-radius: 10px; background: var(--surface-2); }
+.rn-prev li span { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.rn-prev li small { color: var(--muted); font-size: 12.5px; }
+.rn-pill.is-up { background: #C62828; color: #fff; }
+.rn-pill.rn-stack { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 640px) { .rn-pill.rn-stack { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .rn-timer.is-up { animation: none; } .rn-bar span { transition: none; } }
+[data-look="arcade"] :is(.rn-row, .rn-game, .rn-vote, .rn-seat, .rn-prev li) { background: var(--glass-hi); border-color: var(--glass-line); }
 [data-look="arcade"] :is(.rn-next) {
   background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
   border-color: var(--glass-line); border-radius: 18px; box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow);
@@ -1723,9 +1802,10 @@ select.in.first-pick { max-width: 20rem; }
     </div>
   </section>
 
-  <section class="view" id="view-rules" aria-labelledby="h-rules" hidden>
-    <!-- Rules nights. Everything here is written out by hand: for each new event, change the date (in the box at the top,
-         its data-rn-countdown and the theme's subtitle), the theme and the ideas, and add it to What's new. -->
+  <section class="view" id="view-rules" aria-labelledby="h-rules" data-rn-event="Arthur and his sword" hidden>
+    <!-- Rules nights. Everything here is written out by hand: for each new event, change data-rn-event above (new games
+         are scored under it, so the scores start afresh), the date (in the box at the top, its data-rn-countdown and the
+         theme's subtitle), the theme and the ideas, and add it to What's new. -->
     <div class="section-head"><div><h2 id="h-rules">Rules nights</h2><p class="count">Our custom rules nights: the rules that always apply, the next event’s theme and some ideas to get you building.</p></div></div>
     <div class="rn-next">
       <div class="rn-cal" aria-hidden="true"><span class="rn-cal-m">Jan</span><span class="rn-cal-d">10</span><span class="rn-cal-w">Sun</span></div>
@@ -1734,9 +1814,20 @@ select.in.first-pick { max-width: 20rem; }
         <p class="rn-next-title">Arthur and his sword</p>
         <p class="rn-next-when">Sunday 10 January 2027, 4pm to 10pm <span class="rn-tag">Pencilled in, flexible</span> <span class="rn-tag rn-soon" data-rn-countdown="2027-01-10" hidden></span></p>
       </div>
-      <button type="button" class="btn btn-quiet rn-jump" data-rn-jump="rnTheme">See the theme</button>
+      <div class="rn-next-acts">
+        <button type="button" class="btn btn-mythic" data-go="rnlog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg>Log a game</button>
+        <button type="button" class="btn btn-quiet" data-rn-jump="rnTheme">See the theme</button>
+      </div>
     </div>
     <div class="rn-grid">
+      <section class="panel" id="rnScores" aria-labelledby="h-rn-scores">
+        <div class="chart-head">
+          <div><h3 id="h-rn-scores">Scores</h3><p class="chart-sub" id="rnScoresSub"></p></div>
+          <label class="field inline" id="rnEventPick" hidden><span class="lab">Event</span><select class="in" id="rnEventSel"></select></label>
+        </div>
+        <div id="rnScoresBody"></div>
+        <div class="panel-actions"><button type="button" class="btn btn-mythic btn-lg" data-go="rnlog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg>Log a rules-night game</button></div>
+      </section>
       <section class="panel" aria-labelledby="h-rn-standing">
         <div class="chart-head"><div><h3 id="h-rn-standing">Standing rules</h3><p class="chart-sub">These apply at every rules night</p></div></div>
         <div class="rn-rules">
@@ -1817,6 +1908,57 @@ select.in.first-pick { max-width: 20rem; }
         </ul>
       </section>
     </div>
+  </section>
+
+  <section class="view" id="view-rnlog" aria-labelledby="rnLogTitle" hidden>
+    <div class="section-head">
+      <div><h2 id="rnLogTitle">Log a rules-night game</h2><p class="count" id="rnLogEvent"></p></div>
+      <button type="button" class="link" data-go="rules">Back to Rules nights</button>
+    </div>
+    <form class="logform" id="rnForm" novalidate autocomplete="off">
+      <p class="rn-warn" id="rnNotReady" hidden>Saving rules-night games needs a quick one-off update to the ledger’s spreadsheet. Until then the timer works, but games can’t be saved.</p>
+      <section class="gtimer rn-timer is-idle" id="rnTimer" aria-labelledby="rnTimerTitle">
+        <div class="gt-head">
+          <span class="gt-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg></span>
+          <div><h3 class="gt-title" id="rnTimerTitle">1.5 hour timer</h3><p class="gt-sub">Start it when the game begins. It keeps the screen awake and beeps at zero (unless the phone’s on silent).</p></div>
+        </div>
+        <div class="gt-face"><span class="gt-clock" id="rnClock" role="timer" aria-labelledby="rnTimerTitle">1:30:00</span><span class="gt-state" id="rnState"></span></div>
+        <div class="rn-bar" aria-hidden="true"><span id="rnBar"></span></div>
+        <div class="gt-actions" id="rnTimerActs"></div>
+      </section>
+
+      <fieldset class="block">
+        <legend>Who’s playing</legend>
+        <div class="regulars" id="rnQuick"></div>
+        <div class="rn-seats" id="rnSeats"></div>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>How did it end?</legend>
+        <div class="rn-picks" id="rnEnd"></div>
+        <div id="rnAlive"></div>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>Favourite decks</legend>
+        <p class="hint">Each player gives 1 point to their favourite deck at the table (not their own). Tap again to take it back.</p>
+        <div id="rnVotes"></div>
+      </fieldset>
+
+      <div class="rn-preview" id="rnPreview" aria-live="polite"></div>
+
+      <div class="field-row">
+        <label class="field"><span>Date played</span><input class="in" type="date" id="rn-date" required></label>
+        <label class="field"><span>Length in minutes</span><input class="in" id="rn-mins" inputmode="numeric" maxlength="4" placeholder="Fills in from the timer"></label>
+      </div>
+      <label class="field"><span>Notes</span><textarea class="in" id="rn-notes" rows="2" maxlength="600" placeholder="Optional"></textarea></label>
+
+      <div class="form-errors" id="rnErrors" role="alert" hidden></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-mythic btn-lg" id="rnSave">Save game</button>
+        <button type="button" class="link" id="rnClear">Start over</button>
+      </div>
+    </form>
   </section>
 
   <section class="view" id="view-player" aria-labelledby="plName" hidden>
@@ -1988,7 +2130,7 @@ select.in.first-pick { max-width: 20rem; }
   <div class="cd-body">
     <h2 id="newsTitle">What’s new</h2>
     <ul class="news-list">
-      <li><b>Rules nights</b> (Rules in the bar along the bottom on phones): the standing rules (scoring, the $100 budget, combos and no Sol Ring), the next event’s theme, <b>Arthur and his sword</b>, pencilled in for Sunday 10 January, and some ideas to get you building</li>
+      <li><b>Rules nights</b> (Rules in the bar along the bottom on phones): the standing rules, the next event’s theme (<b>Arthur and his sword</b>, pencilled in for Sunday 10 January) and ideas to get building. Log rules-night games there with the <b>1.5 hour timer</b>, pick each player’s favourite deck, and the scores add up by themselves, separate from the regular standings.</li>
       <li><b>A game timer</b> at the top of Log a game: start it when the game begins, stop it at the end and the length fills itself in</li>
       <li><b>Same table again:</b> after saving a game, or with Again on any game, the next one starts with the same players and decks</li>
       <li><b>The colours change:</b> each day the page takes on a different deck that’s doing well, and on game night it’s the latest winner’s. Tap the line under the pod’s name for another.</li>
@@ -1997,6 +2139,7 @@ select.in.first-pick { max-width: 20rem; }
     <div class="cd-actions"><button type="button" class="btn btn-mythic" id="newsDone">Got it</button></div>
   </div>
 </dialog>
+<button type="button" class="gt-pill rn-pill" id="rnPill" data-go="rnlog" hidden><span class="gt-dot" aria-hidden="true"></span><span id="rnPillLbl">Time left</span><span class="gt-pill-time" id="rnPillTime">1:30:00</span><span class="gt-pill-go" aria-hidden="true">Open</span></button>
 <button type="button" class="gt-pill" id="gtPill" hidden><span class="gt-dot" aria-hidden="true"></span><span id="gtPillLbl">Game timer</span><span class="gt-pill-time" id="gtPillTime">0:00</span><span class="gt-pill-go" aria-hidden="true">Open</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" class="toast-act" id="toastAct" hidden></button></div>
 <div class="viz-tip" id="vizTip" role="tooltip" hidden></div>
@@ -2009,7 +2152,7 @@ select.in.first-pick { max-width: 20rem; }
    (made by tools/commanders.py; the tags are explained in THEMES below). */
 const COMMANDER_TSV = /*__COMMANDERS__*/"";
 
-const VIEWS = ["standings", "games", "stats", "tables", "discover", "rules", "player", "log"];
+const VIEWS = ["standings", "games", "stats", "tables", "discover", "rules", "rnlog", "player", "log"];
 const VIEW_NAMES = { standings: "Standings", games: "Games", stats: "Stats", tables: "Group generator", discover: "Discover", rules: "Rules nights" };
 /* Where the ledger lives (used when sharing to the group chat), and the Apps Script that keeps the sheet.
    The page sends it requests; the old Apps Script link itself now shows a "we've moved" page. */
@@ -2057,6 +2200,7 @@ const ICON = {
   house: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>',
   star: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z"/></svg>',
   share: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 12.5V20h14v-7.5"/></svg>',
+  hourglass: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg>',
   edit: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>',
   trash: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   camera: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4V8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
@@ -2286,6 +2430,9 @@ const backend = (function () {
     restore: (id) => call("restoreGame", [id]),
     rename: (n) => call("setPodName", [n]),
     saveTables: (t) => call("saveTables", [t]),
+    saveRules: (g) => call("saveRulesGame", [g], 45000),
+    removeRules: (id) => call("deleteRulesGame", [id]),
+    restoreRules: (id) => call("restoreRulesGame", [id]),
   };
 })();
 /* True when a request failed for want of a connection, rather than being turned down by the sheet. */
@@ -2308,6 +2455,9 @@ const state = {
   podName: "",
   roster: [],
   tonight: null,
+  rulesGames: [],
+  rulesReady: false, // false until the sheet's script knows about rules-night games
+  rnEvent: "",
   playerKey: "",
   playerFrom: "standings",
   view: "standings",
@@ -2604,13 +2754,14 @@ function render() {
   renderBanner();
   renderTabs();
   renderTimerPill();
+  rnTimerRender();
   const loading = state.phase === "loading";
   $("#loading").hidden = !loading;
   if (loading) {
     $("#loadingMsg").textContent = state.loadError ? "Couldn't load your pod's games. " + state.loadError : "Loading your pod's games…";
     $("#retryBtn").hidden = !state.loadError;
   }
-  const empty = !loading && state.view !== "log" && state.view !== "tables" && state.view !== "discover" && state.view !== "rules" && !state.games.length;
+  const empty = !loading && ["log", "tables", "discover", "rules", "rnlog"].indexOf(state.view) < 0 && !state.games.length;
   $("#emptyState").hidden = !empty;
   if (empty) {
     $("#emptyState").innerHTML = state.phase === "offline"
@@ -2624,6 +2775,7 @@ function render() {
   if (state.view === "tables") { renderTables(); return; }
   if (state.view === "discover") { renderDiscover(); return; }
   if (state.view === "rules") { renderRules(); return; }
+  if (state.view === "rnlog") { rnChrome(); return; }
   const all = currentGames();
   const games = periodGames(all);
   const st = computeStats(games);
@@ -2841,8 +2993,9 @@ function renderBanner() {
 }
 
 function renderTabs() {
-  for (const t of $$(".tab")) t.setAttribute("aria-current", t.dataset.go === state.view ? "page" : "false");
-  for (const b of $$("#botnav [data-go]")) b.setAttribute("aria-current", b.dataset.go === state.view ? "page" : "false");
+  const at = state.view === "rnlog" ? "rules" : state.view; // the rules-night form is part of Rules nights
+  for (const t of $$(".tab")) t.setAttribute("aria-current", t.dataset.go === at ? "page" : "false");
+  for (const b of $$("#botnav [data-go]")) b.setAttribute("aria-current", b.dataset.go === at ? "page" : "false");
   $("#logBtn").setAttribute("aria-pressed", String(state.view === "log"));
   // On a phone the tabs scroll sideways: keep the current one in view.
   const box = $(".tabs"), cur = $('.tab[aria-current="page"]');
@@ -6071,6 +6224,7 @@ function rnCountdown(iso) {
   return n < 0 ? "" : n === 0 ? "Today!" : n === 1 ? "Tomorrow" : "In " + n + " days";
 }
 function renderRules() {
+  renderRnScores();
   $$("#view-rules [data-rn-countdown]").forEach((el) => {
     el.textContent = rnCountdown(el.dataset.rnCountdown);
     el.hidden = !el.textContent;
@@ -6087,6 +6241,136 @@ function renderRules() {
   });
 }
 
+/* ---------- Rules nights: scores ---------- */
+/* Rules-night games live in the sheet's own "Rules nights" tab and are scored on their own: 1 point for the win (none if
+   the game went to time) and 1 for each player who picks your deck as their favourite at the table. Players who were
+   already out when time ran out don't pick. Games are grouped by the event they were logged for. */
+const rnEventNow = () => $("#view-rules").dataset.rnEvent || "Rules night";
+const rnEventOf = (g) => g.event || "Rules night";
+const sameEvent = (a, b) => norm(a) === norm(b);
+function normaliseRulesGame(d) {
+  if (!d || typeof d !== "object" || !Array.isArray(d.seats)) return null;
+  const seats = d.seats.map((x) => ({ player: tidy(x && x.player, 40), deck: tidy(x && x.deck, 120), vote: tidy(x && x.vote, 40), out: !!(x && x.out) })).filter((x) => x.player);
+  if (!seats.length) return null;
+  const timeUp = !!d.timeUp, w = d.winner;
+  return {
+    id: String(d.id || ""), playedOn: parseISO(d.playedOn) ? d.playedOn : "", createdAt: +d.createdAt || 0, event: tidy(d.event, 80),
+    seats: seats, timeUp: timeUp, winner: !timeUp && Number.isInteger(w) && w >= 0 && w < seats.length ? w : null,
+    minutes: Number.isInteger(d.minutes) && d.minutes > 0 ? d.minutes : null, notes: tidyNotes(d.notes, 600),
+  };
+}
+/* Each seat's points from one game: the win, and the players who picked their deck. */
+function rnScore(g) {
+  const pts = g.seats.map(() => ({ win: 0, votes: 0 }));
+  if (!g.timeUp && g.winner != null) pts[g.winner].win = 1;
+  g.seats.forEach((x, i) => {
+    if (g.timeUp && x.out) return;
+    const to = g.seats.findIndex((y, j) => j !== i && !!norm(x.vote) && norm(y.player) === norm(x.vote));
+    if (to >= 0) pts[to].votes++;
+  });
+  return pts;
+}
+function rnBoard(games) {
+  const m = new Map();
+  games.forEach((g) => {
+    const pts = rnScore(g);
+    g.seats.forEach((x, i) => {
+      const k = norm(x.player);
+      const r = m.get(k) || { name: x.player, points: 0, wins: 0, votes: 0, games: 0, deck: "" };
+      r.wins += pts[i].win;
+      r.votes += pts[i].votes;
+      r.points += pts[i].win + pts[i].votes;
+      r.games++;
+      if (!r.deck) r.deck = x.deck; // the games are newest first, so this is the deck they're on now
+      m.set(k, r);
+    });
+  });
+  return Array.from(m.values()).sort((a, b) => b.points - a.points || b.wins - a.wins || b.votes - a.votes || a.name.localeCompare(b.name));
+}
+/* The event this page is set up for, then any older ones that have games. */
+function rnEvents() {
+  const list = [rnEventNow()];
+  state.rulesGames.forEach((g) => { if (!list.some((e) => sameEvent(e, rnEventOf(g)))) list.push(rnEventOf(g)); });
+  return list;
+}
+const ptsWord = (n) => (n === 1 ? "pt" : "pts");
+function rnGameHTML(g) {
+  const pts = rnScore(g);
+  const how = g.timeUp ? '<span class="rn-chip rn-time">' + ICON.hourglass + "Went to time</span>"
+    : g.winner != null ? '<span class="rn-chip rn-won">' + ICON.trophy + esc(g.seats[g.winner].player) + " won</span>"
+    : '<span class="rn-chip">No winner</span>';
+  const meta = [fmtDate(g.playedOn), g.minutes ? fmtMins(g.minutes) : ""].filter(Boolean).join(" · ");
+  const rows = g.seats.map((x, i) => ({ x: x, p: pts[i] })).sort((a, b) => (b.p.win + b.p.votes) - (a.p.win + a.p.votes));
+  return '<article class="rn-game"><div class="rn-game-top">' + how + '<span class="rn-game-meta">' + esc(meta) + "</span></div><ul>" +
+    rows.map((r) => {
+      const n = r.p.win + r.p.votes, x = r.x;
+      const got = [r.p.win ? "the win" : "", r.p.votes ? plural(r.p.votes, "vote") : ""].filter(Boolean).join(" and ");
+      const gave = g.timeUp && x.out ? "Out when time ran out" : x.vote ? "Gave their point to " + x.vote : "Didn’t give a point";
+      return '<li><span class="rn-gp' + (n ? "" : " is-zero") + '">+' + n + '</span><span class="rn-gw"><b>' + esc(x.player) + "</b>" +
+        (x.deck ? "<small>" + esc(x.deck) + "</small>" : "") + "<small>" + esc((got ? "Got " + got + ". " : "") + gave) + "</small></span></li>";
+    }).join("") + "</ul>" +
+    (g.notes ? '<p class="rn-notes">' + esc(g.notes) + "</p>" : "") +
+    '<div class="rn-game-acts"><button type="button" class="link small" data-rn-edit="' + esc(g.id) + '">Edit</button>' +
+      '<button type="button" class="link small" data-rn-del="' + esc(g.id) + '">Delete</button></div></article>';
+}
+function renderRnScores() {
+  const events = rnEvents();
+  if (!events.some((e) => sameEvent(e, state.rnEvent))) state.rnEvent = events[0];
+  const ev = events.find((e) => sameEvent(e, state.rnEvent));
+  const games = state.rulesGames.filter((g) => sameEvent(rnEventOf(g), ev));
+  $("#rnEventPick").hidden = events.length < 2;
+  // Drawn again only when something changed, so the minute-by-minute refresh doesn't close an open list.
+  const sel = $("#rnEventSel"), sig = events.join("\n") + "\n" + ev;
+  if (sel.dataset.sig !== sig) {
+    sel.innerHTML = events.map((e) => "<option" + (e === ev ? " selected" : "") + ">" + esc(e) + "</option>").join("");
+    sel.dataset.sig = sig;
+  }
+  $("#rnScoresSub").textContent = ev + " · " + (games.length ? plural(games.length, "game") : "no games yet");
+  let html = state.phase === "live" && !state.rulesReady
+    ? '<p class="rn-warn">Saving rules-night games needs a quick one-off update to the ledger’s spreadsheet. Until then the 1.5 hour timer works, but games can’t be saved.</p>' : "";
+  if (!games.length) {
+    html += '<p class="chart-empty">No games logged for this one yet. Log each game as it finishes and the scores add up here.</p>';
+  } else {
+    const board = rnBoard(games);
+    html += '<ol class="rn-board">' + board.map((r) => {
+      const rank = 1 + board.filter((x) => x.points > r.points).length, tied = board.filter((x) => x.points === r.points).length > 1;
+      return '<li class="rn-row' + (rank === 1 && r.points > 0 ? " is-top" : "") + '"><span class="rn-rank">' + (tied ? "=" : "") + rank + "</span>" +
+        '<span class="rn-who"><b>' + esc(r.name) + "</b>" + (r.deck ? '<span class="rn-deck">' + esc(r.deck) + "</span>" : "") + "</span>" +
+        '<span class="rn-pts"><b>' + r.points + "</b> " + ptsWord(r.points) + "</span>" +
+        '<span class="rn-split">' + esc(plural(r.wins, "win") + " · " + plural(r.votes, "vote") + " · " + plural(r.games, "game")) + "</span></li>";
+    }).join("") + "</ol>";
+    const most = Math.max.apply(null, board.map((r) => r.votes));
+    if (most > 0) {
+      const favs = board.filter((r) => r.votes === most).map((r) => r.name + (r.deck ? "’s " + r.deck : ""));
+      html += '<p class="rn-fav">' + ICON.star + "<span><b>Crowd favourite" + (favs.length > 1 ? "s" : "") + ":</b> " + esc(listJoin(favs)) + ", with " + plural(most, "vote") + (favs.length > 1 ? " each" : "") + "</span></p>";
+    }
+    html += '<p class="rn-how">1 point for a win (none if the game goes to time), and 1 for each player who picks your deck as their favourite.</p>' +
+      '<h4 class="rn-games-h">Games</h4><div class="rn-games">' + games.map(rnGameHTML).join("") + "</div>";
+  }
+  if (html !== rnScoresHTML) $("#rnScoresBody").innerHTML = rnScoresHTML = html;
+}
+let rnScoresHTML = null;
+async function deleteRnGame(id) {
+  const g = state.rulesGames.find((x) => x.id === id);
+  if (!g || !window.confirm("Delete this rules-night game (" + fmtDate(g.playedOn) + ": " + g.seats.map((x) => x.player).join(", ") + ")? Its points come off the scores for everyone.")) return;
+  writeGen++;
+  try {
+    applyLedger(await backend.removeRules(id));
+    toast("Game deleted", "Undo", () => restoreRnGame(id));
+  } catch (err) {
+    toast(errorText(err, "Couldn't delete the game."));
+  }
+}
+async function restoreRnGame(id) {
+  writeGen++;
+  try {
+    applyLedger(await backend.restoreRules(id));
+    toast("Game restored");
+  } catch (err) {
+    toast(errorText(err, "Couldn't restore the game."));
+  }
+}
+
 /* ---------- navigation ---------- */
 function go(view) {
   if (VIEWS.indexOf(view) < 0) view = "standings";
@@ -6097,10 +6381,12 @@ function go(view) {
   if (state.view !== "log" && view !== state.view) prevView = state.view;
   state.view = view;
   state.confirmDeleteId = null;
+  if (view !== "rnlog" && rnDraft && rnDraft.editingId) rnDraft = null;
   try { history.replaceState(null, "", "#" + view); } catch (e) { /* not allowed in this frame */ }
   window.scrollTo(0, 0);
   render();
   if (view === "log") buildLogForm();
+  if (view === "rnlog") rnBuild();
 }
 
 /* "Same table again": a new game with the same players in the same seats and the decks they played, dated today, with
@@ -6217,7 +6503,7 @@ function renderTimerPill() {
   const show = (phase === "running" || phase === "paused") && state.view !== "log";
   const pill = $("#gtPill");
   pill.hidden = !show;
-  document.body.classList.toggle("timing", show);
+  syncTiming();
   if (show) {
     const t = clockText(timerMs());
     pill.classList.toggle("is-running", phase === "running");
@@ -6236,6 +6522,473 @@ function tickTimer() {
     $("#gtPillTime").textContent = t;
     $("#gtPill").setAttribute("aria-label", "Game timer going, " + t + ". Open the game");
   }
+}
+
+/* ---------- Rules nights: the 1.5 hour timer ---------- */
+/* A countdown for rules-night games, kept like the game timer (the moment it started, plus any time from before a pause)
+   so it stays right while the phone sleeps. While it runs it keeps the screen awake where the phone allows, and at zero
+   it beeps once (sound needs the tap that started it, and the phone off silent) and says the game goes to time. */
+const RN_TIMER_KEY = "podLedger.rnTimer.v1";
+const RN_LIMIT = 90 * 6e4;
+const blankRnTimer = () => ({ start: 0, acc: 0, rang: false });
+let rnTimer = loadRnTimer();
+let rnTick = 0, rnTimerSig = "", rnWake = null, rnWaking = false, rnAudio = null;
+function loadRnTimer() {
+  try {
+    const t = JSON.parse(localStorage.getItem(RN_TIMER_KEY) || "null");
+    if (!t || typeof t !== "object") return blankRnTimer();
+    const now = Date.now();
+    const start = +t.start > now - TIMER_MAX && +t.start <= now + 6e4 ? +t.start : 0;
+    const acc = +t.acc > 0 && +t.acc < TIMER_MAX ? +t.acc : 0;
+    return { start: start, acc: acc, rang: !!t.rang && !!(start || acc) };
+  } catch (e) { return blankRnTimer(); }
+}
+function saveRnTimer() {
+  try {
+    if (rnTimer.start || rnTimer.acc) localStorage.setItem(RN_TIMER_KEY, JSON.stringify(rnTimer));
+    else localStorage.removeItem(RN_TIMER_KEY);
+  } catch (e) { /* storage blocked: it still works until the page closes */ }
+}
+const rnElapsed = () => rnTimer.acc + (rnTimer.start ? Math.max(0, Date.now() - rnTimer.start) : 0);
+const rnLeftText = () => clockText(Math.ceil(Math.max(0, RN_LIMIT - rnElapsed()) / 1000) * 1000);
+const rnPhase = () => (rnElapsed() >= RN_LIMIT ? "up" : rnTimer.start ? "running" : rnTimer.acc ? "paused" : "idle");
+function rnTimerAction(act) {
+  if (act === "start" || act === "resume") {
+    rnTimer = { start: Date.now(), acc: act === "start" ? 0 : rnElapsed(), rang: false };
+    rnSoundReady();
+  } else if (act === "pause") {
+    rnTimer = { start: 0, acc: rnElapsed(), rang: rnTimer.rang };
+  } else if (act === "reset") {
+    if (rnPhase() !== "up" && !window.confirm("Reset the 1.5 hour timer to the start?")) return;
+    rnTimer = blankRnTimer();
+  } else if (act === "time") {
+    if (!rnDraft) rnDraft = loadRnDraft() || newRnDraft();
+    rnDraft.timeUp = true;
+    rnDraft.winner = "";
+    rnChanged();
+    $("#rnEnd").scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
+    return;
+  }
+  saveRnTimer();
+  rnTimerRender();
+  const next = $("#rnTimerActs button");
+  if (next) next.focus({ preventScroll: true });
+}
+/* Phones only let a page make sound after a tap, so the tap that starts the timer gets the sound ready. */
+function rnSoundReady() {
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!rnAudio && C) rnAudio = new C();
+    if (rnAudio && rnAudio.state === "suspended") rnAudio.resume();
+  } catch (e) { /* no sound on this phone */ }
+}
+function rnRing() {
+  const away = state.view !== "rnlog";
+  toast("Time! The game goes to time: no points for winning.", away ? "Open" : "", away ? () => go("rnlog") : null);
+  try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) { /* no buzz */ }
+  try {
+    rnSoundReady();
+    if (!rnAudio) return;
+    const t0 = rnAudio.currentTime + 0.05;
+    for (let i = 0; i < 6; i++) {
+      const o = rnAudio.createOscillator(), v = rnAudio.createGain(), at = t0 + i * 0.32;
+      o.type = "square";
+      o.frequency.value = i % 2 ? 660 : 880;
+      v.gain.setValueAtTime(0.0001, at);
+      v.gain.exponentialRampToValueAtTime(0.2, at + 0.02);
+      v.gain.exponentialRampToValueAtTime(0.0001, at + 0.26);
+      o.connect(v);
+      v.connect(rnAudio.destination);
+      o.start(at);
+      o.stop(at + 0.28);
+    }
+  } catch (e) { /* no sound on this phone */ }
+}
+/* Keep the screen on while the countdown runs (where the phone allows it), so the beep at zero isn't missed. */
+function rnWakeSync() {
+  const want = rnPhase() === "running" && document.visibilityState === "visible";
+  if (want && !rnWake && !rnWaking && navigator.wakeLock && navigator.wakeLock.request) {
+    rnWaking = true;
+    navigator.wakeLock.request("screen").then((lock) => {
+      rnWake = lock;
+      lock.addEventListener("release", () => { if (rnWake === lock) rnWake = null; });
+      if (rnPhase() !== "running") rnWakeSync();
+    }).catch(() => { /* not allowed just now */ }).finally(() => { rnWaking = false; });
+  } else if (!want && rnWake) {
+    const lock = rnWake;
+    rnWake = null;
+    lock.release().catch(() => {});
+  }
+}
+function rnTimerRender() {
+  const phase = rnPhase();
+  if (phase === "up" && !rnTimer.rang) { rnTimer.rang = true; saveRnTimer(); rnRing(); }
+  const box = $("#rnTimer");
+  box.className = "gtimer rn-timer is-" + phase;
+  $("#rnClock").textContent = rnLeftText();
+  $("#rnBar").style.width = (Math.min(1, rnElapsed() / RN_LIMIT) * 100).toFixed(2) + "%";
+  const marked = !!(rnDraft && rnDraft.timeUp);
+  const sig = phase + "|" + marked;
+  if (sig !== rnTimerSig) {
+    rnTimerSig = sig;
+    $("#rnState").innerHTML = phase === "running" ? '<span class="gt-dot" aria-hidden="true"></span>Running' : phase === "paused" ? "Paused" : phase === "up" ? "Time!" : "1.5 hours";
+    const reset = '<button type="button" class="link" data-rn-timer="reset">Reset the timer</button>';
+    $("#rnTimerActs").innerHTML =
+      phase === "idle" ? '<button type="button" class="btn btn-mythic btn-lg" data-rn-timer="start">' + ICON.play + "Start the 1.5 hour timer</button>"
+      : phase === "running" ? '<button type="button" class="btn btn-quiet" data-rn-timer="pause">' + ICON.pause + "Pause</button>" + reset
+      : phase === "paused" ? '<button type="button" class="btn btn-mythic btn-lg" data-rn-timer="resume">' + ICON.play + "Keep going</button>" + reset
+      : '<p class="gt-done">Time’s up: the game goes to time. No points for winning, and each player still in gives their point.</p>' +
+        (marked ? "" : '<button type="button" class="btn btn-mythic btn-lg" data-rn-timer="time">' + ICON.hourglass + "Mark it as went to time</button>") + reset;
+    rnWakeSync();
+  }
+  rnPillRender();
+  const want = phase === "running";
+  if (want && !rnTick) rnTick = setInterval(rnTickFn, 500);
+  else if (!want && rnTick) { clearInterval(rnTick); rnTick = 0; }
+}
+function rnTickFn() {
+  if (rnPhase() !== "running") { rnTimerRender(); return; }
+  const t = rnLeftText();
+  if ($("#rnClock").textContent !== t) {
+    $("#rnClock").textContent = t;
+    $("#rnBar").style.width = (Math.min(1, rnElapsed() / RN_LIMIT) * 100).toFixed(2) + "%";
+  }
+  if (!$("#rnPill").hidden && $("#rnPillTime").textContent !== t) $("#rnPillTime").textContent = t;
+}
+/* Everywhere but the form, a pill shows the countdown while it's going, paused or up, and opens the form. */
+function rnPillRender() {
+  const phase = rnPhase();
+  const pill = $("#rnPill");
+  const show = phase !== "idle" && state.view !== "rnlog";
+  pill.hidden = !show;
+  if (show) {
+    pill.classList.toggle("is-running", phase === "running");
+    pill.classList.toggle("is-up", phase === "up");
+    pill.classList.toggle("rn-stack", !$("#gtPill").hidden);
+    $("#rnPillLbl").textContent = phase === "up" ? "Time’s up!" : phase === "paused" ? "1.5 hr timer paused" : "1.5 hr timer";
+    $("#rnPillTime").textContent = rnLeftText();
+    pill.setAttribute("aria-label", "1.5 hour timer, " + (phase === "up" ? "time’s up" : rnLeftText() + " left") + ". Open the rules-night game");
+  }
+  syncTiming();
+}
+function syncTiming() {
+  document.body.classList.toggle("timing", !$("#gtPill").hidden || !$("#rnPill").hidden);
+}
+
+/* ---------- Rules nights: logging a game ---------- */
+/* Simpler than the regular log: who played (and their decks), the winner or "went to time" (and who was out by then),
+   and where each player's point went. The game in progress is kept on this phone until it's saved. */
+const RN_DRAFT_KEY = "podLedger.rnDraft.v1";
+const RN_SEATS = 6;
+let rnDraft = null;
+function newRnDraft() {
+  return { id: newClientId(), editingId: null, event: rnEventNow(), playedOn: todayISO(), seats: [], winner: "", timeUp: false, out: [], votes: {}, minutes: "", notes: "" };
+}
+function loadRnDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(RN_DRAFT_KEY) || "null");
+    if (!d || typeof d !== "object" || !Array.isArray(d.seats)) return null;
+    const blank = newRnDraft();
+    return {
+      id: /^c[a-z0-9]{8,24}$/.test(d.id) ? d.id : blank.id, editingId: null,
+      event: typeof d.event === "string" && d.event ? tidy(d.event, 80) : blank.event,
+      playedOn: parseISO(d.playedOn) ? d.playedOn : blank.playedOn,
+      seats: d.seats.filter((x) => x && typeof x.player === "string" && tidy(x.player, 40)).slice(0, RN_SEATS)
+        .map((x) => ({ player: tidy(x.player, 40), deck: typeof x.deck === "string" ? x.deck.slice(0, 120) : "" })),
+      winner: typeof d.winner === "string" ? d.winner : "", timeUp: !!d.timeUp,
+      out: Array.isArray(d.out) ? d.out.filter((k) => typeof k === "string") : [],
+      votes: d.votes && typeof d.votes === "object" ? d.votes : {},
+      minutes: typeof d.minutes === "string" ? d.minutes : "", notes: typeof d.notes === "string" ? d.notes : "",
+    };
+  } catch (e) { return null; }
+}
+function saveRnDraft() {
+  if (!rnDraft || rnDraft.editingId) return;
+  try { localStorage.setItem(RN_DRAFT_KEY, JSON.stringify(rnDraft)); } catch (e) { /* storage blocked */ }
+}
+function clearRnDraft() {
+  try { localStorage.removeItem(RN_DRAFT_KEY); } catch (e) { /* storage blocked */ }
+}
+function rnDraftFromGame(g) {
+  const votes = {};
+  g.seats.forEach((x) => { if (x.vote) votes[norm(x.player)] = norm(x.vote); });
+  return {
+    id: g.id, editingId: g.id, event: g.event || rnEventNow(), playedOn: g.playedOn || todayISO(),
+    seats: g.seats.map((x) => ({ player: x.player, deck: x.deck })),
+    winner: g.winner != null ? norm(g.seats[g.winner].player) : "", timeUp: g.timeUp,
+    out: g.seats.filter((x) => x.out).map((x) => norm(x.player)), votes: votes,
+    minutes: g.minutes ? String(g.minutes) : "", notes: g.notes,
+  };
+}
+function openRnEdit(id) {
+  const g = state.rulesGames.find((x) => x.id === id);
+  if (!g) return;
+  rnDraft = rnDraftFromGame(g);
+  go("rnlog");
+}
+/* The game as the sheet takes it. */
+function rnGameFromDraft() {
+  const d = rnDraft;
+  const seats = d.seats.map((x) => {
+    const k = norm(x.player), out = d.timeUp && d.out.indexOf(k) >= 0;
+    const to = out ? null : d.seats.find((y) => norm(y.player) === d.votes[k] && norm(y.player) !== k);
+    return { player: x.player, deck: tidy(x.deck, 120), vote: to ? to.player : "", out: out };
+  });
+  const w = d.timeUp ? -1 : d.seats.findIndex((x) => norm(x.player) === d.winner);
+  return {
+    id: d.editingId || d.id, playedOn: d.playedOn, event: d.event, seats: seats, winner: w >= 0 ? w : null, timeUp: !!d.timeUp,
+    minutes: /^\d+$/.test(d.minutes) ? +d.minutes : null, notes: tidyNotes(d.notes, 600),
+  };
+}
+/* Everyone on the Players tab, then anyone else who has played a rules night. */
+function rnKnownPlayers() {
+  const names = rosterNames().slice();
+  state.rulesGames.forEach((g) => g.seats.forEach((x) => { if (!names.some((n) => norm(n) === norm(x.player))) names.push(x.player); }));
+  return names;
+}
+/* The deck a player last brought to this event, so it's filled in for them. */
+function rnLastDeck(name) {
+  const k = norm(name);
+  for (const g of state.rulesGames) {
+    if (!sameEvent(rnEventOf(g), rnDraft.event)) continue;
+    const x = g.seats.find((y) => norm(y.player) === k && y.deck);
+    if (x) return x.deck;
+  }
+  return "";
+}
+function rnAdd(name) {
+  const t = canonPlayer(name);
+  if (!t || rnDraft.seats.length >= RN_SEATS) return;
+  if (rnDraft.seats.some((x) => norm(x.player) === norm(t))) { toast(t + " is already in this game"); return; }
+  rnDraft.seats.push({ player: t, deck: rnLastDeck(t) });
+  rnChanged(true);
+}
+function rnRemove(i) {
+  const x = rnDraft.seats[i];
+  if (!x) return;
+  const k = norm(x.player);
+  rnDraft.seats.splice(i, 1);
+  if (rnDraft.winner === k) rnDraft.winner = "";
+  rnDraft.out = rnDraft.out.filter((y) => y !== k);
+  delete rnDraft.votes[k];
+  Object.keys(rnDraft.votes).forEach((v) => { if (rnDraft.votes[v] === k) delete rnDraft.votes[v]; });
+  rnChanged(true);
+}
+function rnChanged(seats) {
+  saveRnDraft();
+  if (seats) rnSeatsRender();
+  rnOutcomeRender();
+  rnTimerRender();
+}
+function rnBuild() {
+  if (!rnDraft) rnDraft = loadRnDraft() || newRnDraft();
+  $("#rn-date").value = rnDraft.playedOn;
+  $("#rn-mins").value = rnDraft.minutes;
+  $("#rn-notes").value = rnDraft.notes;
+  $("#rnErrors").hidden = true;
+  rnSeatsRender();
+  rnOutcomeRender();
+  rnChrome();
+  rnTimerRender();
+}
+function rnChrome() {
+  if (!rnDraft) return;
+  const editing = !!rnDraft.editingId;
+  $("#rnLogTitle").textContent = editing ? "Edit a rules-night game" : "Log a rules-night game";
+  $("#rnLogEvent").textContent = rnDraft.event;
+  $("#rnNotReady").hidden = state.phase !== "live" || state.rulesReady;
+  $("#rnTimer").hidden = editing;
+  $("#rnSave").textContent = saving ? "Saving…" : editing ? "Save changes" : "Save game";
+  $("#rnSave").disabled = saving;
+  $("#rnClear").textContent = editing ? "Cancel changes" : "Start over";
+  rnQuickRender();
+}
+/* The names to tap, drawn again only when they change (the players list can arrive after the form opens), so a name
+   being typed under "Someone else" isn't lost. */
+let rnQuickSig = "";
+function rnQuickRender() {
+  const d = rnDraft, seated = new Set(d.seats.map((x) => norm(x.player)));
+  const names = d.seats.length >= RN_SEATS ? null : rnKnownPlayers().filter((n) => !seated.has(norm(n)));
+  const sig = names ? names.join("\n") : "full";
+  if (sig === rnQuickSig && $("#rnQuick").firstChild) return;
+  rnQuickSig = sig;
+  const typed = $("#rnGuest") ? $("#rnGuest").value : "";
+  $("#rnQuick").innerHTML = !names ? '<span class="muted">That’s six, the most a game can have.</span>'
+    : '<span class="lab">Tap to add</span>' +
+      names.map((n) => '<button type="button" class="chip-btn" data-rn-add="' + esc(n) + '">' + ICON.plus + esc(n) + "</button>").join("") +
+      '<span class="rn-guest"><input class="in" id="rnGuest" placeholder="Someone else" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Someone else’s name" value="' + esc(typed) + '">' +
+      '<button type="button" class="btn btn-quiet" data-rn-add-guest>Add</button></span>';
+}
+function rnSeatsRender() {
+  const d = rnDraft;
+  rnQuickSig = "";
+  const guest = $("#rnGuest");
+  if (guest) guest.value = "";
+  rnQuickRender();
+  $("#rnSeats").innerHTML = d.seats.length ? d.seats.map((x, i) =>
+    '<div class="rn-seat"><div class="rn-seat-head"><b>' + esc(x.player) + "</b>" +
+      '<button type="button" class="icon-btn" data-rn-remove="' + i + '" aria-label="Take ' + esc(x.player) + ' out of this game">' + ICON.x + "</button></div>" +
+      '<input class="in" data-rn-deck="' + i + '" value="' + esc(x.deck) + '" placeholder="Their deck (commanders or a name)" maxlength="120" autocomplete="off" spellcheck="false" aria-label="' + esc(x.player) + '’s deck"></div>').join("")
+    : '<p class="muted rn-empty">Nobody yet. Tap the names above to add the players.</p>';
+}
+function rnPick(attrs, on, label, sub) {
+  return '<button type="button" class="rn-pick" ' + attrs + ' aria-pressed="' + on + '"><span class="rn-pick-main">' + label + "</span>" + (sub ? "<small>" + sub + "</small>" : "") + "</button>";
+}
+function rnOutcomeRender() {
+  const d = rnDraft, seats = d.seats;
+  const few = '<p class="muted rn-empty">Add the players first.</p>';
+  $("#rnEnd").innerHTML = seats.length < 2 ? few
+    : seats.map((x) => rnPick('data-rn-win="' + esc(norm(x.player)) + '"', !d.timeUp && d.winner === norm(x.player), ICON.trophy + esc(x.player) + " won")).join("") +
+      rnPick("data-rn-time", d.timeUp, ICON.hourglass + "Went to time");
+  $("#rnAlive").innerHTML = d.timeUp && seats.length >= 2
+    ? '<p class="hint">Who was still in when time ran out? Tap anyone who was already out: they don’t give a point.</p><div class="rn-picks">' +
+      seats.map((x) => { const k = norm(x.player), out = d.out.indexOf(k) >= 0; return rnPick('data-rn-out="' + esc(k) + '"', !out, esc(x.player), out ? "Out" : "Still in"); }).join("") + "</div>"
+    : "";
+  $("#rnVotes").innerHTML = seats.length < 2 ? few : seats.map((x) => {
+    const k = norm(x.player);
+    if (d.timeUp && d.out.indexOf(k) >= 0) return '<div class="rn-vote is-out"><span class="rn-vote-who"><b>' + esc(x.player) + "</b> was out when time ran out, so has no point to give</span></div>";
+    return '<div class="rn-vote"><span class="rn-vote-who"><b>' + esc(x.player) + "’s point</b> goes to</span><div class=\"rn-picks\">" +
+      seats.filter((y) => y !== x).map((y) => rnPick('data-rn-vote="' + esc(k) + '" data-rn-to="' + esc(norm(y.player)) + '"', d.votes[k] === norm(y.player), esc(y.player), esc(tidy(y.deck, 120)))).join("") +
+      "</div></div>";
+  }).join("");
+  if (seats.length < 2 || (!d.timeUp && !seats.some((x) => norm(x.player) === d.winner))) {
+    $("#rnPreview").innerHTML = "<p class=\"muted\">Pick how it ended and this game’s points show here.</p>";
+    return;
+  }
+  const g = rnGameFromDraft(), pts = rnScore(g);
+  const rows = g.seats.map((x, i) => ({ name: x.player, w: pts[i].win, v: pts[i].votes })).sort((a, b) => (b.w + b.v) - (a.w + a.v));
+  $("#rnPreview").innerHTML = "<h4>Points from this game</h4><ul class=\"rn-prev\">" + rows.map((r) => {
+    const n = r.w + r.v, why = [r.w ? "win" : "", r.v ? plural(r.v, "vote") : ""].filter(Boolean).join(" + ");
+    return "<li><b>" + esc(r.name) + "</b><span>" + n + " " + ptsWord(n) + "</span>" + (why ? "<small>" + why + "</small>" : "") + "</li>";
+  }).join("") + "</ul>";
+}
+function rnValidate() {
+  const d = rnDraft, errs = [];
+  if (d.seats.length < 2) errs.push("Add at least two players.");
+  else if (!d.timeUp && !d.seats.some((x) => norm(x.player) === d.winner)) errs.push("Pick who won, or Went to time.");
+  if (!parseISO(d.playedOn)) errs.push("Pick the date you played.");
+  if (d.minutes && !(/^\d+$/.test(d.minutes) && +d.minutes >= 1 && +d.minutes <= 1440)) errs.push("The length needs to be a number of minutes.");
+  return errs;
+}
+function rnShowErrors(errs) {
+  const box = $("#rnErrors");
+  box.hidden = !errs.length;
+  box.innerHTML = errs.length ? "<strong>" + (errs.length === 1 ? "One thing to fix" : "A few things to fix") + "</strong><ul>" + errs.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+  if (errs.length) box.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
+}
+async function saveRnGame(e) {
+  e.preventDefault();
+  if (saving || !rnDraft) return;
+  const d = rnDraft, editing = !!d.editingId;
+  if (!editing && !d.minutes && rnPhase() !== "idle" && rnElapsed() >= 3e4) {
+    d.minutes = String(Math.min(1440, Math.max(1, Math.round(rnElapsed() / 6e4))));
+    $("#rn-mins").value = d.minutes;
+  }
+  const errs = rnValidate();
+  rnShowErrors(errs);
+  if (errs.length) return;
+  const game = rnGameFromDraft();
+  const timed = !editing && rnPhase() !== "idle";
+  saving = true;
+  writeGen++;
+  rnChrome();
+  try {
+    const res = await backend.saveRules(game);
+    saving = false;
+    if (!editing) {
+      clearRnDraft();
+      if (timed) { rnTimer = blankRnTimer(); saveRnTimer(); }
+    }
+    rnDraft = null;
+    state.rnEvent = game.event;
+    applyLedger(res && res.ledger);
+    toast(editing ? "Game updated" : "Game saved, and the scores are updated");
+    go("rules");
+    $("#rnScores").scrollIntoView({ block: "start" });
+  } catch (err) {
+    saving = false;
+    rnChrome();
+    rnShowErrors([/did not understand/i.test(String((err && err.message) || err))
+      ? "The ledger’s spreadsheet needs a quick update before rules-night games can be saved. This game stays here, so it can be saved once that’s done."
+      : errorText(err, "Couldn’t save the game. Try again.")]);
+  }
+}
+function bindRnForm() {
+  const form = $("#rnForm");
+  form.addEventListener("submit", saveRnGame);
+  form.addEventListener("click", (e) => {
+    const t = e.target;
+    let el;
+    if ((el = t.closest("[data-rn-timer]"))) { rnTimerAction(el.dataset.rnTimer); return; }
+    if (!rnDraft) return;
+    if ((el = t.closest("[data-rn-add]"))) { rnAdd(el.dataset.rnAdd); return; }
+    if (t.closest("[data-rn-add-guest]")) {
+      const v = tidy($("#rnGuest").value, 40);
+      if (v) { rnAdd(v); const g = $("#rnGuest"); if (g) g.focus(); } else $("#rnGuest").focus();
+      return;
+    }
+    if ((el = t.closest("[data-rn-remove]"))) { rnRemove(+el.dataset.rnRemove); return; }
+    let again = "";
+    if ((el = t.closest("[data-rn-win]"))) {
+      rnDraft.timeUp = false;
+      rnDraft.winner = el.dataset.rnWin;
+      again = '[data-rn-win="' + el.dataset.rnWin + '"]';
+    } else if (t.closest("[data-rn-time]")) {
+      rnDraft.timeUp = true;
+      rnDraft.winner = "";
+      again = "[data-rn-time]";
+    } else if ((el = t.closest("[data-rn-out]"))) {
+      const k = el.dataset.rnOut, out = rnDraft.out.indexOf(k) >= 0;
+      rnDraft.out = out ? rnDraft.out.filter((y) => y !== k) : rnDraft.out.concat([k]);
+      again = '[data-rn-out="' + k + '"]';
+    } else if ((el = t.closest("[data-rn-vote]"))) {
+      const v = el.dataset.rnVote, to = el.dataset.rnTo;
+      if (rnDraft.votes[v] === to) delete rnDraft.votes[v]; else rnDraft.votes[v] = to;
+      again = '[data-rn-vote="' + v + '"][data-rn-to="' + to + '"]';
+    } else if (t.closest("#rnClear")) {
+      if (rnDraft.editingId) { rnDraft = null; go("rules"); return; }
+      if ((rnDraft.seats.length || rnDraft.notes) && !window.confirm("Clear this game and start again? The timer keeps going.")) return;
+      rnDraft = newRnDraft();
+      clearRnDraft();
+      rnBuild();
+      return;
+    } else return;
+    rnChanged();
+    // The buttons are drawn again, so keep the one just tapped focused.
+    const back = again && $("#rnForm " + again.replace(/="([^"]*)"/g, (m, v) => '="' + v.replace(/["\\]/g, "\\$&") + '"'));
+    if (back) back.focus({ preventScroll: true });
+  });
+  form.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!rnDraft) return;
+    if (t.dataset.rnDeck != null) {
+      const x = rnDraft.seats[+t.dataset.rnDeck];
+      if (x) { x.deck = t.value.slice(0, 120); saveRnDraft(); rnOutcomeRender(); }
+      return;
+    }
+    if (t.id === "rn-date") rnDraft.playedOn = t.value;
+    else if (t.id === "rn-mins") { const v = t.value.replace(/\D/g, "").slice(0, 4); if (v !== t.value) t.value = v; rnDraft.minutes = v; }
+    else if (t.id === "rn-notes") rnDraft.notes = t.value.slice(0, 600);
+    else return;
+    saveRnDraft();
+  });
+  // Enter adds the name typed under "Someone else", and otherwise moves on rather than sending the form.
+  form.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if (e.key !== "Enter" || t.tagName !== "INPUT") return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (t.id === "rnGuest") {
+      const v = tidy(t.value, 40);
+      if (v && rnDraft) { rnAdd(v); const g = $("#rnGuest"); if (g) g.focus(); }
+      return;
+    }
+    const fields = $$("#rnForm .in").filter((el) => !el.disabled && el.offsetParent !== null);
+    const k = fields.indexOf(t);
+    if (k >= 0 && fields[k + 1]) fields[k + 1].focus(); else t.blur();
+  });
+  $("#rnEventSel").addEventListener("change", (e) => { state.rnEvent = e.target.value; renderRules(); });
+  document.addEventListener("visibilitychange", rnWakeSync);
 }
 
 /* ---------- the log form ---------- */
@@ -6923,6 +7676,8 @@ function applyLedger(ledger, fromCache) {
       host: t && typeof t.host === "string" ? tidy(t.host, 40) : "",
     })).filter((t) => t.players.length),
   } : null;
+  state.rulesReady = !!(ledger && Array.isArray(ledger.rulesGames));
+  state.rulesGames = state.rulesReady ? ledger.rulesGames.map(normaliseRulesGame).filter(Boolean).sort(byNewest) : [];
   state.phase = "live";
   state.loadError = "";
   state.refreshError = false;
@@ -6965,6 +7720,10 @@ function bindEvents() {
       toggleStar(star.dataset.star);
       return;
     }
+    const rnEdit = t.closest("[data-rn-edit]");
+    if (rnEdit) { openRnEdit(rnEdit.dataset.rnEdit); return; }
+    const rnDel = t.closest("[data-rn-del]");
+    if (rnDel) { deleteRnGame(rnDel.dataset.rnDel); return; }
     const rnJump = t.closest("[data-rn-jump]");
     if (rnJump) { const el = $("#" + rnJump.dataset.rnJump); if (el) el.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); return; }
     const nfm = t.closest("[data-nfm]");
@@ -7242,6 +8001,7 @@ function bindEvents() {
     go(prevView && prevView !== "log" ? prevView : "standings");
   });
 
+  bindRnForm();
   const form = $("#logForm");
   form.addEventListener("submit", saveGame);
 
@@ -7450,6 +8210,7 @@ function start() {
     setTimeout(checkForUpdate, 4000);
   }
   if (fromHash === "log") openLog();
+  if (state.view === "rnlog") go("rnlog");
   setUpOffline();
   if (!newsSeen()) setTimeout(openNews, 350);
 }

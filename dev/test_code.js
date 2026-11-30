@@ -290,5 +290,57 @@ led = clone(getLedger());
 check("rows added past the first 1000", led.games.length === before + 1100, led.games.length);
 check("sheet grew", __mockSheets.active().getSheetByName("Games").maxRows > 1000, __mockSheets.active().getSheetByName("Games").maxRows);
 
+console.log("rules nights");
+__mockSheets.reset();
+led = clone(getLedger());
+check("an older sheet has no rules-night games and no tab for them", Array.isArray(led.rulesGames) && led.rulesGames.length === 0 && !__mockSheets.active().getSheetByName("Rules nights"));
+const rg = {
+  id: "crules0000001", playedOn: "2027-01-10", event: "Arthur and his sword", winner: 1, timeUp: false, minutes: 74, notes: "Excalibur!",
+  seats: [
+    { player: "Adam", deck: "Eastfarthing Farmer + Excalibur, Sword of Eden", vote: "ben", out: true },
+    { player: "Ben", deck: "Viashino Slaughtermaster + Colossus Hammer", vote: "Ben" },
+    { player: "Chantel", deck: "=Llanowar Elves + Explorer's Scope", vote: "Nobody here" },
+    { player: "Grady", deck: "", vote: "Adam" },
+  ],
+};
+pr = post({ fn: "saveRulesGame", args: [rg] });
+let rl = pr.ok && pr.result.ledger.rulesGames;
+const rsh = __mockSheets.active().getSheetByName("Rules nights");
+check("the first save makes the Rules nights tab", !!rsh && rsh.getRange(1, 1).getValue() === "ID" && rsh.getRange(1, 8).getValue() === "P1 player" && rsh.getRange(1, 10).getValue() === "P1 point to");
+check("a rules-night game keeps the id the page gave it", pr.ok && pr.result.id === "crules0000001" && rl.length === 1, pr);
+let r0 = rl && rl[0];
+check("event, date, winner, minutes and notes come back", r0 && r0.event === "Arthur and his sword" && r0.playedOn === "2027-01-10" && r0.winner === 1 && r0.timeUp === false && r0.minutes === 74 && r0.notes === "Excalibur!", r0);
+check("decks come back, formulas kept as text", r0 && r0.seats[0].deck === "Eastfarthing Farmer + Excalibur, Sword of Eden" && r0.seats[2].deck === "=Llanowar Elves + Explorer's Scope" && rsh.getRange(2, 8 + 9).getValue() === "=Llanowar Elves + Explorer's Scope", r0 && r0.seats);
+check("a point goes to the name as written at the table", r0 && r0.seats[0].vote === "Ben" && r0.seats[3].vote === "Adam", r0 && r0.seats);
+check("nobody gives their point to themselves, or to someone not at the table", r0 && r0.seats[1].vote === "" && r0.seats[2].vote === "", r0 && r0.seats);
+check("being out only counts when the game went to time", r0 && r0.seats.every((x) => x.out === false), r0 && r0.seats);
+check("rules-night games stay out of the regular games", pr.result.ledger.games.length === 0);
+pr = post({ fn: "saveRulesGame", args: [Object.assign({}, rg, { timeUp: true, seats: rg.seats.map((x, i) => Object.assign({}, x, { out: i === 0 })) })] });
+r0 = pr.ok && pr.result.ledger.rulesGames[0];
+check("saving again updates the one row", pr.ok && pr.result.ledger.rulesGames.length === 1, pr);
+check("a game that went to time has no winner", r0 && r0.timeUp === true && r0.winner === null && rsh.getRange(2, 4).getValue() === "" && rsh.getRange(2, 5).getValue() === "Yes", r0);
+check("a player who was out gives no point", r0 && r0.seats[0].out === true && r0.seats[0].vote === "" && r0.seats[3].vote === "Adam" && rsh.getRange(2, 11).getValue() === "Out", r0 && r0.seats);
+rsh.getRange(2, 5).setValue("no");
+rsh.getRange(2, 4).setValue("grady");
+r0 = clone(getLedger()).rulesGames[0];
+check("cells edited by hand are read", r0.timeUp === false && r0.winner === 3 && r0.seats[0].out === false, r0);
+rsh.getRange(2, 5).setValue("TRUE");
+check("a typed TRUE counts as went to time", clone(getLedger()).rulesGames[0].timeUp === true);
+pr = post({ fn: "deleteRulesGame", args: ["crules0000001"] });
+check("a rules-night game can be deleted", pr.ok && pr.result.rulesGames.length === 0 && rsh.getRange(2, 1).getValue() === "crules0000001", pr);
+pr = post({ fn: "restoreRulesGame", args: ["crules0000001"] });
+check("and restored", pr.ok && pr.result.rulesGames.length === 1, pr);
+pr = post({ fn: "deleteRulesGame", args: ["cnothere00001"] });
+check("deleting a game that isn't there says so", pr.ok === false && /could not be found/.test(pr.error), pr);
+pr = post({ fn: "saveRulesGame", args: [{ playedOn: "2027-01-10", seats: [{ player: "Adam" }] }] });
+check("a rules-night game needs two players", pr.ok === false && /at least two/.test(pr.error), pr);
+pr = post({ fn: "saveRulesGame", args: [{ playedOn: "2027-01-10", seats: [{ player: "Adam" }, { player: "adam" }] }] });
+check("and no one twice", pr.ok === false && /listed twice/.test(pr.error), pr);
+pr = post({ fn: "saveRulesGame", args: [{ playedOn: "", seats: [{ player: "Adam" }, { player: "Ben" }] }] });
+check("and a date", pr.ok === false && /date/.test(pr.error), pr);
+pr = post({ fn: "saveRulesGame", args: [{ playedOn: "2027-01-10", seats: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ player: "P" + n })), winner: 6 }] });
+r0 = pr.ok && pr.result.ledger.rulesGames.find((x) => x.seats.length === 6);
+check("at most six players, and a winner past them is dropped", !!r0 && r0.winner === null, pr.ok ? pr.result.ledger.rulesGames : pr);
+
 console.log(failures ? "\n" + failures + " FAILED" : "\nall passed");
 if (failures) Deno.exit(1);

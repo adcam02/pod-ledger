@@ -17,6 +17,12 @@
  * The "Settings" tab holds the pod name (row 1) and the latest groups drawn
  * by the group generator and saved for everyone (row 3).
  *
+ * Rules-night games are scored on their own, in a "Rules nights" tab made the first
+ * time one is saved: one row per game, with the event it was for, the winner (or
+ * "Went to time") and, for each player, their deck, who they gave their point to
+ * (their favourite deck at the table) and, in a game that went to time, whether they
+ * were already out. The page works out the points.
+ *
  * Once a week weeklyBackup copies the Games tab to a hidden "Backup yyyy-mm-dd"
  * tab and keeps the latest eight (View > Hidden sheets to see them).
  *
@@ -72,6 +78,13 @@ const PHOTO_MAX_BYTES = 6 * 1024 * 1024;
    dropped, or a game sent later from a phone that had no signal) updates one row instead of adding a second. */
 const CLIENT_ID = /^c[a-z0-9]{8,24}$/;
 
+const RULES_SHEET = 'Rules nights';
+const RULES_SEATS = 6;
+const RULES_HEAD = ['ID', 'Date', 'Event', 'Winner', 'Went to time', 'Minutes', 'Notes'];
+const RULES_SEAT0 = RULES_HEAD.length;                 // 0-based column of "P1 player"
+const RULES_DELETED = RULES_SEAT0 + RULES_SEATS * 4;   // 0-based column of "Deleted", then "Logged at" and "Updated at"
+const RULES_WIDTH = RULES_DELETED + 3;
+
 /* The old link: a page pointing people to the new address. */
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
@@ -87,6 +100,9 @@ const API = {
   restoreGame: function (id) { return restoreGame(id); },
   setPodName: function (name) { return setPodName(name); },
   saveTables: function (t) { return saveTables(t); },
+  saveRulesGame: function (g) { return saveRulesGame(g); },
+  deleteRulesGame: function (id) { return deleteRulesGame(id); },
+  restoreRulesGame: function (id) { return restoreRulesGame(id); },
 };
 
 /*
@@ -174,6 +190,33 @@ function saveTables(input) {
   });
 }
 
+function saveRulesGame(input) {
+  const game = sanitiseRulesGame_(input);
+  return withLock_(function () {
+    const sh = rulesSheet_();
+    const now = stamp_();
+    let row = findRow_(sh, game.id);
+    let loggedAt = now;
+    if (row) {
+      loggedAt = String(sh.getRange(row, RULES_DELETED + 2).getValue() || now);
+    } else {
+      row = Math.max(sh.getLastRow(), 1) + 1;
+      if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
+      game.id = CLIENT_ID.test(game.id) ? game.id : newId_();
+    }
+    sh.getRange(row, 1, 1, RULES_WIDTH).setNumberFormats([rulesFormats_()]).setValues([rulesRow_(game, loggedAt, now)]);
+    return { id: game.id, ledger: readLedger_() };
+  });
+}
+
+function deleteRulesGame(id) {
+  return setRulesDeleted_(id, true);
+}
+
+function restoreRulesGame(id) {
+  return setRulesDeleted_(id, false);
+}
+
 function weeklyBackup() {
   const props = PropertiesService.getScriptProperties();
   const last = Number(props.getProperty('lastBackup') || 0);
@@ -211,7 +254,42 @@ function readLedger_() {
     podName: settings ? clean_(settings.getRange(1, 2).getValue(), 40) : '',
     players: readPlayers_(ss),
     tonight: readTonight_(settings),
+    rulesGames: readRulesGames_(ss),
   };
+}
+
+function readRulesGames_(ss) {
+  const sh = ss.getSheetByName(RULES_SHEET);
+  const games = [];
+  if (!sh || sh.getLastRow() < 2) return games;
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, Math.min(RULES_WIDTH, sh.getMaxColumns())).getValues();
+  rows.forEach(function (r, i) {
+    while (r.length < RULES_WIDTH) r.push('');
+    if (!String(r[0]).trim() || String(r[RULES_DELETED]).trim()) return;
+    const seats = [];
+    for (let k = 0; k < RULES_SEATS; k++) {
+      const c = RULES_SEAT0 + k * 4;
+      const player = clean_(r[c], 40);
+      if (player) seats.push({ player: player, deck: clean_(r[c + 1], 120), vote: clean_(r[c + 2], 40), out: yes_(r[c + 3]) });
+    }
+    if (!seats.length) return;
+    const timeUp = yes_(r[4]);
+    let winner = null;
+    if (!timeUp) for (let j = 0; j < seats.length; j++) if (key_(seats[j].player) === key_(r[3]) && key_(r[3])) winner = j;
+    tidyRulesSeats_(seats, timeUp);
+    games.push({
+      id: String(r[0]).trim(),
+      playedOn: date_(r[1]),
+      createdAt: i + 2,
+      event: clean_(r[2], 80),
+      seats: seats,
+      winner: winner,
+      timeUp: timeUp,
+      minutes: int_(r[5], 1, 1440),
+      notes: String(r[6] == null ? '' : r[6]).replace(/\r\n?/g, '\n').trim().slice(0, 600),
+    });
+  });
+  return games;
 }
 
 function readTonight_(settings) {
@@ -339,6 +417,85 @@ function sanitiseTables_(input) {
   return { savedAt: stamp_(), tables: tables };
 }
 
+function sanitiseRulesGame_(g) {
+  if (!g || typeof g !== 'object') throw new Error('There was nothing to save.');
+  const playedOn = date_(g.playedOn);
+  if (!playedOn) throw new Error('Pick the date you played.');
+  const seats = (Array.isArray(g.seats) ? g.seats : []).slice(0, RULES_SEATS).map(function (s) {
+    s = s && typeof s === 'object' ? s : {};
+    return { player: clean_(s.player, 40), deck: clean_(s.deck, 120), vote: clean_(s.vote, 40), out: s.out === true };
+  });
+  if (seats.some(function (s) { return !s.player; })) throw new Error('Every player row needs a name.');
+  if (seats.length < 2) throw new Error('A game needs at least two players.');
+  const seen = {};
+  seats.forEach(function (s) {
+    const k = key_(s.player);
+    if (!k) throw new Error('Player names need at least one letter or number.');
+    if (seen[k]) throw new Error(s.player + ' is listed twice.');
+    seen[k] = true;
+  });
+  const timeUp = g.timeUp === true;
+  const w = g.winner;
+  const winner = !timeUp && typeof w === 'number' && w % 1 === 0 && w >= 0 && w < seats.length ? w : null;
+  tidyRulesSeats_(seats, timeUp);
+  return {
+    id: clean_(g.id, 40),
+    playedOn: playedOn,
+    event: clean_(g.event, 80),
+    seats: seats,
+    winner: winner,
+    timeUp: timeUp,
+    minutes: int_(g.minutes, 1, 1440),
+    notes: String(g.notes == null ? '' : g.notes).replace(/\r\n?/g, '\n').trim().slice(0, 600),
+  };
+}
+
+/*
+ * Each player's point goes to someone else at the table (matched to the name as it's written there), or nowhere.
+ * Being out only counts in a game that went to time, where players who were out don't give a point.
+ */
+function tidyRulesSeats_(seats, timeUp) {
+  seats.forEach(function (s, i) {
+    if (!timeUp) s.out = false;
+    let to = '';
+    for (let j = 0; j < seats.length; j++) if (j !== i && key_(s.vote) && key_(seats[j].player) === key_(s.vote)) to = seats[j].player;
+    s.vote = s.out ? '' : to;
+  });
+}
+
+function rulesRow_(g, loggedAt, updatedAt) {
+  const row = [];
+  for (let i = 0; i < RULES_WIDTH; i++) row.push('');
+  row[0] = g.id;
+  row[1] = g.playedOn;
+  row[2] = g.event;
+  row[3] = g.winner === null ? '' : g.seats[g.winner].player;
+  row[4] = g.timeUp ? 'Yes' : '';
+  row[5] = g.minutes === null ? '' : g.minutes;
+  row[6] = g.notes;
+  g.seats.forEach(function (s, k) {
+    const c = RULES_SEAT0 + k * 4;
+    row[c] = s.player;
+    row[c + 1] = s.deck;
+    row[c + 2] = s.vote;
+    row[c + 3] = s.out ? 'Out' : '';
+  });
+  row[RULES_DELETED + 1] = loggedAt;
+  row[RULES_DELETED + 2] = updatedAt;
+  return row.map(text_);
+}
+
+function setRulesDeleted_(id, deleted) {
+  return withLock_(function () {
+    const sh = rulesSheet_();
+    const row = findRow_(sh, clean_(id, 40));
+    if (!row) throw new Error('That game could not be found. It may have been removed from the spreadsheet.');
+    sh.getRange(row, RULES_DELETED + 1).setValue(deleted ? 'deleted' : '');
+    sh.getRange(row, RULES_DELETED + 3).setValue(stamp_());
+    return readLedger_();
+  });
+}
+
 function rowFromGame_(g, loggedAt, updatedAt) {
   const row = [];
   for (let i = 0; i < WIDTH; i++) row.push('');
@@ -411,6 +568,23 @@ function gamesSheet_() {
     for (let i = 0; i < rows; i++) grid.push(f);
     sh.getRange(2, 1, rows, WIDTH).setNumberFormats(grid);
   }
+  return sh;
+}
+
+function rulesSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(RULES_SHEET);
+  if (sh) {
+    if (sh.getMaxColumns() < RULES_WIDTH) sh.insertColumnsAfter(sh.getMaxColumns(), RULES_WIDTH - sh.getMaxColumns());
+    return sh;
+  }
+  sh = ss.insertSheet(RULES_SHEET);
+  if (sh.getMaxColumns() < RULES_WIDTH) sh.insertColumnsAfter(sh.getMaxColumns(), RULES_WIDTH - sh.getMaxColumns());
+  const headers = RULES_HEAD.slice();
+  for (let k = 1; k <= RULES_SEATS; k++) headers.push('P' + k + ' player', 'P' + k + ' deck', 'P' + k + ' point to', 'P' + k + ' out at time');
+  headers.push('Deleted', 'Logged at', 'Updated at');
+  sh.getRange(1, 1, 1, RULES_WIDTH).setValues([headers]).setFontWeight('bold').setBackground('#e8ecf0');
+  sh.setFrozenRows(1);
   return sh;
 }
 
@@ -502,6 +676,13 @@ function formats_() {
   return f;
 }
 
+function rulesFormats_() {
+  const f = [];
+  for (let i = 0; i < RULES_WIDTH; i++) f.push('@');
+  f[5] = '0';
+  return f;
+}
+
 /* ---------- helpers ---------- */
 
 function withLock_(fn) {
@@ -538,6 +719,13 @@ function clean_(v, max) {
 function key_(v) {
   return String(v == null ? '' : v).normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/* A yes/no cell typed by hand: anything but blank, "no", "false" or "0" counts as yes. */
+function yes_(v) {
+  if (v === true) return true;
+  const s = key_(v);
+  return !!s && s !== 'no' && s !== 'n' && s !== 'false' && s !== '0';
 }
 
 function int_(v, lo, hi) {

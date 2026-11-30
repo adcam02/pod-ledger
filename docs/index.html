@@ -1077,7 +1077,9 @@ select.in.first-pick { max-width: 20rem; }
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; margin-bottom: 20px;
   padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
 }
-@media (max-width: 560px) { .rn-next { grid-template-columns: auto minmax(0, 1fr); } .rn-jump { grid-column: 1 / -1; justify-self: start; } }
+.rn-next-acts { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.rn-next-acts .icon, #rnScores .panel-actions .icon { width: 18px; height: 18px; }
+@media (max-width: 560px) { .rn-next { grid-template-columns: auto minmax(0, 1fr); } .rn-next-acts { grid-column: 1 / -1; } }
 .rn-cal { display: grid; width: 66px; border-radius: 12px; overflow: hidden; text-align: center; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .rn-cal-m { padding: 3px 0; background: var(--grad-sm, var(--mythic)); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .rn-cal-d { padding-top: 3px; font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.1; }
@@ -1140,6 +1142,83 @@ select.in.first-pick { max-width: 20rem; }
 .rn-card .rc-big { font-size: 28px; }
 .rn-card-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .rn-card:hover .rn-card-name { text-decoration: underline; }
+.rn-warn { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--line-strong); background: var(--surface-2); color: var(--ink-2); font-size: 14.5px; }
+.rn-board { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rn-row {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "rank who pts" "rank split pts"; align-items: center; gap: 1px 12px;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2);
+}
+.rn-row.is-top { border-color: var(--mythic); box-shadow: inset 0 0 0 1px var(--mythic); }
+.rn-rank { grid-area: rank; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-weight: 800; font-variant-numeric: tabular-nums; }
+.rn-row.is-top .rn-rank { border-color: transparent; background: var(--grad-sm, var(--mythic)); color: #fff; }
+.rn-who { grid-area: who; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+.rn-who b { font-size: 17px; }
+.rn-deck { color: var(--muted); font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.rn-pts { grid-area: pts; color: var(--ink-2); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.rn-pts b { font-family: var(--font-display); font-size: 28px; color: var(--ink); }
+.rn-split { grid-area: split; color: var(--muted); font-size: 13.5px; }
+.rn-fav { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--mythic-soft); color: var(--ink); }
+.rn-fav .icon { flex: none; width: 20px; height: 20px; }
+.rn-how { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
+.rn-games-h { margin: 20px 0 8px; font-size: 16px; }
+.rn-games { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 760px) { .rn-games { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.rn-game { min-width: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.rn-game-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.rn-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 700; }
+.rn-chip .icon { width: 15px; height: 15px; }
+.rn-chip.rn-won { border-color: transparent; background: var(--mythic-soft); }
+.rn-chip.rn-time { border-style: dashed; border-color: var(--line-strong); }
+.rn-game-meta { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.rn-game ul { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.rn-game li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+.rn-gp { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; text-align: right; font-variant-numeric: tabular-nums; }
+.rn-gp.is-zero { color: var(--muted); }
+.rn-gw { display: grid; min-width: 0; }
+.rn-gw small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.rn-notes { margin: 10px 0 0; color: var(--ink-2); font-size: 14px; white-space: pre-line; }
+.rn-game-acts { display: flex; gap: 16px; margin-top: 10px; }
+.rn-timer.is-up { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, #E5484D, #F76B15) border-box; animation: rn-pulse 1.6s ease-in-out infinite; }
+@keyframes rn-pulse { 50% { box-shadow: 0 0 0 7px rgba(229, 72, 77, .22), var(--shadow); } }
+.rn-timer.is-up .gt-clock { color: #E5484D; }
+.rn-bar { height: 8px; overflow: hidden; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); }
+.rn-bar span { display: block; width: 0; height: 100%; background: var(--grad-sm, var(--mythic)); transition: width .5s linear; }
+.rn-timer.is-up .rn-bar span { background: #E5484D; }
+.rn-timer .gt-done { color: var(--ink); }
+.rn-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.rn-pick {
+  appearance: none; display: inline-grid; justify-items: start; align-content: center; min-height: 44px; padding: 7px 14px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font: inherit; font-weight: 700; text-align: left;
+}
+.rn-pick:hover { border-color: var(--ink-2); }
+.rn-pick-main { display: inline-flex; align-items: center; gap: 6px; }
+.rn-pick .icon { width: 16px; height: 16px; }
+.rn-pick small { max-width: 24ch; color: var(--muted); font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.rn-pick[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.rn-pick[aria-pressed="true"] small { color: color-mix(in oklab, var(--surface) 78%, transparent); }
+#rnAlive .hint { margin: 6px 0 8px; }
+.rn-vote { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.rn-vote + .rn-vote { margin-top: 10px; }
+.rn-vote.is-out { color: var(--muted); }
+.rn-vote-who b { color: var(--ink); }
+.rn-seats { display: grid; gap: 10px; }
+.rn-seat { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.rn-seat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 17px; }
+.rn-guest { display: inline-flex; flex: 1 1 240px; gap: 6px; }
+.rn-guest .in { flex: 1; min-width: 0; }
+.rn-empty { margin: 0; }
+.rn-preview { padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--line-strong); }
+.rn-preview p { margin: 0; }
+.rn-preview h4 { margin: 0 0 8px; font-size: 16px; }
+.rn-prev { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rn-prev li { display: grid; min-width: 76px; padding: 6px 12px; border-radius: 10px; background: var(--surface-2); }
+.rn-prev li span { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.rn-prev li small { color: var(--muted); font-size: 12.5px; }
+.rn-pill.is-up { background: #C62828; color: #fff; }
+.rn-pill.rn-stack { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 640px) { .rn-pill.rn-stack { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .rn-timer.is-up { animation: none; } .rn-bar span { transition: none; } }
+[data-look="arcade"] :is(.rn-row, .rn-game, .rn-vote, .rn-seat, .rn-prev li) { background: var(--glass-hi); border-color: var(--glass-line); }
 [data-look="arcade"] :is(.rn-next) {
   background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
   border-color: var(--glass-line); border-radius: 18px; box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow);
@@ -1723,9 +1802,10 @@ select.in.first-pick { max-width: 20rem; }
     </div>
   </section>
 
-  <section class="view" id="view-rules" aria-labelledby="h-rules" hidden>
-    <!-- Rules nights. Everything here is written out by hand: for each new event, change the date (in the box at the top,
-         its data-rn-countdown and the theme's subtitle), the theme and the ideas, and add it to What's new. -->
+  <section class="view" id="view-rules" aria-labelledby="h-rules" data-rn-event="Arthur and his sword" hidden>
+    <!-- Rules nights. Everything here is written out by hand: for each new event, change data-rn-event above (new games
+         are scored under it, so the scores start afresh), the date (in the box at the top, its data-rn-countdown and the
+         theme's subtitle), the theme and the ideas, and add it to What's new. -->
     <div class="section-head"><div><h2 id="h-rules">Rules nights</h2><p class="count">Our custom rules nights: the rules that always apply, the next event’s theme and some ideas to get you building.</p></div></div>
     <div class="rn-next">
       <div class="rn-cal" aria-hidden="true"><span class="rn-cal-m">Jan</span><span class="rn-cal-d">10</span><span class="rn-cal-w">Sun</span></div>
@@ -1734,9 +1814,20 @@ select.in.first-pick { max-width: 20rem; }
         <p class="rn-next-title">Arthur and his sword</p>
         <p class="rn-next-when">Sunday 10 January 2027, 4pm to 10pm <span class="rn-tag">Pencilled in, flexible</span> <span class="rn-tag rn-soon" data-rn-countdown="2027-01-10" hidden></span></p>
       </div>
-      <button type="button" class="btn btn-quiet rn-jump" data-rn-jump="rnTheme">See the theme</button>
+      <div class="rn-next-acts">
+        <button type="button" class="btn btn-mythic" data-go="rnlog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg>Log a game</button>
+        <button type="button" class="btn btn-quiet" data-rn-jump="rnTheme">See the theme</button>
+      </div>
     </div>
     <div class="rn-grid">
+      <section class="panel" id="rnScores" aria-labelledby="h-rn-scores">
+        <div class="chart-head">
+          <div><h3 id="h-rn-scores">Scores</h3><p class="chart-sub" id="rnScoresSub"></p></div>
+          <label class="field inline" id="rnEventPick" hidden><span class="lab">Event</span><select class="in" id="rnEventSel"></select></label>
+        </div>
+        <div id="rnScoresBody"></div>
+        <div class="panel-actions"><button type="button" class="btn btn-mythic btn-lg" data-go="rnlog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg>Log a rules-night game</button></div>
+      </section>
       <section class="panel" aria-labelledby="h-rn-standing">
         <div class="chart-head"><div><h3 id="h-rn-standing">Standing rules</h3><p class="chart-sub">These apply at every rules night</p></div></div>
         <div class="rn-rules">
@@ -1817,6 +1908,57 @@ select.in.first-pick { max-width: 20rem; }
         </ul>
       </section>
     </div>
+  </section>
+
+  <section class="view" id="view-rnlog" aria-labelledby="rnLogTitle" hidden>
+    <div class="section-head">
+      <div><h2 id="rnLogTitle">Log a rules-night game</h2><p class="count" id="rnLogEvent"></p></div>
+      <button type="button" class="link" data-go="rules">Back to Rules nights</button>
+    </div>
+    <form class="logform" id="rnForm" novalidate autocomplete="off">
+      <p class="rn-warn" id="rnNotReady" hidden>Saving rules-night games needs a quick one-off update to the ledger’s spreadsheet. Until then the timer works, but games can’t be saved.</p>
+      <section class="gtimer rn-timer is-idle" id="rnTimer" aria-labelledby="rnTimerTitle">
+        <div class="gt-head">
+          <span class="gt-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg></span>
+          <div><h3 class="gt-title" id="rnTimerTitle">1.5 hour timer</h3><p class="gt-sub">Start it when the game begins. It keeps the screen awake and beeps at zero (unless the phone’s on silent).</p></div>
+        </div>
+        <div class="gt-face"><span class="gt-clock" id="rnClock" role="timer" aria-labelledby="rnTimerTitle">1:30:00</span><span class="gt-state" id="rnState"></span></div>
+        <div class="rn-bar" aria-hidden="true"><span id="rnBar"></span></div>
+        <div class="gt-actions" id="rnTimerActs"></div>
+      </section>
+
+      <fieldset class="block">
+        <legend>Who’s playing</legend>
+        <div class="regulars" id="rnQuick"></div>
+        <div class="rn-seats" id="rnSeats"></div>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>How did it end?</legend>
+        <div class="rn-picks" id="rnEnd"></div>
+        <div id="rnAlive"></div>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>Favourite decks</legend>
+        <p class="hint">Each player gives 1 point to their favourite deck at the table (not their own). Tap again to take it back.</p>
+        <div id="rnVotes"></div>
+      </fieldset>
+
+      <div class="rn-preview" id="rnPreview" aria-live="polite"></div>
+
+      <div class="field-row">
+        <label class="field"><span>Date played</span><input class="in" type="date" id="rn-date" required></label>
+        <label class="field"><span>Length in minutes</span><input class="in" id="rn-mins" inputmode="numeric" maxlength="4" placeholder="Fills in from the timer"></label>
+      </div>
+      <label class="field"><span>Notes</span><textarea class="in" id="rn-notes" rows="2" maxlength="600" placeholder="Optional"></textarea></label>
+
+      <div class="form-errors" id="rnErrors" role="alert" hidden></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-mythic btn-lg" id="rnSave">Save game</button>
+        <button type="button" class="link" id="rnClear">Start over</button>
+      </div>
+    </form>
   </section>
 
   <section class="view" id="view-player" aria-labelledby="plName" hidden>
@@ -1988,7 +2130,7 @@ select.in.first-pick { max-width: 20rem; }
   <div class="cd-body">
     <h2 id="newsTitle">What’s new</h2>
     <ul class="news-list">
-      <li><b>Rules nights</b> (Rules in the bar along the bottom on phones): the standing rules (scoring, the $100 budget, combos and no Sol Ring), the next event’s theme, <b>Arthur and his sword</b>, pencilled in for Sunday 10 January, and some ideas to get you building</li>
+      <li><b>Rules nights</b> (Rules in the bar along the bottom on phones): the standing rules, the next event’s theme (<b>Arthur and his sword</b>, pencilled in for Sunday 10 January) and ideas to get building. Log rules-night games there with the <b>1.5 hour timer</b>, pick each player’s favourite deck, and the scores add up by themselves, separate from the regular standings.</li>
       <li><b>A game timer</b> at the top of Log a game: start it when the game begins, stop it at the end and the length fills itself in</li>
       <li><b>Same table again:</b> after saving a game, or with Again on any game, the next one starts with the same players and decks</li>
       <li><b>The colours change:</b> each day the page takes on a different deck that’s doing well, and on game night it’s the latest winner’s. Tap the line under the pod’s name for another.</li>
@@ -1997,6 +2139,7 @@ select.in.first-pick { max-width: 20rem; }
     <div class="cd-actions"><button type="button" class="btn btn-mythic" id="newsDone">Got it</button></div>
   </div>
 </dialog>
+<button type="button" class="gt-pill rn-pill" id="rnPill" data-go="rnlog" hidden><span class="gt-dot" aria-hidden="true"></span><span id="rnPillLbl">Time left</span><span class="gt-pill-time" id="rnPillTime">1:30:00</span><span class="gt-pill-go" aria-hidden="true">Open</span></button>
 <button type="button" class="gt-pill" id="gtPill" hidden><span class="gt-dot" aria-hidden="true"></span><span id="gtPillLbl">Game timer</span><span class="gt-pill-time" id="gtPillTime">0:00</span><span class="gt-pill-go" aria-hidden="true">Open</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" class="toast-act" id="toastAct" hidden></button></div>
 <div class="viz-tip" id="vizTip" role="tooltip" hidden></div>
@@ -2009,7 +2152,7 @@ select.in.first-pick { max-width: 20rem; }
    (made by tools/commanders.py; the tags are explained in THEMES below). */
 const COMMANDER_TSV = "Syr Konrad, the Grim\tB\txmpK\t2\nEtali, Primal Storm\tR\tkobD\t2\nRagavan, Nimble Pilferer\tR\takCP\t2\nBraids, Arisen Nightmare\tB\txrhS\t3\nAzusa, Lost but Seeking\tG\t\t1\nLoran of the Third Path\tW\tr\t2\nToski, Bearer of Secrets\tG\tkrC\t3\nKutzil, Malamet Exemplar\tWG\tkrnC\t2\nSelvala, Heart of the Wilds\tG\tbrN\t2\nLotho, Corrupt Shirriff\tWB\taU\t1\nMondrak, Glory Dominus\tW\txS\t2\nSram, Senior Edificer\tW\taevr\t1\nGhalta, Primal Hunger\tG\tbD\t1\nSheoldred, the Apocalypse\tB\tlrh\t2\nTatyova, Benthic Druid\tUG\tldrNP\t1\nVito, Thorn of the Dusk Rose\tB\tlS\t1\nAdeline, Resplendent Cathar\tW\ttkK\t2\nBirgi, God of Storytelling\tR\t\t3\nSix\tG\tgkdN\t2\nEmry, Lurker of the Loch\tU\tgaWP\t2\nMangara, the Diplomat\tW\tr\t2\nElas il-Kor, Sadistic Pilgrim\tWB\tlxp\t2\nGoreclaw, Terror of Qal Sisma\tG\tkbC\t2\nPurphoros, God of the Forge\tR\ttpb\t3\nSheoldred, Whispering One\tB\tgxb\t2\nAvacyn, Angel of Hope\tW\tbK\t1\nVeyran, Voice of Duality\tUR\tsfW\t2\nPeregrin Took\tG\taxrU\t2\nNiv-Mizzet, Parun\tUR\tsrpDW\t3\nUrza, Lord High Artificer\tU\tta\t3\nDanitha Capashen, Paragon\tW\tevK\t1\nTalrand, Sky Summoner\tU\ttsWP\t1\nSai, Master Thopterist\tU\ttaxr\t2\nEtali, Primal Conqueror\tRG\tkbiD\t3\nAurelia, the Warleader\tWR\tkK\t2\nAshaya, Soul of the Wild\tG\td\t2\nAyara, First of Locthwain\tB\tlxrpN\t2\nYawgmoth, Thran Physician\tB\tcxr\t2\nAesi, Tyrant of Gyre Strait\tUG\tdrP\t1\nDelney, Streetwise Lookout\tW\tf\t2\nKodama of the West Tree\tG\tkbdS\t2\nElesh Norn, Grand Cenobite\tW\tt\t2\nLoot, Exuberant Explorer\tG\td\t3\nBoromir, Warden of the Tower\tW\tU\t2\nRishkar, Peema Renegade\tG\tcN\t2\nPadeem, Consul of Innovation\tU\tar\t2\nSolphim, Mayhem Dominus\tR\tS\t2\nThe Gitrog Monster\tBG\txdrbCS\t3\nBristly Bill, Spine Sower\tG\tcdN\t2\nKrenko, Tin Street Kingpin\tR\ttck\t1\nOjer Taq, Deepest Foundation\tW\tt\t3\nOld Gnawbone\tG\takbD\t1\nJaheira, Friend of the Forest\tG\ttN\t1\nOmnath, Locus of Rage\tRG\ttdpy\t2\nMoraug, Fury of Akoum\tR\tkdb\t2\nKardur, Doomscourge\tBR\tlkpS\t2\nKodama of the East Tree\tG\tbS\t2\nTorbran, Thane of Red Fell\tR\t\t1\nHeliod, Sun-Crowned\tW\tcel\t3\nTataru Taru\tW\tarhU\t2\nArasta of the Endless Web\tG\tts\t1\nSythis, Harvest's Hand\tWG\telrN\t1\nYahenni, Undying Partisan\tB\tcxS\t2\nElesh Norn, Mother of Machines\tW\tf\t2\nChatterfang, Squirrel General\tBG\ttxC\t2\nKarlach, Fury of Avernus\tR\tk\t2\nJhoira, Weatherlight Captain\tUR\tr\t1\nLathliss, Dragon Queen\tR\ttybD\t2\nSakashima of a Thousand Faces\tU\tq\t2\nK'rrik, Son of Yawgmoth\tB\tcS\t2\nGhalta, Stampede Tyrant\tG\tbD\t1\nThe Reality Chip\tU\tvPR\t2\nKrenko, Mob Boss\tR\tty\t1\nMarvin, Murderous Mimic\tC\tR\t1\nVivi Ornitier\tUR\tcspWU\t2\nMuldrotha, the Gravetide\tUBG\tgb\t1\nKozilek, Butcher of Truth\tC\trbD\t2\nAnim Pakal, Thousandth Moon\tWR\ttcky\t2\nDrakuseth, Maw of Flames\tR\tkpbD\t1\nNezahal, Primal Tide\tU\tsrbD\t3\nGisela, Blade of Goldnight\tWR\tK\t3\nSkrelv, Defector Mite\tW\tniR\t2\nLumra, Bellow of the Woods\tG\tgdC\t2\nVilis, Broker of Blood\tB\trbS\t2\nShalai, Voice of Plenty\tWG\tcK\t2\nTitania, Protector of Argoth\tG\ttgd\t2\nTekuthal, Inquiry Dominus\tU\tcS\t2\nKambal, Profiteering Mayor\tWB\ttlpq\t2\nKediss, Emberclaw Familiar\tR\tC\t1\nCaptain Lannery Storm\tR\taxkP\t2\nNeheb, the Eternal\tR\tpS\t1\nZopandrel, Hunger Dominus\tG\txbS\t2\nMarwyn, the Nurturer\tG\tcyN\t1\nMagda, Brazen Outlaw\tR\tay\t2\nXenagos, God of Revels\tRG\tb\t2\nWan Shi Tong, Librarian\tU\tcrCSU\t3\nJunji, the Midnight Sky\tB\tgySD\t3\nSephiroth, Fabled SOLDIER\tB\tlxkrpU\t3\nKogla, the Titan Ape\tG\tkbny\t3\nVorinclex, Monstrous Raider\tG\tb\t3\nLiberator, Urza's Battlethopter\tC\tcaR\t3\nElectro, Assaulting Battery\tR\tsU\t3\nRosie Cotton of South Lane\tW\tcaU\t2\nElenda, the Dusk Rose\tWB\ttcxSK\t2\nSaryth, the Viper's Fang\tG\tW\t2\nKambal, Consul of Allocation\tWB\tsl\t1\nKiki-Jiki, Mirror Breaker\tR\tq\t2\nMahadi, Emporium Master\tBR\taS\t1\nAlexios, Deimos of Kosmos\tR\tcbnU\t2\nValgavoth, Terror Eater\tB\txbSD\t3\nThassa, Deep-Dwelling\tU\tfb\t3\nMikaeus, the Unhallowed\tB\ttyS\t2\nJadar, Ghoulcaller of Nephalia\tB\ttW\t1\nUlamog, the Ceaseless Hunger\tC\tkbD\t2\nTeysa Karlov\tWB\ttf\t2\nLaelia, the Blade Reforged\tR\tckS\t2\nBaral, Chief of Compliance\tU\tsrW\t2\nSephara, Sky's Blade\tW\tbK\t2\nAtsushi, the Blazing Sky\tR\tabSD\t3\nKinnan, Bonder Prodigy\tUG\tyN\t3\nAtarka, World Render\tRG\tvbyD\t1\nUlamog, the Infinite Gyre\tC\tnbD\t3\nGlissa Sunslayer\tBG\tkrnSN\t3\nHaliya, Guided by Light\tW\talr\t2\nAdrix and Nev, Twincasters\tUG\tWP\t1\nRankle, Master of Pranks\tB\txkr\t3\nLae'zel, Vlaakith's Champion\tW\t\t2\nBeledros Witherbloom\tBG\ttldD\t2\nIroas, God of Victory\tWR\tkb\t3\nKoma, Cosmos Serpent\tUG\ttxnbP\t3\nMiirym, Sentinel Wyrm\tURG\tqybSD\t1\nIsshin, Two Heavens as One\tWBR\tfK\t1\nThalia, Heretic Cathar\tW\t\t1\nOdric, Lunarch Marshal\tW\tvb\t3\nMeren of Clan Nel Toth\tBG\tcgx\t3\nGanax, Astral Hunter\tR\tayD\t2\nMyrel, Shield of Argive\tW\ttkny\t2\nOjer Axonil, Deepest Might\tR\tb\t3\nCodsworth, Handy Helper\tW\tevRU\t2\nDrana, Liberator of Malakir\tB\tckS\t1\nCloud, Midgar Mercenary\tW\tvfU\t2\nKozilek, the Great Distortion\tC\trnbD\t2\nUlamog, the Defiler\tC\tcxbD\t3\nMazirek, Kraul Death Priest\tBG\tcx\t1\nFeldon of the Third Path\tR\tgq\t2\nSurrak and Goreclaw\tG\tcbC\t2\nAshling, Flame Dancer\tR\tsrp\t3\nPhelia, Exuberant Shepherd\tW\tckfC\t2\nMalcolm, Alluring Scoundrel\tU\tkrP\t2\nUro, Titan of Nature's Wrath\tUG\tglkdrbD\t2\nTergrid, God of Fright\tB\tgxp\t3\nMorophon, the Boundless\tWUBRG\tyb\t3\nMaelstrom Wanderer\tURG\tzb\t1\nLosheel, Clockwork Scholar\tW\tar\t2\nGiada, Font of Hope\tW\tcyK\t2\nThe Gaffer\tW\trU\t1\nZetalpa, Primal Dawn\tW\tvbD\t1\nChainer, Nightmare Adept\tBR\tg\t2\nGrenzo, Havoc Raiser\tR\tkh\t3\nTetsuko Umezawa, Fugitive\tU\t\t1\nGwenna, Eyes of Gaea\tG\tcbN\t2\nAlesha, Who Laughs at Fate\tBR\tcgk\t2\nArdenn, Intrepid Archaeologist\tW\tev\t2\nJin-Gitaxias, Core Augur\tU\tr\t2\nMassacre Girl, Known Killer\tB\txr\t2\nChameleon, Master of Disguise\tU\tqU\t1\nJaxis, the Troublemaker\tR\trq\t2\nThe Scarab God\tUB\tgnpqy\t3\nJin-Gitaxias, Progress Tyrant\tU\tsq\t3\nLyra Dawnbringer\tW\tyK\t3\nDaxos, Blessed by the Sun\tW\tlx\t1\nDelina, Wild Mage\tR\ttkzqN\t3\nThe Locust God\tUR\ttr\t3\nTalion, the Kindly Lord\tUB\tr\t2\nShigeki, Jukai Visionary\tG\tgdN\t3\nTannuk, Memorial Ensign\tRG\tdrp\t2\nVorinclex, Voice of Hunger\tG\tbn\t2\nMassacre Girl\tB\tx\t2\nGhalta and Mavren\tWG\ttkbSD\t3\nUrabrask the Hidden\tR\t\t1\nAurelia, the Law Above\tWR\tlrK\t2\nKnuckles the Echidna\tR\tavkbU\t2\nBartolomé del Presidio\tWB\tcxSK\t1\nGrand Arbiter Augustin IV\tWU\tn\t2\nKami of the Crescent Moon\tU\trS\t1\nJarad, Golgari Lich Lord\tBG\tgxpSN\t2\nZacama, Primal Calamity\tWRG\tlbdnD\t3\nJuri, Master of the Revue\tBR\tcxp\t1\nKorvold, Fae-Cursed King\tBRG\tcxkrD\t2\nEmrakul, the Promised End\tC\tgboD\t2\nBennie Bracks, Zoologist\tW\trN\t1\nHonest Rutstein\tBG\tgbW\t1\nThe Walls of Ba Sing Se\tC\tRU\t1\nBreena, the Demagogue\tWB\tcrCW\t2\nArwen, Weaver of Hope\tG\tcNU\t1\nPassionate Archaeologist\tR\tp#\t2\nRazaketh, the Foulblooded\tB\txbS\t1\nDragonlord Dromoka\tWG\tnD\t2\nKazuul, Tyrant of the Cliffs\tR\ttk\t2\nMultani, Yavimaya's Avatar\tG\tgbd\t2\nDrivnod, Carnage Dominus\tB\tgfbS\t2\nUrabrask\tR\tgsaef\t3\nInti, Seneschal of the Sun\tR\tckbK\t2\nDrana and Linvala\tWB\tSK\t2\nOb Nixilis, the Fallen\tB\tcdS\t1\nTeshar, Ancestor's Apostle\tW\tgC\t1\nThassa, God of the Sea\tU\t\t3\nVarragoth, Bloodsky Sire\tB\tS\t1\nMaha, Its Feathers Night\tB\tbC\t2\nVenser, Shaper Savant\tU\tW\t1\nGix, Yawgmoth Praetor\tB\tr\t3\nLathril, Blade of the Elves\tBG\ttlkpyN\t2\nMikaeus, the Lunarch\tW\tc\t2\nMagda, the Hoardmaster\tR\ttax\t2\nGrazilaxx, Illithid Scholar\tU\tkrS\t2\nSheoldred\tB\texnf\t3\nHalana and Alena, Partners\tRG\tc\t2\nDaretti, Scrap Savant\tR\tgaxr\t3\nSakashima the Impostor\tU\tq\t2\nEladamri, Korvecdal\tG\tN\t3\nThe Council of Four\tWU\ttr\t2\nArixmethes, Slumbering Isle\tUG\tbDP\t3\nOjer Kaslem, Deepest Growth\tG\tkbd\t3\nAkiri, Fearless Voyager\tWR\tvkr\t2\nAerith Gainsborough\tW\tclU\t2\nSarkhan, Soul Aflame\tUR\tqy\t2\nNissa, Resurgent Animist\tG\tdyN\t3\nNashi, Moon Sage's Scion\tB\tko\t2\nPearl-Ear, Imperial Advisor\tW\terC\t2\nGonti, Lord of Luxury\tB\t\t3\nSelvala, Explorer Returned\tWG\tlrhN\t2\nKoma, World-Eater\tUG\ttkbP\t2\nLiesa, Forgotten Archangel\tWB\txK\t2\nBalmor, Battlemage Captain\tUR\ttsbCW\t1\nBruvac the Grandiloquent\tU\t\t1\nKwain, Itinerant Meddler\tWU\tlrhCW\t1\nBrudiclad, Telchor Engineer\tUR\ttqR\t2\nRuby, Daring Tracker\tRG\tkb\t2\nNiv-Mizzet, Visionary\tUR\trDW\t2\nThe Mindskinner\tU\tmbS\t2\nKlauth, Unrivaled Ancient\tRG\tkD\t2\nProsper, Tome-Bound\tBR\taW\t2\nKitsa, Otterball Elite\tU\tsrqCW\t3\nLier, Disciple of the Drowned\tU\tgsW\t2\nGeneral Kreat, the Boltbringer\tR\ttkpy\t2\nThe Cabbage Merchant\tG\tsaxU\t2\nMina and Denn, Wildborn\tRG\tbdN\t2\nDragonhawk, Fate's Tempest\tR\tkbpCD\t3\nJetmir, Nexus of Revels\tWRG\ttvbCS\t3\nKokusho, the Evening Star\tB\tlpSD\t1\nSquee, the Immortal\tR\tg\t1\nRev, Tithe Extractor\tB\tak\t3\nToxrill, the Corrosive\tUB\ttxrbS\t3\nArabella, Abandoned Doll\tWR\tlkpR\t2\nPlargg and Nassari\tR\t\t3\nValgavoth, Harrower of Souls\tBR\tcrSD\t2\nAgent of the Iron Throne\tB\tp#\t2\nEzuri, Renegade Leader\tG\ttbyN\t1\nBrago, King Eternal\tWU\tkfS\t2\nOrthion, Hero of Lavabrink\tR\tq\t3\nAtraxa, Praetors' Voice\tWUBG\tcSK\t1\nBruenor Battlehammer\tWR\tv\t2\nLightning, Army of One\tWR\tkbU\t2\nSamwise Gamgee\tWG\tgaxU\t2\nRograkh, Son of Rohgahh\tR\tb\t1\nAlibou, Ancient Witness\tWR\takpR\t2\nAnimar, Soul of Elements\tURG\tcb\t2\nThalia, Guardian of Thraben\tW\tsn\t1\nHalvar, God of Battle\tW\tev\t3\nLord Skitter, Sewer King\tB\ttgnoy\t2\nBruna, the Fading Light\tW\tgSK\t1\nGhoulcaller Gisa\tB\ttxW\t1\nGod-Eternal Oketra\tW\ttvS\t2\nIoreth of the Healing House\tU\tU\t1\nGonti, Night Minister\tB\ta\t3\nUreni of the Unwritten\tURG\tbSD\t2\nEmrakul, the World Anew\tC\tobD\t3\nBugenhagen, Wise Elder\tG\tbrU\t2\nDionus, Elvish Archdruid\tG\tcyN\t2\nYarok, the Desecrated\tUBG\tfS\t2\nGishath, Sun's Avatar\tWRG\tkbyD\t2\nKona, Rescue Beastie\tG\t\t2\nY'shtola Rhul\tU\tnfCNU\t2\nKozilek, the Broken Reality\tC\ttrbD\t2\nPantlaza, Sun-Favored\tWRG\tyD\t2\nThe Lord of Pain\tBR\tl\t2\nOdric, Master Tactician\tW\tk\t2\nIlharg, the Raze-Boar\tR\tkbC\t3\nZul Ashur, Lich Lord\tB\tgSW\t1\nEsika, God of the Tree\tWUBRG\t\t3\nAlandra, Sky Dreamer\tU\ttryWP\t2\nInga and Esika\tUG\tr\t2\nGogo, Mysterious Mime\tR\tqWU\t3\nY'shtola, Night's Blessed\tWUB\tslrpCWU\t2\nKarn, Legacy Reforged\tC\taR\t3\nGlóin, Dwarf Emissary\tR\taxhU\t2\nMogis, God of Slaughter\tBR\txb\t2\nThe Jolly Balloon Man\tWR\tq\t3\nDoc Aurlock, Grizzled Genius\tUG\tgCN\t1\nYuriko, the Tiger's Shadow\tUB\tkpy\t2\nCid, Freeflier Pilot\tW\tgavU\t2\nGisela, the Broken Blade\tW\tSK\t2\nThe Earth King\tG\ttkbdU\t2\nTinybones, the Pickpocket\tB\tkoS\t2\nThrasios, Triton Hero\tUG\tdrWP\t2\nKellogg, Dangerous Mind\tBR\takoU\t2\nKogla and Yidaro\tRG\tgbrCDP\t3\nVega, the Watcher\tWU\trCS\t1\nNiv-Mizzet, the Firemind\tUR\trpDW\t2\nBaird, Steward of Argive\tW\tn\t1\nTinybones, Bauble Burglar\tB\tgoS\t3\nAclazotz, Deepest Betrayal\tB\ttkdrhC\t3\nImoti, Celebrant of Bounty\tUG\tbzN\t1\nMari, the Killing Quill\tB\taxkryS\t3\nShadrix Silverquill\tWB\ttcvrD\t3\nLinvala, Keeper of Silence\tW\tK\t1\nZack Fair\tW\tcvU\t2\nTeval, the Balanced Scale\tUBG\ttgkdSD\t2\nTifa Lockhart\tG\tbdU\t1\nDwynen, Gilt-Leaf Daen\tG\ttlkyN\t2\nChulane, Teller of Tales\tWUG\tdrnN\t2\nRakdos, Lord of Riots\tBR\tbnS\t2\nQuesting Beast\tG\t\t3\nSkithiryx, the Blight Dragon\tB\tiSD\t3\nThe Ur-Dragon\tWUBRG\tkrybD\t3\nDeadpool, Trading Card\tBR\trU\t2\nFreyalise, Llanowar's Fury\tG\ttrn\t3\nPashalik Mons\tR\ttxpy\t2\nMirri, Weatherlight Duelist\tWG\tknC\t2\nBaylen, the Haymaker\tWRG\ttcbrC\t2\nKaervek the Merciless\tBR\tp\t1\nThalisse, Reverent Medium\tWB\tt\t2\nGandalf the White\tW\tafWU\t2\nAnzrag, the Quake-Mole\tRG\tkbC\t2\nGwenom, Remorseless\tB\tkU\t2\nDanny Pink\tU\tcrU\t1\nQueen Marchesa\tWBR\tth\t2\nFynn, the Fangbearer\tG\tki\t1\nCamellia, the Seedmiser\tBG\ttcxyCW\t3\nThrakkus the Butcher\tRG\tbyD\t1\nEmiel the Blessed\tWG\tcfC\t2\nDina, Soul Steeper\tBG\tlxpN\t2\nWilhelt, the Rotcleaver\tUB\ttxryS\t2\nYgra, Eater of All\tBG\tclxbC\t2\nRakdos, Patron of Chaos\tBR\txbrhS\t2\nWitch-king of Angmar\tB\txnSU\t2\nCaesar, Legion's Emperor\tWBR\ttxkrpU\t3\nRionya, Fire Dancer\tR\tsqW\t2\nReyav, Master Smith\tWR\tvk\t1\nVenat, Heart of Hydaelyn\tW\tcrnDWU\t3\nLongshot, Rebel Bowman\tR\tspU\t2\nGreensleeves, Maro-Sorcerer\tG\ttdW\t2\nZhulodok, Void Gorger\tC\tbzD\t1\nThe Unagi of Kyoshi Island\tU\trhPU\t2\nSidisi, Undead Vizier\tB\txS\t2\nPrime Speaker Zegana\tUG\tcbrWP\t2\nKefka, Court Mage\tUBR\txkrnWU\t3\nLurrus of the Dream-Den\tWB\tgCS\t2\nCelestine, the Living Saint\tW\tglU\t2\nCarmen, Cruel Skymarcher\tWB\tcglxkS\t2\nJodah, the Unifier\tWUBRG\tW\t3\nToph, Hardheaded Teacher\tRG\tcgsU\t2\nRatadrabik of Urborg\tWB\txqySW\t2\nGisa, Glorious Resurrector\tB\tW\t2\nUltima, Origin of Oblivion\tC\tkU\t2\nSovereign Okinec Ahau\tWG\tckC\t2\nZur the Enchanter\tWUB\teW\t2\nInspiring Leader\tW\tt#\t1\nKykar, Wind's Fury\tWUR\ttsxCW\t2\nOswald Fiddlebender\tW\taxR\t2\nZurgo Stormrender\tWBR\ttrp\t2\nThe Goose Mother\tUG\tcaxkrCD\t3\nFarmer Cotton\tWG\ttaU\t1\nEmet-Selch of the Third Seat\tUB\tgsDWU\t2\nBlack Waltz No. 3\tBR\tspWU\t1\nDerevi, Empyrial Tactician\tWUG\tkCW\t2\nOtharri, Suns' Glory\tWR\ttcgky\t3\nInk-Eyes, Servant of Oni\tB\tko\t2\nRenata, Called to the Hunt\tG\tc\t1\nIron Spider, Stark Upgrade\tC\tcarRU\t2\nAppa, Steadfast Guardian\tW\ttU\t3\nToph, Earthbending Master\tG\tckdU\t2\nJolrael, Mwonvuli Recluse\tG\ttrN\t2\nRivaz of the Claw\tBR\tgCW\t3\nTyvar, the Pummeler\tG\tbN\t2\nYenna, Redtooth Regent\tWG\teqN\t2\nKuja, Genome Sorcerer\tBR\ttspyWU\t3\nArcanis the Omnipotent\tU\trW\t1\nAthreos, God of Passage\tWB\tx\t2\nSyr Ginger, the Meal Ender\tC\tcalbKR\t3\nBrimaz, King of Oreskos\tW\ttkC\t2\nXantcha, Sleeper Agent\tBR\trnh\t2\nZellix, Sanity Flayer\tU\ttmS\t2\nTiamat\tWUBRG\tybD\t2\nAbdel Adrian, Gorion's Ward\tW\tt\t2\nToph, the Blind Bandit\tG\tcdU\t1\nLagomos, Hand of Hatred\tBR\ttb\t3\nSpectacular Spider-Man\tW\tU\t2\nKilo, Apogee Mind\tWUR\tcR\t1\nErebos, God of the Dead\tB\tlr\t3\nTrostani, Selesnya's Voice\tWG\ttlN\t1\nGimli of the Glittering Caves\tR\tcavkU\t2\nHeartless Hidetsugu\tR\t\t1\nGluntch, the Bestower\tWG\tcarP\t2\nBria, Riptide Rogue\tUR\tsC\t2\nZiatora, the Incinerator\tBRG\taxpbSD\t2\nBetor, Kin to All\tWBG\trpSD\t3\nEluge, the Shoreless Sea\tU\tskyP\t3\nOviya, Automech Artisan\tG\tcab\t2\nKenrith, the Returned King\tWUBRG\tcglbr\t3\nThe Queen of Dale\tW\tsU\t1\nLight-Paws, Emperor's Voice\tW\tevC\t2\nThe Warring Triad\tC\tgbRU\t2\nEdgar Markov\tWBR\ttcySK\t2\nZimone, Paradox Sculptor\tUG\tcaW\t2\nRamos, Dragon Engine\tWUBRG\tcDR\t2\nMarrow-Gnawer\tB\ttxy\t1\nSauron, the Dark Lord\tUBR\ttxkrybSU\t3\nFandaniel, Telophoroi Ascian\tB\tgsxhDWU\t2\nGríma, Saruman's Footman\tUB\tskU\t3\nKarametra, God of Harvests\tWG\tb\t2\nMs. Bumbleflower\tWUG\tcrhC\t2\nHazel of the Rootbloom\tBG\ttqCN\t2\nBasim Ibn Ishaq\tUB\tckrU\t2\nYargle and Multani\tBG\tbCS\t1\nKess, Dissident Mage\tUBR\tgsW\t2\nEndrek Sahr, Master Breeder\tB\ttW\t2\nLavinia, Azorius Renegade\tWU\tsn\t2\nMalcolm, Keen-Eyed Navigator\tU\tayP\t2\nBreeches, Eager Pillager\tR\tanyP\t3\nHermes, Overseer of Elpis\tU\ttskDWU\t2\nLathiel, the Bounteous Dawn\tWG\tcC\t2\nKrang, Utrom Warlord\tC\tabRU\t1\nKellan, the Fae-Blooded\tWR\ttev\t2\nToph, the First Metalbender\tWRG\taU\t1\nPippin, Guard of the Citadel\tWU\tU\t1\nGoro-Goro, Disciple of Ryusei\tR\ttK\t2\nRoxanne, Starfall Savant\tRG\tkpCN\t3\nMendicant Core, Guidelight\tWU\taqR\t2\nEzuri, Stalker of Spheres\tUG\tcrN\t1\nVnwxt, Verbose Host\tU\tr\t2\nÉowyn, Fearless Knight\tWR\tnKU\t2\nSisay, Weatherlight Captain\tWUBRG\t\t2\nVorel of the Hull Clade\tUG\tP\t1\nAthreos, Shroud-Veiled\tWB\tx\t3\nJin-Gitaxias\tU\tserfy\t3\nYedora, Grave Gardener\tG\txN\t2\nArdyn, the Usurper\tB\tgqyDU\t2\nYeva, Nature's Herald\tG\tN\t1\nClive, Ifrit's Dominant\tR\tbrfU\t3\nSatoru, the Infiltrator\tUB\tr\t2\nGisa, the Hellraiser\tB\ttyW\t2\nVorinclex\tG\tcebfy\t3\nGodo, Bandit Warlord\tR\tvky\t2\nSurrak Dragonclaw\tURG\tb\t3\nO'aka, Traveling Merchant\tU\trU\t1\nOvika, Enigma Goliath\tUR\ttsbS\t2\nHope of Ghirapur\tC\tsnR\t2\nZirda, the Dawnwaker\tWR\tnC\t3\nGogo, Master of Mimicry\tU\tqWU\t2\nGod-Eternal Bontu\tB\txrS\t2\nOjer Pakpatiq, Deepest Epoch\tU\ts\t3\nSigarda, Font of Blessings\tWG\tyK\t3\nLyse Hext\tWU\tsvU\t2\nRhys the Redeemed\tWG\ttqN\t2\nFain, the Broker\tB\ttcaxW\t3\nVincent Valentine\tB\tcxkbU\t3\nPrince Imrahil the Fair\tWU\ttrU\t1\nIrma, Part-Time Mutant\tU\tcqU\t2\nSmaug the Magnificent\tR\tapDU\t2\nKillian, Ink Duelist\tWB\tW\t2\nAragorn, the Uniter\tWURG\ttU\t3\nLulu, Stern Guardian\tU\tcWU\t1\nHeliod, God of the Sun\tW\tt\t3\nHeliod, the Radiant Dawn\tWU\tge\t3\nHashaton, Scarab's Fist\tWUB\tqSW\t2\nObyra, Dreaming Duelist\tUB\tpy\t2\nEsior, Wardwing Familiar\tU\tnC\t2\nZada, Hedron Grinder\tR\tsq\t2\nNylea, God of the Hunt\tG\tb\t3\nEdric, Spymaster of Trest\tUG\trN\t1\nShadowheart, Dark Justiciar\tB\txrN\t1\nErtai Resurrected\tUB\trnW\t3\nSlicer, Hired Muscle\tR\tvkhoRU\t3\nDihada, Binder of Wills\tWBR\tao\t3\nKaalia of the Vast\tWBR\t\t2\nTreebeard, Gracious Host\tWG\tcalbNU\t2\nThryx, the Sudden Storm\tU\tbD\t2\nYuna, Grand Summoner\tWUG\tcU\t3\nAlela, Cunning Conqueror\tUB\ttkhyW\t2\nAlisaie Leveilleur\tW\tWNU\t2\nSpider-Punk\tR\tyU\t3\nRona, Herald of Invasion\tUB\tbdrzW\t3\nNeyali, Suns' Vanguard\tWR\ttvk\t2\nK-9, Mark I\tU\tCRU\t2\nHamza, Guardian of Arashin\tWG\tcb\t2\nKarumonix, the Rat King\tB\tiy\t3\nKiora, the Rising Tide\tU\ttgkrP\t2\nSquall, SeeD Mercenary\tWB\tgvkKU\t2\nClavileño, First of the Blessed\tWB\ttkrS\t2\nAang, Swift Savior\tWU\tckbU\t3\nOmnath, Locus of the Roil\tURG\tcdry\t2\nAgent Frank Horrigan\tBG\tckbU\t2\nBonny Pall, Clearcutter\tUG\ttkdrbD\t3\nSidisi, Brood Tyrant\tUBG\ttk\t2\nLord of the Nazgûl\tUB\ttsySU\t3\nAtraxa, Grand Unifier\tWUBG\tbK\t2\nBumi, Unleashed\tRG\tkbdU\t2\nRal, Monsoon Mage\tUR\tsrzW\t3\nGarna, Bloodfist of Keld\tBR\txrp\t1\nHigh Perfect Morcant\tBG\tcyN\t2\nMaester Seymour\tG\tcNU\t2\nKrark, the Thumbless\tR\tszqW\t2\nMaja, Bretagard Protector\tWG\ttd\t1\nNylea, Keen-Eyed\tG\tb\t3\nCommissar Severina Raine\tWB\tlxkrpU\t2\nGuild Artisan\tR\ta#\t2\nEdgar, Charmed Groom\tWB\ttyS\t3\nFlorian, Voldaren Scion\tBR\tS\t3\nFire Lord Azula\tUBR\tsqU\t1\nSaruman, the White Hand\tUBR\ttsyWU\t1\nRashmi, Eternities Crafter\tUG\tN\t2\nTormod, the Desecrator\tB\ttgSW\t1\nArahbo, the First Fang\tW\ttyC\t1\nElanor Gardner\tG\tadU\t2\nGhyrson Starn, Kelermorph\tUR\tU\t2\nTidus, Yuna's Guardian\tWUG\tckrU\t3\nIkra Shidiqi, the Usurper\tBG\tlkW\t2\nCharix, the Raging Isle\tU\tnyDP\t2\nCalix, Guided by Fate\tWG\tcevkqN\t3\nSatoru Umezawa\tUB\t\t3\nThe Second Doctor\tWU\trnhU\t2\nJoshua, Phoenix's Dominant\tWR\tgrfpWU\t3\nSeizan, Perverter of Truth\tB\trbS\t1\nThe Wise Mothman\tUBG\tckmU\t2\nBello, Bard of the Brambles\tRG\tevkrCW\t3\nWildsear, Scouring Maw\tRG\tebz\t1\nOmnath, Locus of Mana\tG\t\t1\nFolk Hero\tW\tryU#\t2\nRikku, Resourceful Guardian\tU\tU\t3\nAstarion, the Decadent\tWB\tlpSN\t3\nJazal Goldmane\tW\tkC\t1\nThe Master, Multiplied\tBR\ttkU\t2\nMacCready, Lamplight Mayor\tWB\tlkbU\t2\nBladewing the Risen\tBR\tgySD\t2\nArbaaz Mir\tWR\tlpU\t1\nRed XIII, Proud Warrior\tRG\tgevbU\t2\nKorlessa, Scale Singer\tUG\tyDW\t1\nTifa, Martial Artist\tWRG\tkbU\t2\nReya Dawnbringer\tW\tgK\t1\nOzai, the Phoenix King\tBR\tbU\t2\nNekusar, the Mindrazer\tUBR\trhSW\t2\nGlarb, Calamity's Augur\tUBG\tgCW\t3\nBaldin, Century Herdmaster\tW\tk\t2\nThe Necrobloom\tWBG\ttgdN\t2\nKarlov of the Ghost Council\tWB\tclnS\t1\nYes Man, Personal Securitron\tW\ttrhRU\t3\nLaughing Jasper Flint\tBR\tC\t3\nSephiroth, Fallen Hero\tWR\tgxkbU\t3\nPreston, the Vanisher\tW\tnqCW\t2\nJegantha, the Wellspring\tWUBRG\tC\t2\nSvyelun of Sea and Sky\tU\tryP\t2\nMavren Fein, Dusk Apostle\tW\ttkyS\t1\nHapatra, Vizier of Poisons\tBG\ttk\t2\nKarazikar, the Eye Tyrant\tBR\tkrnh\t2\nTegwyll, Duke of Splendor\tUB\try\t2\nSygg, River Cutthroat\tUB\trP\t1\nSorin of House Markov\tWB\talpo\t3\nGadrak, the Crown-Scourge\tR\tanD\t2\nSliver Hivelord\tWUBRG\ty\t1\nNils, Discipline Enforcer\tW\tcn\t3\nSquee, Goblin Nabob\tR\tg\t1\nUnctus, Grand Metatect\tU\ttarR\t3\nTevesh Szat, Doom of Fools\tB\ttxro\t3\nHakbal of the Surging Soul\tUG\tdryP\t2\nVohar, Vodalian Desecrator\tUB\tgslrpWP\t3\nPapalymo Totolymo\tWB\tslxbpWU\t2\nKefka, Dancing Mad\tBR\tzpobWU\t3\nEriette of the Charmed Apple\tWB\telnpW\t2\nNoble Heritage\tW\tch#\t2\nTromell, Seymour's Butler\tG\tcNU\t2\nTeferi, Temporal Archmage\tU\t\t3\nTraxos, Scourge of Kroog\tC\tbnDR\t2\nWilson, Refined Grizzly\tG\tbC\t3\nPrismari, the Inspiration\tUR\tsbD\t2\nNeheb, Dreadhorde Champion\tR\tkbrS\t2\nCadira, Caller of the Small\tWG\ttkb\t1\nGeneral Ferrous Rokiric\tWR\tt\t1\nMuxus, Goblin Grandee\tR\tky\t3\nPrava of the Steel Legion\tW\ttC\t2\nThalia and The Gitrog Monster\tWBG\txkdrCS\t3\nMinsc & Boo, Timeless Heroes\tRG\ttcxbrp\t3\nGisa and Geralf\tUB\tgW\t1\nGolbez, Crystal Collector\tUB\tgapWU\t3\nOb Nixilis, Unshackled\tB\tcxbS\t2\nVincent, Vengeful Atoner\tR\tckzU\t2\nBelladonna Took\tW\tclrU\t2\nFirion, Wild Rose Warrior\tR\tvqU\t2\nFelothar the Steadfast\tWBG\txr\t3\nHaru, Hidden Talent\tG\tyU\t1\nMoseo, Vein's New Dean\tB\ttglCSW\t3\nAlphinaud Leveilleur\tU\trWNU\t2\nAnara, Wolvid Familiar\tG\t\t1\nAlania, Divergent Storm\tUR\tsrqyCW\t2\nSzarel, Genesis Shepherd\tBRG\tcgxdN\t2\nBeza, the Bounding Spring\tW\ttalrC\t3\nMatoya, Archon Elder\tU\tgrWU\t1\nDion, Bahamut's Dominant\tW\ttcnfyKU\t3\nJenova, Ancient Calamity\tBG\tcryU\t3\nYuna, Hope of Spira\tWG\tgebU\t2\nShay Cormac\tWB\tcxKU\t3\nAragorn, King of Gondor\tWUR\tknhU\t2\nTitania, Nature's Force\tG\ttgyb\t2\nShalai and Hallar\tWRG\tcNK\t2\nLocke, Treasure Hunter\tBR\takdmU\t2\nOld Stickfingers\tBG\tgS\t3\nZo-Zu the Punisher\tR\td\t1\nKykar, Zephyr Awakener\tWU\ttsfCW\t3\nTymna the Weaver\tWB\tr\t2\nZur, Eternal Schemer\tWUB\teW\t2\nAmalia Benavides Aguirre\tWB\tlnS\t1\nAzami, Lady of Scrolls\tU\tryW\t1\nJan Jansen, Chaos Crafter\tWBR\ttaxR\t2\nElesh Norn\tW\ttevxnf\t3\nKopala, Warden of Waves\tU\tnyWP\t2\nGaladriel, Light of Valinor\tWUG\tcrNU\t3\nRadagast of Rhosgobel\tG\tWU\t1\nOmnath, Locus of Creation\tWURG\tldrp\t3\nQueen Allenal of Ruadach\tWG\ttN\t2\nGothmog, Morgul Lieutenant\tB\ttU\t1\nFaldorn, Dread Wolf Herald\tRG\ttN\t2\nEmperor Mihail II\tU\ttyP\t2\nAvatar Kyoshi, Earthbender\tG\tbU\t1\nNeyith of the Dire Hunt\tRG\tbr\t2\nWyll, Blade of Frontiers\tR\tczW\t2\nThe First Sliver\tWUBRG\tzyb\t1\nErebos, Bleak-Hearted\tB\txr\t3\nTivit, Seller of Secrets\tWUB\takhbW\t3\nThe Gitrog, Ravenous Ride\tBG\txkbdrCS\t3\nBaeloth Barrityl, Entertainer\tR\taxN\t2\nAbsolute Virtue\tWU\tbU\t2\nTavern Brawler\tR\t#\t2\nYoshimaru, Ever Faithful\tW\tcC\t1\nGargos, Vicious Watcher\tG\tbyD\t2\nTeferi, Mage of Zhalfir\tU\tW\t2\nVraan, Executioner Thane\tB\tlxpS\t2\nThe Emperor of Palamecia\tUR\tcgskpWU\t3\nPippin, Warden of Isengard\tBG\ttaU\t2\nReki, the History of Kamigawa\tG\tr\t1\nMinn, Wily Illusionist\tU\ttryWR\t3\nAminatou, the Fateshifter\tWUB\trfh\t3\nLozhan, Dragons' Legacy\tUR\tpyD\t2\nUltron, Artificial Malevolence\tC\taqRU\t2\nMaster Chef\tG\tc#\t2\nHelga, Skittish Seer\tWUG\tclrCN\t3\nJinnie Fay, Jetmir's Second\tWRG\ttN\t2\nZuko, Exiled Prince\tR\tU\t1\nCloud, Ex-SOLDIER\tWRG\tavkbrU\t2\nTeysa, Orzhov Scion\tWB\ttxn\t2\nAo, the Dawn Sky\tW\tcaSD\t3\nQueen Brahne\tR\ttskpU\t2\nCayth, Famed Mechanist\tWUR\ttc\t3\nMerry, Esquire of Rohan\tWR\tvkrKU\t2\nAnti-Venom, Horrifying Healer\tW\tcgU\t2\nZodiark, Umbral God\tB\tcxyU\t2\nKeiga, the Tide Star\tU\toSD\t1\nBaron Bertram Graywater\tWB\ttxrS\t2\nMauhúr, Uruk-hai Captain\tBR\tcyU\t2\nKastral, the Windcrested\tWU\tckryC\t3\nGrumgully, the Generous\tRG\tcy\t1\nAkroma, Angel of Wrath\tW\tbK\t1\nUrabrask, Heretic Praetor\tR\tr\t3\nBayek of Siwa\tWR\tvU\t2\nRaffine, Scheming Seer\tWUB\tkSW\t1\nHakoda, Selfless Commander\tW\ttyU\t3\nCaptain N'ghathrod\tUB\tkmySP\t3\nSenu, Keen-Eyed Protector\tW\tlCU\t2\nKatara, the Fearless\tWUG\tfyU\t1\nCaptain Sisay\tWG\t\t1\nGyruda, Doom of Depths\tUB\tmbSDP\t2\nOb Nixilis, Captive Kingpin\tBR\tcbS\t2\nAjani, Nacatl Pariah\tWR\ttcpyC\t3\nDragonlord Atarka\tRG\tbD\t2\nSyr Vondam, Sunstar Exemplar\tWB\tclxK\t2\nGollum, Patient Plotter\tB\tgxSU\t2\nUrza, Prince of Kroog\tWU\ttaq\t2\nLiliana, Heretical Healer\tB\ttgx\t3\nTasha, the Witch Queen\tUB\ttsro\t3\nKatara, Water Tribe's Hope\tWU\ttU\t2\nPurphoros, Bronze-Blooded\tR\tb\t3\nDarien, King of Kjeldor\tW\tt\t1\nÉowyn, Shieldmaiden\tWUR\ttbrKU\t2\nKura, the Boundless Sky\tG\ttdSD\t3\nTorens, Fist of the Angels\tWG\tt\t1\nNogi, Draco-Zealot\tR\tky\t2\nTannuk, Steadfast Second\tR\ta\t1\nKatilda, Dawnhart Prime\tWG\tcyW\t2\nKalain, Reclusive Painter\tBR\tcaWN\t2\nQueza, Augur of Agonies\tWUB\tlrpP\t1\nSami, Wildcat Captain\tWR\tav\t1\nAtla Palani, Nest Tender\tWRG\tty\t2\nGilgamesh, Master-at-Arms\tR\tvkybKU\t3\nSokrates, Athenian Teacher\tWU\tkU\t3\nFinneas, Ace Archer\tWG\tckbrC\t2\nYorion, Sky Nomad\tWU\tCP\t2\nFreya Crescent\tR\tvKU\t1\nThéoden, King of Rohan\tWR\tvyU\t1\nXyris, the Writhing Storm\tURG\ttkrhDP\t2\nKhârn the Betrayer\tR\trU\t2\nGarnet, Princess of Alexandria\tWG\tcekU\t2\nBrallin, Skyshark Rider\tR\tcbp\t2\nGilraen, Dúnedain Protector\tW\tfU\t3\nSatsuki, the Living Lore\tWG\tgeN\t3\nJeska, Thrice Reborn\tR\t\t3\nSliver Legion\tWUBRG\tyb\t1\nShanid, Sleepers' Scourge\tWBR\trK\t2\nRose, Cutthroat Raider\tR\taxkRU\t2\nMarisi, Breaker of the Coil\tWRG\tknhC\t2\nHajar, Loyal Bodyguard\tRG\tt\t1\nThe Odd Acorn Gang\tBG\tkbryC\t2\nNorman Osborn\tUBR\tgkU\t3\nJolene, the Plunder Queen\tRG\tca\t3\nGrist, Voracious Larva\tBG\ttgnfq\t3\nShang-Chi, Master of Kung Fu\tG\tU\t2\nBraids, Cabal Minion\tB\tx\t1\nThe Raven Man\tB\ttnW\t2\nIshai, Ojutai Dragonspeaker\tWU\tcC\t2\nKellan, Inquisitive Prodigy\tUG\tkdr\t2\nDeekah, Fractal Theorist\tU\ttcsW\t2\nBumi, Eclectic Earthbender\tG\tckU\t1\nFelisa, Fang of Silverquill\tWB\ttcxSW\t2\nHaunted One\tB\ty#\t2\nZenos yae Galvus\tB\tU\t3\nBreeches, Brazen Plunderer\tR\tyP\t2\nAvatar Roku, Firebender\tR\tbU\t2\nThe Balrog of Moria\tBR\tabSU\t3\nAang, Airbending Master\tW\ttcU\t3\nRuric Thar, the Unbowed\tRG\tsb\t2\nUlalek, Fused Atrocity\tWUBRG\tqyD\t2\nSlinn Voda, the Rising Deep\tU\tbDP\t2\nNeriv, Heart of the Storm\tWBR\tSD\t1\nFaramir, Prince of Ithilien\tWU\ttrU\t2\nFrodo, Adventurous Hobbit\tWB\tkrU\t2\nTaigam, Master Opportunist\tU\tq\t2\nThe Wandering Rescuer\tW\tvK\t3\nMichelangelo, Weirdness to 11\tG\tcCPU\t2\nWulfgar of Icewind Dale\tRG\tkf\t2\nArdbert, Warrior of Darkness\tWB\tcSU\t2\nMole Man, Moloid Master\tG\ttgdU\t2\nJori En, Ruin Diver\tUR\trWP\t1\nFar Traveler\tW\tf#\t2\nGyome, Master Chef\tBG\taxbW\t2\nDanitha, Benalia's Hope\tW\tevK\t2\nÉomer, King of Rohan\tWR\tcvhpyU\t2\nFumulus, the Infestation\tB\ttlxyS\t2\nKruphix, God of Horizons\tUG\t\t3\nNelly Borca, Impulsive Accuser\tWR\tkrh\t2\nElenda, Saint of Dusk\tWB\tSK\t2\nCeles, Rune Knight\tWBR\tcgrfWKU\t2\nWinota, Joiner of Forces\tWR\ty\t3\nNemata, Primeval Warden\tBG\ttxrN\t3\nMm'menon, the Right Hand\tU\taP\t3\nMai, Scornful Striker\tB\tsU\t1\nXu-Ifit, Osteoharmonist\tB\tgW\t2\nSokka, Tenacious Tactician\tWUR\ttsyU\t2\nAstor, Bearer of Blades\tWR\tav\t3\nSin, Unending Cataclysm\tUG\tcbDPU\t3\nAunt May\tW\tclU\t1\nUrza, Chief Artificer\tWUB\tta\t2\nToralf, God of Fury\tR\tvbp\t3\nAdriana, Captain of the Guard\tWR\tkK\t1\nMarchesa, the Black Rose\tUBR\tcxW\t2\nRydia, Summoner of Mist\tRG\tgedrU\t3\nThe Boulder, Ready to Rumble\tG\tkbU\t1\nZara, Renegade Recruiter\tUR\tkP\t3\nFelix Five-Boots\tUBG\tkf\t2\nAbomination of Llanowar\tBG\tgySN\t2\nNorin the Wary\tR\tf\t2\nAang, at the Crossroads\tWUG\tU\t3\nZurgo, Thunder's Decree\tWBR\tt\t1\nWakka, Devoted Guardian\tWG\tckbU\t3\nImotekh the Stormlord\tB\ttgaRU\t3\nGoldberry, River-Daughter\tU\trNU\t2\nToby, Beastie Befriender\tW\ttnW\t2\nRhonas the Indomitable\tG\tbn\t2\nArvinox, the Mind Flail\tB\tobS\t3\nKroxa, Titan of Death's Hunger\tBR\tgkbD\t2\nCaptain Howler, Sea Scourge\tUR\tkrP\t2\nSuper Shredder\tB\tcU\t1\nProfessor Hojo\tG\trU\t2\nJudith, Carnage Connoisseur\tBR\ttsp\t2\nOld Rutstein\tBG\ttad\t3\nGod-Eternal Rhonas\tG\tbS\t3\nTinybones, Trinket Thief\tB\trS\t2\nGale, Waterdeep Prodigy\tU\tgsW\t2\nRith, Liberated Primeval\tWRG\ttyD\t2\nRakdos, the Muscle\tBR\txbS\t3\nArwen, Mortal Queen\tWG\tcNU\t3\nTromokratis\tU\tbDP\t2\nCadric, Soul Kindler\tWR\ttqW\t2\nKing Darien XLVIII\tWG\ttc\t2\nSaheeli, the Sun's Brilliance\tUR\taq\t2\nOlivia, Crimson Bride\tBR\tgkS\t2\nShelob, Child of Ungoliant\tBG\ttlxqybSU\t3\nZuko, Firebending Master\tR\tcU\t2\nPhenax, God of Deception\tUB\tm\t2\nGollum, Obsessed Stalker\tB\tlpSU\t2\nThe Scorpion God\tBR\txrb\t2\nSazh Katzroy\tG\tckdU\t2\nSliver Overlord\tWUBRG\toyb\t1\nXolatoyac, the Smiling Flood\tUG\tkbP\t2\nTorgal, A Fine Hound\tG\tcyU\t2\nFlaming Fist\tW\tv#\t1\nGo-Shintai of Life's Origin\tWUBRG\ttge\t2\nSamwise the Stouthearted\tW\tgU\t2\nSauron, Lord of the Rings\tUBR\ttgbSU\t2\nArvad the Cursed\tWB\ttSK\t1\nDiamond Weapon\tG\tgbRU\t2\nAuron, Venerated Guardian\tW\tcknSKU\t2\nThe Thirteenth Doctor\tUG\tcU\t2\nBetor, Ancestor's Voice\tWBG\tcglSD\t3\nOlivia, Opulent Outlaw\tWBR\tcaxkS\t2\nAkroma, Vision of Ixidor\tW\tvbK\t3\nOona, Queen of the Fae\tUB\ttW\t2\nAshling, Rekindled\tUR\trW\t3\nOmo, Queen of Vesuva\tUG\tk\t3\nDanitha, New Benalia's Light\tWG\tgevbK\t1\nFblthp, Lost on the Range\tU\t\t3\nAerith, Last Ancient\tWG\tgNU\t2\nSoul of Windgrace\tBRG\tglkdrC\t3\nHugs, Grisly Guardian\tRG\tbdC\t2\nTerra, Herald of Hope\tWBR\tgkWU\t3\nTerra, Magical Adept\tWUBRG\tefmqWU\t3\nStella Lee, Wild Card\tUR\tsq\t3\nKellan, the Kid\tWUG\td\t2\nNarci, Fable Singer\tWBG\telxrpW\t2\nIzoni, Thousand-Eyed\tBG\ttglxrN\t2\nAshcoat of the Shadow Swarm\tB\tgyW\t3\nKlothys, God of Destiny\tRG\tgldp\t3\nUreni, the Song Unending\tURG\tdbSD\t2\nLady Octopus, Inspired Inventor\tU\tarU\t2\nDoran, the Siege Tower\tWBG\tN\t1\nToothy, Imaginary Friend\tU\tcr\t2\nTemmet, Naktamun's Will\tWUB\tkrySW\t2\nSpider-Woman, Stunning Savior\tWU\tU\t1\nMinthara, Merciless Soul\tWB\ttcN\t3\nToph, Greatest Earthbender\tRG\tvU\t1\nAnowon, the Ruin Sage\tB\txyS\t1\nZell Dincht\tR\tdU\t2\nMerry, Warden of Isengard\tWG\ttaU\t2\nFaramir, Steward of Gondor\tWU\tthU\t2\nSidar Kondo of Jamuraa\tWG\tnK\t2\nMonk Gyatso\tW\tU\t1\nLonis, Cryptozoologist\tUG\txN\t3\nKotis, the Fangkeeper\tUBG\tkS\t2\nRagost, Deft Gastronaut\tWR\talxp\t3\nEshki, Temur's Roar\tURG\tcrp\t2\nNicol Bolas, the Ravager\tUBR\tgrD\t3\nZurzoth, Chaos Rider\tR\ttkrhzpyS\t3\nKamahl, Heart of Krosa\tG\ttbN\t2\nBeregond of the Guard\tW\ttyU\t1\nSquee, Dubious Monarch\tR\ttgk\t2\nThe Master, Transcendent\tUBG\tgmRU\t2\nKumena, Tyrant of Orazca\tUG\tcryP\t2\nTom Bombadil\tWUBRG\teWU\t3\nPhylath, World Sculptor\tRG\ttcdy\t2\nGrishnákh, Brash Instigator\tR\ttoU\t2\nBraids, Conjurer Adept\tU\tdW\t1\nAyula, Queen Among Bears\tG\tcbyC\t2\nIlluminor Szeras\tB\txRU\t1\nMister Fantastic, Reed Richards\tU\ttrU\t1\nSerah Farron\tWG\ttU\t3\nThe Pride of Hull Clade\tUG\tkrCP\t3\nNahiri, Forged in Fury\tWR\tv\t2\nMarneus Calgar\tWUB\ttvrU\t2\nCosima, God of the Voyage\tU\tcakdr\t3\nShelinda, Yevon Acolyte\tWG\tcU\t2\nGreymond, Avacyn's Stalwart\tW\ty\t2\nOrvar, the All-Form\tU\tsqy\t3\nVial Smasher the Fierce\tBR\tz\t2\nWrexial, the Risen Deep\tUB\tskoDP\t2\nMary Read and Anne Bonny\tUR\tarPU\t2\nSab-Sunen, Luxa Embodied\tUG\tcbrn\t2\nAnikthea, Hand of Erebos\tWBG\tgekq\t3\nGeralf, Visionary Stitcher\tU\ttxyW\t2\nThe Infamous Cruelclaw\tBR\tkC\t2\nAshling, the Limitless\tWUBRG\txqyW\t3\nKing T'Challa\tWU\tvkrU\t3\nDon Andres, the Renegade\tUBR\tsaoSP\t2\nGatta and Luzzu\tW\tcU\t2\nGo-Shintai of Shared Purpose\tW\tte\t2\nNarset, Enlightened Exile\tWUR\tgskq\t2\nAraña, Heart of the Spider\tWR\tckU\t2\nDjeru and Hazoret\tWR\tk\t3\nAgent of the Shadow Thieves\tB\tc#\t2\nAlela, Artful Provocateur\tWUB\tteW\t2\nSpider-Ham, Peter Porker\tG\tayCU\t2\nRin and Seri, Inseparable\tWRG\ttlyC\t3\nOmnath, Locus of All\tWUBRG\t\t3\nYasharn, Implacable Earth\tWG\tnyC\t2\nBrinelin, the Moon Kraken\tU\tbnDP\t2\nRamirez DePietro, Pillager\tUB\takyP\t2\nShredder, Shadow Master\tB\tkqU\t3\nThe Master of Keys\tWUB\tcgeS\t2\nZegana, Utopian Speaker\tUG\tcbrWP\t2\nSilumgar, the Drifting Death\tUB\tyD\t1\nIymrith, Desert Doom\tU\tkrD\t2\nWitherbloom, the Balancer\tBG\tsD\t2\nAstrid Peth\tW\taxkU\t1\nBrigid, Clachan's Heart\tWG\tt\t3\nNicanzil, Current Conductor\tUG\tcdP\t2\nAyli, Eternal Pilgrim\tWB\tlxn\t2\nDina, Essence Brewer\tBG\tclxrN\t2\nNethroi, Apex of Death\tWBG\tgCS\t2\nSlimefoot, the Stowaway\tBG\ttlpyN\t2\nKangee, Sky Warden\tWU\tkCW\t2\nCait Sith, Fortune Teller\tR\tCRU\t2\nChainer, Dementia Master\tB\tgy\t3\nTishana, Voice of Thunder\tUG\trP\t2\nNajeela, the Blade-Blossom\tWUBRG\ttkb\t3\nDoran, Besieged by Time\tWBG\tkN\t2\nGo-Shintai of Hidden Cruelty\tB\ten\t2\nGalazeth Prismari\tUR\tsaD\t2\nKira, Great Glass-Spinner\tU\tS\t2\nTitania, Voice of Gaea\tG\tgld\t3\nTroyan, Gutsy Explorer\tUG\tbr\t2\nAminatou, Veil Piercer\tWUB\tgeW\t2\nRaul, Trouble Shooter\tUB\tgmSU\t2\nÉomer, Marshal of Rohan\tR\txkKU\t2\nCandlekeep Sage\tU\trf#\t1\nShadow, Mysterious Assassin\tB\txkrpU\t2\nDesmond Miles\tB\tgkyU\t2\nShuri, Wakandan Inventor\tU\taqU\t2\nGandalf, Friend of the Shire\tU\tsrWU\t2\nLiesa, Shroud of Dusk\tWB\tK\t2\nAgatha of the Vile Cauldron\tRG\ttbW\t2\nMaralen, Fae Ascendant\tUBG\tyN\t3\nShroofus Sproutsire\tG\ttkbyN\t1\nThe Watcher in the Water\tU\ttrybDPU\t3\nGrand Warlord Radha\tRG\tkN\t2\nVictor, Valgavoth's Seneschal\tWB\tgeW\t3\nAmbrosia Whiteheart\tW\tdCU\t2\nEzuri, Claw of Progress\tUG\tcN\t2\nFeather, the Redeemed\tWR\tsK\t2\nFire Lord Zuko\tWBR\tcU\t2\nHigure, the Still Wind\tU\tky\t2\nNymris, Oona's Trickster\tUB\tK\t2\nThada Adel, Acquisitor\tU\takP\t2\nSmaug, Wicked Worm\tBR\tarDU\t2\nIron Man, Titan of Innovation\tUR\taxkRU\t3\nApothecary White\tW\ttakU\t2\nJodah, Archmage Eternal\tWUBRG\tW\t1\nGornog, the Red Reaper\tR\tkny\t3\nShadow the Hedgehog\tBR\trzCU\t2\nGreta, Sweettooth Scourge\tBG\tcaxr\t2\nGaius van Baelsar\tB\ttxU\t3\nEdward Kenway\tUBR\takPU\t3\nMonstrosity of the Lake\tU\tDPU\t2\nThe Reaper, King No More\tBRG\txR\t2\nIvora, Insatiable Heir\tR\tcakbS\t2\nGo-Shintai of Ancient Wars\tR\te\t2\nRaphael, Fiendish Savior\tBR\ttpyS\t3\nLegolas Greenleaf\tG\tckrNU\t3\nZaxara, the Exemplary\tUBG\ttcSD\t2\nHope Estheim\tWU\tlmWU\t1\nSauron, the Necromancer\tB\tgknqSU\t3\nVraska, the Silencer\tBG\tx\t3\nVarina, Lich Queen\tWUB\ttglkrSW\t2\nMona Lisa, Science Geek\tG\tCU\t1\nSigarda, Host of Herons\tWG\tK\t1\nAvacyn, Angel of Horror\tB\tbK\t2\nArcades, the Strategist\tWUG\trD\t2\nVren, the Relentless\tUB\tty\t3\nEsix, Fractal Bloom\tUG\ttq\t2\nThe Mycotyrant\tBG\ttbnDN\t3\nEirdu, Carrier of Dawn\tWB\t\t3\nHanna, Ship's Navigator\tWU\tge\t1\nGo-Shintai of Boundless Vigor\tG\tceb\t1\nBreya, Etherium Shaper\tWUBR\ttlxR\t3\nEphara, God of the Polis\tWU\trb\t2\nCultist of the Absolute\tB\tx#\t2\nThe Ancient One\tUB\tgrnmbS\t2\nThe Tarrasque\tG\tkbD\t1\nIxhel, Scion of Atraxa\tWBG\tiK\t3\nShelob, Dread Weaver\tB\tcxrSU\t3\nG'raha Tia, Scion Reborn\tWUB\ttcsCWU\t2\nAcererak the Archlich\tB\ttxSW\t3\nGrimgrin, Corpse-Born\tUB\tcxknS\t2\nVona, Butcher of Magan\tWB\tnSK\t1\nThe Wandering Minstrel\tWUBRG\ttdWU\t3\nElrond, Lord of Rivendell\tU\tNU\t2\nYuffie, Materia Hunter\tR\tavoU\t2\nAbuelo, Ancestral Echo\tWU\tafS\t2\nObeka, Splitter of Seconds\tUBR\tkW\t1\nUrza, Lord Protector\tWU\ts\t2\nWill, Scion of Peace\tWU\tlW\t2\nRosa, Resolute White Mage\tW\tcU\t1\nMeloku the Clouded Mirror\tU\ttW\t1\nTam, Mindful First-Year\tUG\tW\t2\nRielle, the Everwise\tUR\tgsrW\t2\nAgent Venom\tB\txrU\t2\nGwaihir, Greatest of the Eagles\tW\ttkCU\t3\nIroh, Grand Lotus\tURG\tgsU\t2\nKagha, Shadow Archdruid\tBG\tgkN\t2\nKratos, God of War\tR\tvU\t2\nItzquinth, Firstborn of Gishath\tRG\tyD\t2\nElena, Turk Recruit\tW\tcgyU\t2\nKari Zev, Skyship Raider\tR\ttkP\t2\nMichiko Konda, Truth Seeker\tW\tx\t1\nJill, Shiva's Dominant\tU\tfU\t3\nRamses, Assassin Lord\tUB\ty\t2\nThe Unbeatable Squirrel Girl\tG\ttkyCU\t2\nAang, the Last Airbender\tW\tU\t2\nFang, Fearless l'Cie\tB\tgrU\t1\nScion of the Ur-Dragon\tWUBRG\tqyD\t2\nAya of Alexandria\tWR\ttkU\t2\nLyla, Holographic Assistant\tU\tcrRU\t1\nRuxa, Patient Professor\tG\tgkCN\t3\nRodolf Duskbringer\tWB\tglSK\t3\nPia Nalaar, Consul of Revival\tWR\tty\t2\nPir, Imaginative Rascal\tG\t\t2\nNaban, Dean of Iteration\tU\tfyW\t2\nByrke, Long Ear of the Law\tWG\tckC\t2\nMutagen Man, Living Ooze\tG\ttbU\t2\nVarchild, Betrayer of Kjeldor\tR\ttknoK\t3\nSP//dr, Piloted by Peni\tWU\tckrRU\t2\nSavra, Queen of the Golgari\tBG\tlxN\t2\nSword Coast Sailor\tU\t#\t2\nGeist of Saint Thalia\tU\tsS\t1\nRocco, Cabaretti Caterer\tWRG\tN\t2\nVihaan, Goldwaker\tWBR\tW\t2\nAnafenza, Kin-Tree Spirit\tW\tcS\t1\nRyusei, the Falling Star\tR\tSD\t1\nKatilda, Dawnhart Martyr\tW\tgvSW\t3\nMr. House, President and CEO\tWBR\ttazRU\t3\nMeriadoc Brandybuck\tG\takyU\t1\nCarth the Lion\tBG\t\t3\nIvy, Gleeful Spellthief\tUG\tsq\t2\nChishiro, the Shattered Blade\tRG\ttcevK\t2\nRaised by Giants\tG\t#\t1\nFirkraag, Cunning Instigator\tUR\tckrhyD\t3\nTyvar the Bellicose\tBG\tckyN\t3\nZimone, Mystery Unraveler\tUG\tdW\t2\nKatara, Bending Prodigy\tU\tcrU\t1\nFlubs, the Fool\tURG\tdrC\t2\nAppa, Loyal Sky Bison\tW\tkU\t3\nTersa Lightshatter\tR\tgkrzW\t2\nCaptain Storm, Cosmium Raider\tUR\tcayP\t1\nGo-Shintai of Lost Wisdom\tU\tem\t2\nKatara, Waterbending Master\tU\tckrU\t2\nChoco, Seeker of Paradise\tWUG\tkdyCU\t3\nTourach, Dread Cantor\tB\tcz\t3\nOctavia, Living Thesis\tU\tgsbP\t2\nThe Swarmweaver\tBG\ttgyR\t2\nHorde of Notions\tWUBRG\tgby\t1\nRaph & Mikey, Troublemakers\tRG\tkbCPU\t2\nLord Windgrace\tBRG\ttgdr\t3\nSidisi, Regent of the Mire\tB\tgxSW\t2\nKaheera, the Orphanguard\tWG\tyC\t2\nAuntie Ool, Cursewretch\tBRG\trW\t2\nEmet-Selch, Unsundered\tUB\tgkrDWU\t3\nArmix, Filigree Thrasher\tB\tgakR\t2\nDosan the Falling Leaf\tG\t\t1\nAdmiral Beckett Brass\tUBR\toyP\t2\nStrong, the Brutish Thespian\tG\tclmbU\t2\nValki, God of Lies\tBR\tnoq\t3\nNaru Meha, Master Wizard\tU\tsqyW\t2\nLeinore, Autumn Sovereign\tWG\tcr\t2\nThe Speed Demon\tB\tbrS\t2\nKotori, Pilot Prodigy\tWU\ta\t2\nGran-Gran\tU\tgsrU\t2\nLinden, the Steadfast Queen\tW\tl\t1\nJace, Vryn's Prodigy\tU\tgsrmW\t3\nWhisper, Blood Liturgist\tB\tgx\t1\nTor Wauki the Younger\tBR\tsp\t2\nSméagol, Helpful Guide\tBG\tdSU\t3\nTori D'Avenant, Fury Rider\tWR\ttkbK\t2\nTombstone, Career Criminal\tB\tgyU\t1\nIraxxa, Empress of Mars\tR\ttbU\t2\nSliver Gravemother\tWUBRG\tgyb\t2\nVoja, Jaws of the Conclave\tWRG\tckbry\t2\nJirina, Dauntless General\tWB\ty\t2\nGimli, Counter of Kills\tR\txbU\t1\nAlesha, Who Smiles at Death\tWBR\tgk\t2\nMedomai the Ageless\tWU\tknW\t2\nSamut, Voice of Dissent\tWRG\tv\t3\nFlopsie, Bumi's Buddy\tG\tcbCU\t2\nQuina, Qu Gourmet\tG\ttcxU\t2\nInferno of the Star Mounts\tR\tpbD\t2\nRakdos, the Showstopper\tBR\tbnzS\t2\nRed Death, Shipwrecker\tUR\trhPU\t1\nJecht, Reluctant Guardian\tB\txkrnfU\t3\nEruth, Tormented Prophet\tUR\trW\t1\nCommodore Guff\tWUR\ttrp\t3\nMagnus the Red\tUR\ttskSU\t2\nCormela, Glamour Thief\tUBR\tgsS\t2\nHancock, Ghoulish Mayor\tB\tySU\t1\nMizzix of the Izmagnus\tUR\tcsW\t2\nOloro, Ageless Ascetic\tWUB\tlrpD\t2\nPiper Wright, Publick Reporter\tU\tcxkU\t2\nReyhan, Last of the Abzan\tBG\tcx\t2\nMoritte of the Frost\tUG\tcqy\t2\nHerigast, Erupting Nullkite\tR\txrbD\t3\nReidane, God of the Worthy\tW\tsn\t3\nCombustion Man\tR\tknU\t1\nAsmodeus the Archfiend\tB\trbS\t2\nElsha, Threefold Master\tWUR\ttskb\t2\nThe Mouth of Sauron\tUB\ttsmU\t2\nRadha, Heir to Keld\tRG\tkN\t1\nGev, Scaled Scorch\tBR\tchyC\t2\nSuki, Courageous Rescuer\tW\ttU\t2\nOlivia Voldaren\tBR\tcoS\t2\nMastermind Plum\tB\tgakrWU\t2\nMass of Mysteries\tWUBRG\ttkby\t2\nDrana, the Last Bloodchief\tB\tcgkS\t2\nKíli the Resourceful\tW\tvrU\t2\nBanon, the Returners' Leader\tWR\tgkrU\t2\nCalamity, Galloping Inferno\tR\tkqC\t2\nHaldir, Lórien Lieutenant\tG\tcyNU\t2\nRaff Capashen, Ship's Mage\tWU\tW\t2\nYue, the Moon Spirit\tU\tsSU\t1\nSam, Loyal Attendant\tWG\taU\t2\nThe Peregrine Dynamo\tC\tqR\t2\nJhoira of the Ghitu\tUR\tW\t1\nEllivere of the Wild Court\tWG\tevkrK\t2\nNadaar, Selfless Paladin\tW\ttkDK\t2\nShabraz, the Skyshark\tWU\tclrCP\t3\nEzio, Blade of Vengeance\tUB\tkryU\t1\nKaervek, the Punisher\tB\tgqW\t2\nBurakos, Party Leader\tB\tak\t2\nKyler, Sigardian Emissary\tWG\tcy\t2\nYargle, Glutton of Urborg\tB\tbCS\t1\nSatya, Aetherflux Genius\tWUR\tkq\t3\nKynaios and Tiro of Meletis\tWURG\tdrh\t2\nBlack Cat, Cunning Thief\tB\tU\t3\nProgenitus\tWUBRG\tbD\t2\nAzlask, the Swelling Scourge\tWUBRG\tcyD\t3\nTeysa, Opulent Oligarch\tWB\tth\t3\nBalan, Wandering Knight\tW\tvCK\t2\nGadwick, the Wizened\tU\trnW\t1\nMarcus, Mutant Mayor\tUG\tckbrU\t2\nTy Lee, Chi Blocker\tU\tsnU\t2\nKudo, King Among Bears\tWG\tC\t1\nTeysa, Envoy of Ghosts\tWB\tt\t2\nYusri, Fortune's Flame\tUR\tkr\t3\nAdelbert Steiner\tW\tvKU\t1\nEmmara, Soul of the Accord\tWG\ttN\t1\nThe Sixth Doctor\tUG\tqU\t2\nKoll, the Forgemaster\tWR\ttvx\t2\nBladewing, Deathless Tyrant\tBR\ttgkbSD\t2\nGwaihir the Windlord\tWU\tyCU\t2\nSapling of Colfenor\tBG\tlkpN\t2\nHofri Ghostforge\tWR\ttxbqy\t3\nJudith, the Scourge Diva\tBR\ttxp\t1\nRendmaw, Creaking Nest\tBG\tthR\t2\nWolverine, Best There Is\tRG\tcU\t2\nThe Balrog, Durin's Bane\tBR\tnbSU\t3\nTrelasarra, Moon Dancer\tWG\tclN\t1\nEris, Roar of the Storm\tUR\ttgsW\t2\nPramikon, Sky Rampart\tWUR\th\t2\nSpider-Man, Brooklyn Visionary\tG\tdU\t1\nThe Tenth Doctor\tUR\tkU\t2\nClement, the Worrywort\tUG\tyCN\t2\nSvella, Ice Shaper\tRG\t\t3\nDrafna, Founder of Lat-Nam\tU\taq\t1\nHylda of the Icy Crown\tWU\ttcrW\t3\nThe Mechanist, Aerial Artisan\tU\tsaU\t2\nAragorn, Hornburg Hero\tWRG\tckU\t2\nArno Dorian\tBR\tyU\t2\nKibo, Uktabi Prince\tRG\tclxkhC\t3\nRaphael, the Nightwatcher\tR\tvkCPU\t1\nRocco, Street Chef\tWRG\tcahN\t3\nBoromir, Gondor's Hope\tWU\takU\t2\nMishra, Claimed by Gix\tBR\tlkp\t3\nStarscream, Power Hungry\tB\tkrhpRU\t3\nAnrakyr the Traveller\tB\takRU\t2\nKalitas, Traitor of Ghet\tB\ttcxS\t2\nLayla Hassan\tW\tgkyU\t2\nArcum Dagsson\tU\ta\t2\nAragorn and Arwen, Wed\tWG\tclkNU\t2\nShaun, Father of Synths\tUR\ttkqU\t3\nKeleth, Sunmane Familiar\tW\tcC\t1\nNissa, Vastwood Seer\tG\ttdyN\t3\nVishgraz, the Doomhive\tWBG\ttni\t2\nStiltzkin, Moogle Merchant\tW\trhU\t1\nAkroma, Angel of Fury\tR\tbK\t3\nDragonlord Silumgar\tUB\toD\t1\nKrang, the All-Powerful\tU\tcfRU\t2\nAvatar Aang\tWUBRG\tclrpU\t3\nElrond, Master of Healing\tUG\tcrNU\t3\nElsha of the Infinite\tWUR\ts\t2\nCaptain America, Living Legend\tWU\tU\t2\nXanathar, Guild Kingpin\tUB\tn\t3\nKimahri, Valiant Guardian\tUG\tcnqCU\t2\nGrothama, All-Devouring\tG\tbrhD\t2\nIroh, Dragon of the West\tR\tcU\t2\nAdéwalé, Breaker of Chains\tUB\tgakPU\t3\nEbondeath, Dracolich\tB\tgSD\t3\nDonatello, the Brains\tU\tCPU\t1\nToggo, Goblin Weaponsmith\tR\tvdp\t2\nIshkanah, Grafwidow\tBG\ttgpy\t2\nUltimate Green Goblin\tBR\taU\t1\nGrolnok, the Omnivore\tUG\tyC\t2\nSuperior Spider-Man\tUB\tgqU\t2\nAatchik, Emerald Radian\tBG\ttcgpyN\t2\nRaubahn, Bull of Ala Mhigo\tR\tvkU\t2\nTomik, Wielder of Law\tWB\tr\t2\nEvie Frye\tU\trU\t2\nZimone, Quandrix Prodigy\tUG\tdrW\t2\nKolaghan, the Storm's Fury\tBR\ttkyD\t2\nSharuum the Hegemon\tWUB\tgaWR\t1\nGraaz, Unstoppable Juggernaut\tC\tybR\t2\nPeter Parker\tWUG\ttU\t3\nLazav, Dimir Mastermind\tUB\tq\t2\nGeralf, the Fleshwright\tU\ttcyW\t3\nTaborax, Hope's Demise\tB\tcxrS\t2\nOld One Eye\tG\ttgbU\t3\nCloud, Planet's Champion\tWR\tvU\t2\nFrancisco, Fowl Marauder\tB\tnyCP\t3\nSarkhan, Dragon Ascendant\tR\tcayN\t2\nQuandrix, the Proof\tUG\tsbzD\t2\nKraum, Ludevic's Opus\tUR\trS\t2\nWyleth, Soul of Steel\tWR\tevkbr\t1\nDuke Ulder Ravengard\tWR\ttk\t1\nGladiolus Amicitia\tRG\tbdU\t2\nKaalia, Zenith Seeker\tWBR\ty\t2\nMagus Lucea Kane\tURG\tcsqWU\t3\nSpider-Man, Miles Morales\tG\tckbU\t2\nKrile Baldesion\tWU\tgsWU\t2\nCarnage, Crimson Chaos\tBR\tgkbU\t2\nOkaun, Eye of Chaos\tR\tz\t2\nGut, True Soul Zealot\tR\ttxk\t2\nMikey & Leo, Chaos & Order\tWG\trCPU\t1\nBard, King of Dale\tWU\trU\t2\nKeranos, God of Storms\tUR\tdrpb\t3\nHaakon, Stromgald Scourge\tB\tgySK\t2\nAverna, the Chaos Bloom\tURG\tdz\t1\nKillian, Decisive Mentor\tWB\tekrhW\t2\nLily Bowen, Raging Grandma\tG\tclU\t3\nDalakos, Crafter of Wonders\tUR\tavP\t2\nRay Fillet, Wave Warrior\tU\tckrPU\t2\nImskir Iron-Eater\tBR\taxrpS\t2\nFalthis, Shadowcat Familiar\tB\tCS\t1\nAnax, Hardened in the Forge\tR\ttbn\t2\nMomo, Friendly Flier\tW\tyCU\t2\nVaan, Street Thief\tR\tcakoyU\t3\nFalco Spara, Pactweaver\tWUG\tbCS\t3\nLobelia Sackville-Baggins\tB\tganoU\t2\nRaiyuu, Storm's Edge\tWR\tkyK\t2\nTamiyo, Inquisitive Student\tUG\tgskrW\t3\nZinnia, Valley's Voice\tWUR\tCW\t2\nMiles Morales\tWRG\tckyU\t3\nRienne, Angel of Rebirth\tWRG\ttxK\t2\nBartz and Boko\tG\tyCU\t2\nBlech, Loafing Pest\tBG\tcly\t1\nSamut, Vizier of Naktamun\tRG\tkr\t2\nZask, Skittering Swarmlord\tBG\tgy\t2\nVendilion Clique\tU\trW\t2\nThe Ninth Doctor\tUR\tU\t1\nJennifer Walters\tWG\tbnU\t3\nMu Yanling, Wind Rider\tU\ttakrW\t2\nThe Vision\tC\tsvrRU\t3\nBilbo, Birthday Celebrant\tWBG\tlU\t2\nDoctor Octopus, Master Planner\tUB\tryU\t2\nCasey Jones, Back Alley Brute\tR\tckU\t2\nStorm, Force of Nature\tURG\tskU\t2\nFumiko the Lowblood\tR\tkK\t1\nSurrak, Elusive Hunter\tG\tbr\t2\nColfenor, the Last Yew\tWBG\tgN\t2\nSuki, Kyoshi Warrior\tWG\ttkU\t2\nRoshan, Hidden Magister\tB\trU\t3\nTovolar, Dire Overlord\tRG\tkbryS\t3\nGaladriel of Lothlórien\tUG\tdNU\t2\nElenda and Azor\tWUB\ttkrbSWK\t3\nThe Haunt of Hightower\tB\tckS\t2\nSigurd, Jarl of Ravensthorpe\tWRG\tcebU\t2\nEtrata, the Silencer\tUB\tknS\t3\nBaral and Kari Zev\tUR\tts\t3\nSilk, Web Weaver\tWG\ttU\t2\nJin Sakai, Ghost of Tsushima\tWUB\tvkrKU\t3\nPrime Speaker Vannifar\tUG\txWN\t2\nDragonlord Ojutai\tWU\tkD\t2\nBarbara Wright\tW\teU\t1\nMog, Moogle Warrior\tWR\ttcrhyU\t3\nRilsa Rael, Kingpin\tUB\tkh\t2\nJosu Vess, Lich Knight\tB\ttSK\t2\nAyara, Widow of the Realm\tBR\tglxN\t3\nFangorn, Tree Shepherd\tG\tkyNU\t2\nHenzie \"Toolbox\" Torre\tBRG\tS\t2\nRaggadragga, Goreguts Boss\tRG\tkbC\t3\nDr. Madison Li\tWUR\tgabrU\t3\nThe Blue Spirit\tU\trU\t2\nAzula, Cunning Usurper\tUB\tgU\t3\nGandalf the Grey\tUR\tspqWU\t3\nGorma, the Gullet\tBG\tcxC\t2\nMr. Foxglove\tWUG\tkrC\t2\nUltimecia, Temporal Threat\tU\tkrWU\t2\nAchilles Davenport\tUB\tyU\t2\nDenethor, Ruling Steward\tWB\ttlxpU\t2\nLinvala, Shield of Sea Gate\tWU\tnWK\t3\nMarvo, Deep Operative\tUB\tkrP\t2\nRaphael, the Muscle\tR\tCPU\t2\nLobelia, Defender of Bag End\tB\tlxpU\t3\nIsamaru, Hound of Konda\tW\tC\t1\nKirol, Attentive First-Year\tWR\tqS\t2\nQala, Ajani's Pridemate\tW\tclkC\t2\nSanar, Unfinished Genius\tUR\tsaW\t2\nSiegfried, Famed Swordsman\tB\tcgU\t2\nDemonlord Belzenlok\tB\tbSD\t3\nPaladin Elizabeth Taggerdy\tWR\tkrKU\t2\nIron Man, Armored Avenger\tU\tckrRU\t2\nKotis, Sibsig Champion\tUBG\tcgS\t3\nBlex, Vexing Pest\tBG\tly\t3\nSurrak, the Hunt Caller\tG\tb\t2\nPaladin Danse, Steel Maverick\tW\tKRU\t1\nProwler, Clawed Thief\tUB\tyU\t1\nZimone, Infinite Analyst\tUG\tcW\t2\nLiliana the Faultless\tW\tl\t2\nStrefan, Maurer Progenitor\tBR\taxkyS\t3\nUrtet, Remnant of Memnarch\tWUBRG\ttcyR\t2\nLorehold, the Historian\tWR\tsrD\t2\nGreen Goblin, Revenant\tBR\tkrU\t1\nWitch-king, Bringer of Ruin\tB\txkSU\t1\nSurtr, Fiery Jötun\tR\tbpDU\t1\nKetramose, the New Dawn\tWB\trn\t2\nSilverquill, the Disputant\tWB\tsxD\t1\nKefnet the Mindful\tU\trn\t2\nBarret, Avalanche Leader\tRG\ttvyU\t2\nSokka, Lateral Strategist\tWU\tkrU\t1\nÉowyn, Lady of Rohan\tW\tvU\t3\nThe Mimeoplasm\tUBG\tcq\t2\nSharae of Numbing Depths\tWU\trnWP\t2\nAltanak, the Thrice-Called\tG\tgbdr\t2\nMolecule Man\tC\tU\t1\nAeve, Progenitor Ooze\tG\tcsy\t2\nCoram, the Undertaker\tBRG\tkbm\t3\nThe Twelfth Doctor\tUR\tcU\t2\nThe Capitoline Triad\tC\tgbU\t3\nNissa, Worldsoul Speaker\tG\tdN\t2\nBaxter, Fly in the Ointment\tU\tckrU\t2\nLydia Frye\tUB\tgyU\t2\nSliver Queen\tWUBRG\ttb\t1\nKethis, the Hidden Hand\tWBG\tgN\t2\nKairi, the Swirling Sky\tU\tgbSD\t3\nTerrian, World Tyrant\tG\tbD\t1\nArchangel Avacyn\tWR\tyK\t3\nBruse Tarl, Boorish Herder\tWR\tvk\t1\nSpider-Man 2099\tUR\tvnpU\t3\nUmbris, Fear Manifest\tUB\tdyS\t2\nEvereth, Viceroy of Plunder\tBR\tcxpS\t3\nSlash, Reptile Rampager\tR\ttkpbCPU\t2\nPhage the Untouchable\tB\tk\t2\nVelomachus Lorehold\tWR\tskD\t3\nArwen Undómiel\tUG\tcNU\t1\nAveline de Grandpré\tBG\tckU\t2\nArna Kennerüd, Skycaptain\tWUB\tvqK\t2\nAnje, Maid of Dishonor\tBR\talxpyS\t2\nShilgengar, Sire of Famine\tWB\tgaxbSD\t3\nSidar Jabari of Zhalfir\tWUB\tgkrK\t3\nAltaïr Ibn-La'Ahad\tWBR\tgqU\t3\nBrimaz, Blight of Oreskos\tWB\ttcC\t2\nAron, Benalia's Ruin\tWB\tcx\t1\nRune-Tail, Kitsune Ascendant\tW\tC\t1\nJon Irenicus, Shattered One\tUB\tckrhWN\t3\nArnyn, Deathbloom Botanist\tB\tlxpSN\t1\nDavros, Dalek Creator\tUBR\ttrRU\t3\nMelek, Izzet Paragon\tUR\tsqW\t2\nSaffi Eriksdotter\tWG\t\t1\nKalakscion, Hunger Tyrant\tB\tb\t1\nVerdeloth the Ancient\tG\ttyN\t2\nRat King, Verminister\tB\ttcgxU\t3\nBe'lakor, the Dark Master\tUBR\trzpybSU\t2\nOji, the Exquisite Blade\tWU\tlf\t2\nLord Xander, the Collector\tUBR\tkbS\t3\nStenn, Paranoid Partisan\tWU\tfyW\t2\nSamut, Hazoret's Champion\tR\t\t1\nEzio Auditore da Firenze\tWUBRG\tkyU\t2\nAnafenza, Unyielding Lineage\tW\txS\t2\nScriv, the Obligator\tWB\tevkC\t3\nUrdnan, Dromoka Warrior\tW\tcvk\t3\nHraesvelgr of the First Brood\tU\tsDU\t2\nHenrika Domnathi\tB\txrS\t3\nMeneldor, Swift Savior\tU\tkfCU\t2\nRenari, Merchant of Marvels\tU\tayD\t1\nAlena, Kessig Trapper\tR\tb\t2\nLorthos, the Tidemaker\tU\tkbP\t2\nSpider-Man India\tWG\tcU\t2\nMalcolm, the Eyes\tUR\tP\t1\nKassandra, Eagle Bearer\tWR\tvkrU\t3\nSlobad, Goblin Tinkerer\tR\tx\t1\nAdmiral Brass, Unsinkable\tUBR\tgP\t2\nErrant and Giada\tWU\tK\t3\nThe Red Terror\tR\tcU\t2\nCallaphe, Beloved of the Sea\tU\ten\t2\nM.O.D.O.K.\tB\tRU\t2\nRadagast the Brown\tG\tyWU\t3\nObeka, Brute Chronologist\tUBR\tW\t1\nFeywild Visitor\tU\ttk#\t2\nCaptain America, First Avenger\tWUR\tvU\t3\nMyojin of Cryptic Dreams\tU\tqS\t2\nChiss-Goria, Forge Tyrant\tR\takD\t2\nBre of Clan Stoutarm\tWR\tlD\t3\nBaron Strucker, HYDRA Overlord\tB\tyU\t2\nFirja, Judge of Valor\tWB\tK\t2\nGrismold, the Dreadsower\tBG\ttcxbh\t2\nRunadi, Behemoth Caller\tG\tcbC\t2\nZoyowa Lava-Tongue\tBR\txhpW\t2\nBlack Widow, Agile Avenger\tWR\tcrhU\t1\nGreen Goblin, Nemesis\tBR\tcadyU\t2\nCraig Boone, Novac Guard\tWR\tkU\t3\nDragonlord Kolaghan\tBR\tbD\t2\nSentinel Sarah Lyons\tWR\ttakpKU\t3\nCírdan the Shipwright\tUG\trhNU\t3\nKamiz, Obscura Oculus\tWUB\tvkP\t2\nValentin, Dean of the Vein\tBG\ttclbSW\t3\nGlóin the Mighty\tR\tU\t1\nRatchet, Field Medic\tW\tgalRU\t3\nBilbo, Retired Burglar\tUR\takfU\t2\nVirtus the Veiled\tB\tk\t2\nUurg, Spawn of Turg\tBG\tglxdC\t2\nErinis, Gloom Stalker\tG\tgkd\t2\nCommander Liara Portyr\tWR\tk\t2\nAmy Rose\tWR\tvkCU\t2\nBeorn the Fierce\tG\tbryCU\t2\nGau, Feral Youth\tR\tckpU\t2\nMiara, Thorn of the Glade\tB\tryN\t1\nLiberty Prime, Recharged\tWUR\txkbrRU\t2\nMr. Orfeo, the Boulder\tBRG\tk\t1\nMemnarch\tU\toWR\t1\nLeonardo, the Balance\tWUBRG\tcbCPU\t2\nJenson Carthalion, Druid Exile\tWUBRG\ttN\t2\nArahbo, Roar of the World\tWG\tbyC\t3\nWylie Duke, Atiin Hero\tWG\tlr\t1\nKain, Traitorous Dragoon\tB\takrKU\t2\nAmzu, Swarm's Hunger\tBG\ttcgy\t3\nSaruman the White\tU\ttWU\t1\nErkenbrand, Lord of Westfold\tR\ttyU\t1\nFrodo, Sauron's Bane\tWB\tkU\t3\nSmellerbee, Rebel Fighter\tR\tkrU\t2\nScarlet Spider, Ben Reilly\tRG\tcbU\t2\nPrimo, the Unbounded\tUG\ttckb\t2\nYidaro, Wandering Monster\tR\tgbCDP\t2\nThe Dawning Archaic\tC\tgskb\t3\nLita, Little Orphan Amphibian\tW\tcaCPU\t3\nNeerdiv, Devious Diver\tU\tcgrmP\t2\nTajic, Legion's Edge\tWR\tc\t3\nRem Karolus, Stalwart Slayer\tWR\tK\t2\nThor, God of Thunder\tR\tgsvpU\t2\nTasigur, the Golden Fang\tUBG\tg\t1\nPhlage, Titan of Fire's Fury\tWR\tglkpbD\t2\nThe War Doctor\tWR\tkpU\t3\nThancred Waters\tW\tsU\t2\nGandalf, Goblins' Bane\tR\tspWU\t2\nOketra the True\tW\ttvn\t2\nAdric, Mathematical Genius\tU\tnqU\t2\nHazezon, Shaper of Sand\tWRG\ttg\t2\nThe Sackville-Bagginses\tB\taxrpU\t2\nAryel, Knight of Windgrace\tWB\ttnyK\t2\nBeatrix, Loyal General\tW\tvU\t1\nFortune, Loyal Steed\tW\tkf\t2\nBrokkos, Apex of Forever\tUBG\tgbS\t2\nHidetsugu and Kairi\tUB\tsrpSD\t3\nKrydle of Baldur's Gate\tUB\tlkN\t2\nMirko, Obsessive Theorist\tUB\tcgS\t2\nGeneral Leo Cristophe\tW\tcgU\t2\nMichelangelo, the Heart\tG\tcakbCPU\t2\nShiko and Narset, Unified\tWUR\tsrqSD\t2\nYisan, the Wanderer Bard\tG\tW\t2\nCosmic Spider-Man\tWUBRG\tbyU\t2\nZidane, Tantalus Thief\tWR\tahoU\t2\nArthur, Marigold Knight\tWUR\tkCK\t3\nChild of Alara\tWUBRG\tbn\t1\nDaretti, Rocketeer Engineer\tR\tgaxk\t2\nAtreus, Impulsive Son\tUR\tcrpU\t2\nOsgir, the Reconstructor\tWR\tgaxqD\t2\nNine-Fingers Keene\tUBG\tk\t3\nHavi, the All-Father\tWRG\tgbU\t3\nBelbe, Corrupted Observer\tBG\tSN\t1\nLoki, God of Mischief\tU\trWU\t1\nKrenko, Baron of Tin Street\tR\ttcxy\t2\nNoctis, Prince of Lucis\tWUB\tgaU\t2\nAbigale, Eloquent First-Year\tWB\tCW\t2\nNeera, Wild Mage\tUR\tN\t3\nJacob Frye\tB\tgkqyU\t2\nThe Motherlode, Excavator\tR\tknRU\t3\nDark Leo & Shredder\tWB\ttkCPU\t2\nDargo, the Shipwrecker\tR\txbDP\t3\nImodane, the Pyrohammer\tR\tspK\t2\nShark Shredder, Killer Clone\tB\tkoPU\t2\nLeader, Super-Genius\tU\trU\t2\nGod-Eternal Kefnet\tU\tsqS\t3\nThe Cyber-Controller\tUB\ttamRU\t2\nMowu, Loyal Companion\tG\tcbC\t1\nThe Valeyard\tUBR\thU\t1\nGonti, Canny Acquisitor\tUBG\tk\t3\nColonel Autumn\tWB\tcxU\t3\nGeth, Lord of the Vault\tB\tgmoS\t2\nEight-and-a-Half-Tails\tW\tC\t2\nWayta, Trainer Prodigy\tWRG\tbf\t3\nErtha Jo, Frontier Mentor\tWR\ttq\t3\nBreeches, the Blastmaker\tUR\tsxzpqP\t3\nSefris of the Hidden Ways\tWUB\tgW\t2\nGeneral Marhault Elsdragon\tRG\tN\t1\nChevill, Bane of Monsters\tBG\tlxr\t3\nSamut, Tyrant of Naktamun\tU\tsW\t1\nTanazir Quandrix\tUG\tckbD\t3\nSun Quan, Lord of Wu\tU\t\t1\nRadha, Heart of Keld\tRG\tdN\t2\nSubira, Tulzidi Caravanner\tR\tkr\t2\nFerrafor, Young Yew\tG\ttN\t2\nGwen Stacy\tWUR\tcU\t3\nHeroes in a Half Shell\tWUBRG\tckbryCPU\t2\nThe Master of Lake-town\tB\trmU\t2\nNev, the Practical Dean\tG\tcbWP\t2\nVannifar, Evolved Enigma\tUG\tcWN\t2\nCazur, Ruthless Stalker\tG\tck\t2\nAurelia, Exemplar of Justice\tWR\tcbK\t2\nNalia de'Arnise\tWB\tcy\t3\nShao Jun\tUR\tapU\t2\nRatonhnhaké꞉ton\tWUB\ttgvkU\t3\nSplinter, the Mentor\tB\tU\t2\nYurlok of Scorch Thrash\tBRG\thC\t2\nTuvasa the Sunlit\tWUG\terP\t1\nRan and Shaw\tR\tgqyDU\t2\nTaskmaster, Mercenary Mimic\tUB\tgqU\t3\nBlitzwing, Cruel Tormentor\tB\tkzpRU\t3\nKarrthus, Tyrant of Jund\tBRG\toybD\t2\nUncle Iroh\tRG\tU\t1\nMarina Vendrell\tWUBRG\teW\t2\nKamber, the Plunderer\tB\talxS\t2\nKalemne, Disciple of Iroas\tWR\tcvbD\t2\nO-Kagachi, Vengeful Kami\tWUBRG\tkbnSD\t2\nThorin Oakenshield\tWR\tbU\t2\nMister Negative\tWB\trU\t2\nHawkeye, Young Avenger\tR\tU\t2\nDoctor Doom, King of Latveria\tUBR\tdpyU\t2\nSeshiro the Anointed\tG\ttkry\t1\nUglúk of the White Hand\tBR\tcxU\t2\nAppa, the Vigilant\tW\ttybU\t2\nInalla, Archmage Ritualist\tUBR\tpqyW\t3\nRaph & Leo, Sibling Rivals\tWR\tkCPU\t2\nDáin, Lord of the Iron Hills\tW\tnU\t2\nBofur, Reliable Guardian\tW\tU\t1\nTeneb, the Harvester\tWBG\tgkbD\t2\nDr. Eggman\tUBR\tarU\t2\nKatsumasa, the Animator\tU\tca\t3\nYennett, Cryptic Sovereign\tWUB\tkrW\t2\nJace, Multiverse Architect\tWUBR\trn\t3\nHarald, King of Skemfar\tBG\tN\t2\nGroundchuck & Dirtbag\tG\tbCU\t1\nCloakwood Hermit\tG\tt#\t2\nGrub, Storied Matriarch\tBR\ttgkqyW\t3\nMinwu, White Mage\tW\tclyU\t1\nBlack Panther, Wakandan King\tWG\tclrU\t3\nUltron, Unlimited\tUB\ttkRU\t2\nNarset, Enlightened Master\tWUR\tsk\t2\nTippy-Toe, Terrific Partner\tG\tarCU\t2\nSergeant John Benton\tWG\tkbrU\t1\nMomo, Playful Pet\tW\tcaCU\t3\nEmissary Green\tG\tcakU\t2\nUrianger Augurelt\tWU\tlNU\t3\nHeadliner Scarlett\tR\tnWU\t2\nKelsien, the Plague\tWBR\tc\t2\nIsperia, Supreme Judge\tWU\tkrbW\t1\nTony Stark\tUR\tavU\t3\nNemata, Grove Guardian\tG\ttxN\t1\nLena, Selfless Champion\tW\ttK\t2\nMila, Crafty Companion\tWR\tgrpC\t3\nOrcus, Prince of Undeath\tBR\tgbS\t3\nBrion Stoutarm\tWR\txpD\t2\nVadmir, New Blood\tB\tcS\t2\nEtrata, Deadly Fugitive\tUB\tyS\t3\nJames, Wandering Dad\tU\tU\t1\nMichelangelo, Mutant BFF\tG\tkCPU\t2\nAnje Falkenrath\tBR\trS\t2\nHobgoblin, Mantled Marauder\tR\tU\t1\nQuintorius, Loremaster\tWR\ttgx\t3\nLeatherhead, Iron Gator\tG\tckbU\t1\nGretchen Titchwillow\tUG\tdrN\t1\nBarrin, Tolarian Archmage\tU\trW\t2\nZedruu the Greathearted\tWUR\tlrh\t2\nThranduil, Sindarin Liege\tUG\ttgdyNU\t2\nArchelos, Lagoon Mystic\tUBG\tCP\t1\nTellah, Great Sage\tUR\ttsrpWU\t2\nBrigone, Soldier of Meletis\tW\tcr\t2\nPlagon, Lord of the Beach\tWU\trWP\t2\nGilanra, Caller of Wirewood\tG\tbrN\t1\nOmarthis, Ghostfire Initiate\tC\tcS\t3\nRhys the Exiled\tBG\tlxyN\t1\nKolvori, God of Kinship\tG\ty\t3\nEladamri, Lord of Leaves\tG\tyN\t1\nReaper King\tWUBRG\ttnybR\t1\nHama Pashar, Ruin Seeker\tWU\tfW\t1\nAzula, On the Hunt\tB\takU\t1\nTaii Wakeen, Perfect Shot\tWR\tr\t2\nBaird, Argivian Recruiter\tWR\tt\t2\nRedshift, Rocketeer Chief\tRG\t\t2\nKiora, Sovereign of the Deep\tUG\tyP\t3\nSpider-Man Noir\tB\tcgkU\t1\nDyadrine, Synthesis Amalgam\tWG\ttckbrR\t3\nKeruga, the Macrosage\tUG\tdrD\t2\nIndoraptor, the Perfect Hybrid\tBRG\txzDU\t2\nBill the Pony\tW\taxCU\t2\nSonic the Hedgehog\tWUR\tcakCU\t2\nVolo, Guide to Monsters\tUG\tgsqyW\t2\nAbaddon the Despoiler\tUBR\tbzU\t2\nVeronica, Dissident Scribe\tR\takrU\t2\nThe Great Goblin\tBR\tyU\t2\nLazav, the Multifarious\tUB\tgq\t2\nNiko, Light of Hope\tWU\tfqW\t2\nMaster Piandao\tW\tvkU\t2\nSlimefoot and Squee\tBRG\ttgxkN\t2\nZilortha, Strength Incarnate\tRG\tbD\t1\nSpider-Rex, Daring Dino\tG\tbDU\t1\nEddie Brock\tBRG\tgxkbrU\t3\nHaytham Kenway\tWU\tyKU\t2\nFrodo Baggins\tWG\tU\t2\nRowan, Scion of War\tBR\tW\t2\nStrago and Relm\tR\tWU\t3\nErrant, Street Artist\tU\tsq\t2\nPia and Kiran Nalaar\tR\ttxp\t2\nLluwen, Imperfect Naturalist\tBG\ttgdN\t2\nJ. Jonah Jameson\tR\takU\t1\nQuistis Trepe\tU\tgsWU\t2\nMorska, Undersea Sleuth\tWUG\tcrP\t2\nGalactus, Devourer of Worlds\tC\tbnDU\t2\nKaza, Roil Chaser\tUR\tsyW\t2\nFelothar, Dawn of the Abzan\tWBG\tcxkb\t2\nSmaug the Impenetrable\tBR\tabDU\t1\nSkullbriar, the Walking Grave\tBG\tckS\t2\nGorbag of Minas Morgul\tB\takryU\t2\nTawnos, the Toymaker\tUG\tq\t1\nHei Bai, Forest Guardian\tWUBRG\ttenyCSU\t3\nSpider-UK\tW\tlrU\t2\nLeonardo, Cutting Edge\tW\tclCPU\t2\nXavier Sal, Infested Captain\tUBG\ttcxNP\t2\nHarold and Bob, First Numens\tG\temyNU\t3\nLita, Mechanical Engineer\tW\ttaR\t2\nVerix Bladewing\tR\ttD\t2\nUnesh, Criosphinx Sovereign\tU\tyW\t2\nPopular Entertainer\tR\tkh#\t2\nMm'menon, Uthros Exile\tUR\tcaP\t1\nShirei, Shizo's Caretaker\tB\tS\t2\nMabel, Heir to Cragflame\tWR\tvbyC\t2\nDungeon Delver\tU\tf#\t1\nQuintorius, History Chaser\tWR\ttgvry\t3\nGrunn, the Lonely King\tG\tckb\t2\nEdgar, King of Figaro\tU\tarU\t2\nCurie, Emergent Intelligence\tU\takrqRU\t3\nZoraline, Cosmos Caller\tWB\tglkyC\t3\nKothophed, Soul Hoarder\tB\trbS\t1\nNiv-Mizzet Reborn\tWUBRG\tbD\t2\nOld Flitterfang\tB\tax\t2\nSandman, Shifting Scoundrel\tG\tgdU\t2\nElder Arthur Maxson\tWB\ttxKU\t1\nJason Bright, Glowing Prophet\tU\tcxrySU\t2\nQuintorius, Field Historian\tWR\ttgy\t1\nOmega, Heartless Evolution\tUG\tldbRU\t2\nZurgo and Ojutai\tWUR\tkyD\t3\nPia, Aether Ascetic\tG\teN\t2\nJared Carthalion\tWUBRG\ttcgabr\t3\nSutina, Speaker of the Tajuru\tG\tckdN\t2\nMary Jane Watson\tWG\tryU\t1\nOb Nixilis, the Ascended\tW\ttlnK\t2\nThrun, Breaker of Silence\tG\tb\t3\nJudge Magister Gabranth\tWB\tcaxKU\t1\nSplinter, Radical Rat\tWUB\tfyU\t2\nEmil, Vastlands Roamer\tG\ttcbdN\t2\nKresh the Bloodbraided\tBRG\tcx\t1\nBilbo, Thief in the Night\tU\tgskU\t2\nIron Monger, Sadistic Tycoon\tB\tcyRU\t1\nVito, Fanatic of Aclazotz\tWB\ttlxpS\t3\nVanille, Cheerful l'Cie\tBG\tgU\t3\nYidris, Maelstrom Wielder\tUBRG\tkbzW\t1\nCecil, Dark Knight\tWB\tkKU\t3\nHazoret, Godseeker\tR\tn\t3\nAang and Katara\tWUG\ttkU\t2\nRat King, Pale Piper\tB\ttxrU\t2\nCeleborn the Wise\tG\tkNU\t2\nNahiri, the Lithomancer\tW\ttv\t3\nKemba, Kha Regent\tW\ttvC\t1\nFblthp, the Lost\tU\tr\t2\nYuma, Proud Protector\tWRG\ttgxkdrb\t3\nHaliya, Ascendant Cadet\tWG\tckr\t2\nAtemsis, All-Seeing\tU\trW\t2\nThraximundar\tUBR\tcxkbS\t2\nJor Kadeen, the Prevailer\tWR\tta\t1\nEivor, Battle-Ready\tWR\tvkpU\t2\nGríma Wormtongue\tB\ttlxpU\t2\nIron Man, Bleeding Edge\tU\taqRU\t1\nMartha Jones\tU\txU\t2\nKraum, Violent Cacophony\tUR\tcrS\t1\nGollum, Scheming Guide\tB\tkrSU\t3\nDogmeat, Ever Loyal\tWRG\tgaevkCU\t2\nMorlun, Devourer of Spiders\tB\tcSU\t2\nSiona, Captain of the Pyleas\tWG\ttev\t3\nVaevictis Asmadi, the Dire\tBRG\tkbD\t3\nTotentanz, Swarm Piper\tBR\ttnyW\t2\nElminster\tWU\ttsr\t3\nKunoros, Hound of Athreos\tWB\tnC\t2\nSin, Spira's Punishment\tUBG\tgkdzqbDPU\t2\nBerta, Wise Extrapolator\tUG\ttcCN\t2\nLivaan, Cultist of Tiamat\tR\tsD\t2\nSivitri, Dragon Master\tUB\tny\t3\nNiv-Mizzet, Dracogenius\tUR\trpDW\t2\nBalthor the Defiled\tB\tghS\t2\nEdgar, Master Machinist\tWR\tgakU\t3\nSpider-Gwen, Free Spirit\tR\trU\t1\nKamahl, Fist of Krosa\tG\ttbN\t2\nOptimus Prime, Hero\tWUR\tckbRU\t3\nBilbo, Fellow Conspirator\tG\taU\t1\nBruce Banner\tURG\tckbrU\t3\nTolsimir Wolfblood\tWG\ttN\t2\nNashi, Searcher in the Dark\tUB\tcgekW\t2\nAcolyte of Bahamut\tG\ty#\t1\nMuerra, Trash Tactician\tRG\tlyC\t2\nAphelia, Viper Whisperer\tBG\ttky\t3\nKoh, the Face Stealer\tB\txbSU\t3\nDisa the Restless\tBRG\tky\t2\nHuatli, Poet of Unity\tWRG\ttevbdyW\t3\nSen Triplets\tWUB\tnoWR\t2\nScion of Halaster\tB\tr#\t2\nSpinneret and Spiderling\tR\tckU\t2\nDonatello, Gadget Master\tU\takqCPU\t1\nDáin Ironfoot\tR\tvkU\t3\nMyojin of Roaring Blades\tR\tbS\t2\nThe Destined Black Mage\tB\tspWU\t2\nSymbiote Spider-Man\tUB\tcgkU\t3\nLegolas, Counter of Kills\tUG\tcxNU\t2\nArmaggon, Future Shark\tB\tbSPU\t1\nFíli and Kíli, Joyous\tR\tevWU\t1\nMemnarch, the Warden\tC\ttakrbWR\t2\nDwalin, Weaponmaster\tWR\tvkU\t1\nOgnis, the Dragon's Lash\tBRG\takC\t1\nAshe, Princess of Dalmasca\tW\takU\t2\nLegolas, Master Archer\tG\tcNU\t2\nKang, Temporal Tyrant\tUB\tlkrpU\t1\nValduk, Keeper of the Flame\tR\ttevb\t2\nYorvo, Lord of Garenbrig\tG\tcD\t2\nThorin, Mountain-king\tR\tvbU\t2\nED-E, Lonesome Eyebot\tC\tkrRU\t3\nSarah Jane Smith\tW\tU\t1\nBaba Lysaga, Night Witch\tBG\tlrpW\t2\nTatyova, Steward of Tides\tUG\tdNP\t2\nGaddock Teeg\tWG\tsn\t1\nKid Loki\tU\tcrU\t2\nGhen, Arcanum Weaver\tWBR\tgexW\t1\nNeriv, Crackling Vanguard\tWBR\ttkSD\t3\nThe Destined White Mage\tW\tclU\t2\nGlissa, the Traitor\tBG\tgaxSN\t2\nCleopatra, Exiled Pharaoh\tBG\tcxrU\t2\nSierra, Nuka's Biggest Fan\tW\taxkU\t3\nRavos, Soultender\tWB\ttg\t3\nOjutai, Soul of Winter\tWU\tnyD\t2\nJaws, Relentless Predator\tR\takbpPU\t2\nEmrakul, the Exigent Doom\tC\txbdD\t3\nSaradoc, Master of Buckland\tW\ttyU\t2\nGaladriel, Gift-Giver\tG\tcakNU\t3\nElrond of the White Council\tUG\tcnhoNU\t3\nWinter, Cynical Opportunist\tBG\tgkW\t3\nThe Dalek Emperor\tBR\ttxybRU\t2\nSigarda, Heron's Grace\tWG\ttgyK\t2\nTrostani Discordant\tWG\tthN\t2\nMishra, Tamer of Mak Fawa\tBR\tgax\t1\nJolene, Plundering Pugilist\tRG\taxkbp\t2\nDromoka, the Eternal\tWG\tcyD\t1\nPharika, God of Affliction\tBG\ttgn\t2\nSlurrk, All-Ingesting\tG\tc\t2\nMalcator, Purity Overseer\tWU\ttW\t2\nThrasta, Tempest's Roar\tG\tbD\t3\nOb Nixilis of the Black Oath\tB\ttlxrp\t3\nDenry Klin, Editor in Chief\tWU\tC\t2\nWinter, Misanthropic Guide\tBRG\tgrhW\t2\nRankle and Torbran\tBR\taxkh\t3\nGhired, Mirror of the Wilds\tWRG\tq\t1\nJor Kadeen, First Goldwarden\tWR\tvkbr\t2\nDaxos the Returned\tWB\ttceS\t2\nMadame Null, Power Broker\tB\tcSU\t2\nFíli the Pathfinder\tW\ttyU\t2\nEmpress Galina\tU\toP\t1\nUkkima, Stalking Shadow\tUB\tlP\t2\nKethek, Crucible Goliath\tBR\tx\t3\nOri, Plate Stacker\tW\tlnWU\t1\nTaigam, Ojutai Master\tWU\tsy\t2\nAnowon, the Ruin Thief\tUB\tkrmyS\t2\nThe Sentry, Golden Guardian\tW\tthU\t2\nGarna, the Bloodflame\tBR\tg\t2\nGandalf, White Rider\tW\ttWU\t2\nSokka, Bold Boomeranger\tUR\tcrU\t2\nIlluna, Apex of Wishes\tURG\tbD\t2\nDoctor Doom\tB\ttrU\t2\nWick, the Whorled Mind\tUBR\ttcxrpyW\t3\nShantotto, Tactician Magician\tUR\tsrWU\t2\nDoc Samson, Super Psychiatrist\tG\tU\t2\nBrenard, Ginger Sculptor\tWUG\ttlxbqy\t3\nJedit Ojanen of Efrava\tG\ttC\t1\nBright-Palm, Soul Awakener\tWRG\tcC\t2\nBraulios of Pheres Band\tG\tdrN\t2\nThe Eleventh Doctor\tWU\tkU\t3\nKenessos, Priest of Thassa\tUG\tP\t3\nKataki, War's Wage\tW\tS\t1\nBifur, Melodic Rider\tWR\tckfyWU\t2\nThe Third Doctor\tUG\tabU\t2\nSensational Spider-Man\tWU\tkrnU\t2\nGhave, Guru of Spores\tWBG\ttcxN\t2\nProssh, Skyraider of Kher\tBRG\ttxD\t2\nRuno Stromkirk\tUB\tgkbqS\t3\nSivriss, Nightmare Speaker\tB\tgxW\t2\nSaheeli, Radiant Creator\tURG\taq\t3\nKalamax, the Stormsire\tURG\tcsqD\t2\nViconia, Drow Apostate\tB\tgzN\t2\nBaru, Wurmspeaker\tG\ttbyN\t2\nNiv-Mizzet, Ghost Counsel\tWB\tlrpSD\t2\nEivor, Wolf-Kissed\tWRG\tgekbdU\t2\nProfessor Hulk\tU\tkbrU\t1\nGiott, King of the Dwarves\tWR\tvryU\t2\nFire Lord Ozai\tBR\txkoU\t3\nRocksteady, Mutant Marauder\tG\tcbU\t2\nTajic, Blade of the Legion\tWR\tk\t1\nSpiders-Man, Heroic Horde\tG\ttlU\t2\nSplinter, Hamato Yoshi\tB\tU\t2\nTimothar, Baron of Bats\tB\ttkyS\t3\nHeiko Yamazaki, the General\tR\tgabyK\t1\nTayam, Luminous Enigma\tWBG\tgS\t2\nHinata, Dawn-Crowned\tWUR\tbnS\t2\nTam, Observant Sequencer\tUG\tldrW\t1\nRasaad yn Bashir\tW\tkh\t2\nGuru Pathik\tUG\tceU\t3\nSaheeli, the Gifted\tUR\ttaq\t3\nRex, Cyber-Hound\tWU\tgkCRU\t3\nMissy\tUBR\taxrzU\t3\nIronheart, Clever Champion\tU\tsaRU\t2\nMirri the Cursed\tB\tcCS\t1\nBontu the Glorified\tB\tlxnp\t2\nGhost of Ramirez DePietro\tU\tgkSP\t2\nIroh, Tea Master\tWR\ttcaoU\t3\nLluwen, Exchange Student\tBG\ttglN\t2\nRebbec, Architect of Ascension\tW\ta\t1\nZhao, the Moon Slayer\tR\tU\t3\nAvalanche of Sector 7\tR\tU\t2\nBebop, Skull & Crossbones\tB\tkrCU\t2\nInquisitor Greyfax\tWUB\ttnU\t2\nPiru, the Volatile\tWBR\tbD\t2\nRia Ivor, Bane of Bladehold\tWB\ttniK\t3\nKwende, Pride of Femeref\tW\tvK\t1\nCaelorna, Coral Tyrant\tU\tP\t1\nElrond, Moon-Reader\tU\trfNU\t3\nBarret Wallace\tR\tvkU\t1\nEstinien Varlineau\tWB\tcsrNU\t3\nTrostani, Three Whispers\tWG\tvN\t2\nGlissa, Herald of Predation\tBG\ttySN\t3\nNorin, Swift Survivalist\tR\tn\t1\nDori, Bearer of Friends\tR\tabU\t1\nOtrimi, the Ever-Playful\tUBG\tgkbS\t2\nLoot, the Pathfinder\tURG\tvrp\t3\nAkiri, Line-Slinger\tWR\ta\t2\nSzarekh, the Silent King\tB\takmRU\t2\nGarth One-Eye\tWUBRG\tqW\t2\nLightning, Security Sergeant\tR\tkU\t2\nPrompto Argentum\tR\tsaU\t1\nOmnath, Locus of the Void\tC\tdb\t2\nPuppet Master, String Puller\tR\taknhU\t2\nBumi, King of Three Trials\tG\tcgU\t3\nDonal, Herald of Wings\tU\tqW\t2\nImoen, Mystic Trickster\tU\trhW\t2\nMyojin of Blooming Dawn\tW\ttS\t2\nLavinia of the Tenth\tWU\t\t1\nRed Hulk\tR\tcbU\t2\nThorin, King of Durin's Folk\tWR\tayU\t2\nNeva, Stalked by Nightmares\tWB\tcge\t2\nThe Notary Hobbits\tG\tqyU\t2\nMuddle, the Ever-Changing\tUR\ttskqC\t2\nMishra, Eminent One\tUBR\taq\t3\nThe Scarlet Witch\tR\tsWU\t1\nCasal, Lurkwood Pathfinder\tG\ttkbyN\t3\nZimone and Dina\tUBG\tlxdrpN\t3\nYosei, the Morning Star\tW\tnSD\t1\nKrav, the Unredeemed\tB\tclxrS\t2\nHildibrand Manderville\tWB\ttgU\t2\nCyan, Vengeful Samurai\tW\tcgvKU\t2\nLavinia, Foil to Conspiracy\tWU\t\t2\nFalcon and Redwing\tW\ttckCU\t2\nH.E.R.B.I.E., Lovable Robot\tC\tgsRU\t3\nTimin, Youthful Geist\tU\tS\t2\nMyrkul, Lord of Bones\tWBG\txqb\t3\nTolsimir, Friend to Wolves\tWG\ttlbyN\t2\nTameshi, Reality Architect\tWU\tgerW\t3\nTrazyn the Infinite\tB\tgaRU\t2\nThranduil, the Elvenking\tUBG\tgryNU\t2\nGhalta the Unstoppable\tG\tbD\t2\nGwafa Hazid, Profiteer\tWU\trn\t2\nGrakmaw, Skyclave Ravager\tBG\ttcxSD\t3\nZagras, Thief of Heartbeats\tBR\tS\t3\nProfessor Zei, Anthropologist\tUR\tgsrU\t2\nJhoira, Ageless Innovator\tUR\ta\t2\nVolo, Itinerant Scholar\tU\trW\t3\nCaptain America, Super-Soldier\tW\tU\t2\nKaervek, the Spiteful\tB\tW\t1\nLord Jyscal Guado\tW\tSU\t1\nDaxos of Meletis\tWU\tlk\t3\nThe Fourth Doctor\tUG\taU\t2\nObosh, the Preypiercer\tBR\tdS\t2\nIndominus Rex, Alpha\tUBG\tvbrDU\t3\nAgent Phil Coulson\tW\tcyU\t1\nLovisa Coldeyes\tR\ty\t1\nMaralen of the Mornsong\tB\trnWN\t2\nLoki, the Deceiver\tUBR\tkrqyWU\t3\nArdoz, Cobbler of War\tR\tt\t2\nKolodin, Triumph Caster\tWR\tay\t2\nOzox, the Clattering King\tB\ttgnS\t2\nMeria, Scholar of Antiquity\tRG\taN\t2\nTariel, Reckoner of Souls\tWBR\tzoK\t2\nHorobi, Death's Wail\tB\tS\t1\nMathas, Fiend Seeker\tWBR\tlrS\t2\nBalin, Loremaster\tR\trpyWU\t2\nRashmi and Ragavan\tURG\taoCN\t3\nKarai, Future of the Foot\tWB\tgkU\t2\nHalana, Kessig Ranger\tG\t\t2\nRootha, Mastering the Moment\tUR\ttsW\t2\nAres, God of War\tBR\tkU\t1\nSeifer Almasy\tR\tgsvkKU\t3\nGeneral Kudro of Drannith\tWB\tgxbnoy\t2\nLizard, Connors's Curse\tG\tbCU\t2\nVial Smasher, Gleeful Grenadier\tBR\t\t1\nSelvala, Eager Trailblazer\tWG\ttN\t3\nBarrowin of Clan Undurr\tWB\tg\t2\nMichelangelo, Improviser\tG\tkdCPU\t2\nRaphael, Tag Team Tough\tR\tkCPU\t2\nSakiko, Mother of Summer\tG\tk\t2\nMirko Vosk, Mind Drinker\tUB\tkdS\t2\nDragon Cultist\tR\tt#\t2\nMavinda, Students' Advocate\tW\tgsnC\t3\nSarulf, Realm Eater\tBG\tc\t3\nVela the Night-Clad\tUB\tpW\t2\nAloy, Savior of Meridian\tUG\takbU\t2\nZahur, Glory's Past\tWB\ttgxCS\t2\nDoctor Doom, Unrivaled\tB\trWU\t1\nAzog, Moria's Ruin\tB\trU\t2\nAlpharael, Stonechosen\tB\tkz\t2\nChandra, Fire of Kaladesh\tR\tp\t3\nIgnis Scientia\tUG\tgadU\t3\nWillowdusk, Essence Seer\tBG\tclN\t2\nNissa, Leyline Tamer\tWUBR\tdrWN\t3\nRip, Spawn Hunter\tWG\ta\t3\nThantis, the Warweaver\tBRG\tck\t2\nLulu, Loyal Hollyphant\tW\tcK\t2\nBilbo, Luckwearer\tU\tkrU\t2\nLilah, Undefeated Slickshot\tUR\ts\t2\nExcava, the Risen Past\tWR\tgekCS\t3\nEshki Dragonclaw\tURG\tcsbr\t2\nDepala, Pilot Exemplar\tWR\tay\t3\nExperiment Kraj\tUG\tc\t1\nPhabine, Boss's Confidant\tWRG\ttdrhC\t3\nTolsimir, Midnight's Light\tWG\ttbyN\t2\nQuickbeam, Upstart Ent\tG\tbyNU\t1\nTiana, Ship's Caretaker\tWR\tevK\t2\nTymaret, Chosen from Death\tB\tl\t2\nApril O'Neil, Live on the Scene\tU\tyU\t1\nJadzi, Oracle of Arcavios\tUG\tsdW\t3\nOskar, Rubbish Reclaimer\tUB\tgW\t2\nJeong Jeong, the Deserter\tR\tcqU\t2\nMai and Zuko\tUBR\tayU\t1\nObzedat, Ghost Council\tWB\tlfpS\t2\nTom, Bert, and William\tBG\txrU\t2\nMizzix, Replica Rider\tUR\tsqW\t3\nRaphael, Tough Turtle\tR\tCPU\t1\nMaarika, Brutal Gladiator\tBRG\txb\t2\nNikya of the Old Ways\tRG\tsnN\t1\nSpider-Man, Web-Slinger\tW\tU\t1\nKrang, Master Mind\tU\tarRU\t2\nUmori, the Collector\tBG\ty\t2\nBess, Soul Nourisher\tWG\tck\t3\nBosh, Iron Golem\tR\txbpR\t1\nNamor the Sub-Mariner\tU\ttsyPU\t2\nTuya Bearclaw\tRG\tkb\t1\nOverseer of Vault 76\tW\tcU\t3\nRiver Song\tUR\tcrU\t2\nPatron of the Moon\tU\tdS\t2\nValeria Richards, Precocious\tU\tsrU\t1\nTetzimoc, Primal Death\tB\tnbD\t2\nSpider-Byte, Web Warden\tU\tU\t1\nMoonstone, Harsh Mistress\tB\tgU\t2\nAlora, Merry Thief\tU\tk\t2\nKarador, Ghost Chieftain\tWBG\tgSN\t2\nSaskia the Unyielding\tWBRG\tk\t2\nRukarumel, Biologist\tWUBRG\ttyW\t3\nSephiroth, Planet's Heir\tUB\tcxU\t2\nSanwell, Avenger Ace\tW\ta\t3\nRhoda, Geist Avenger\tW\tc\t2\nSauron, the Lidless Eye\tBR\ttpoSU\t2\nShanna, Sisay's Legacy\tWG\t\t1\nHogaak, Arisen Necropolis\tBG\tgb\t3\nObuun, Mul Daya Ancestor\tWRG\tcbdSN\t3\nZurgo Helmsmasher\tWBR\tcxb\t3\nJolrael, Voice of Zhalfir\tUG\tkrN\t3\nGoro-Goro and Satoru\tUBR\ttk\t2\nJyoti, Moag Ancient\tUG\tt\t2\nTeval, Arbiter of Virtue\tUBG\tgpbSD\t2\nLoki, Lord of Misrule\tU\tqWU\t2\nKing Macar, the Gold-Cursed\tB\tan\t1\nTivash, Gloom Summoner\tB\ttlW\t2\nInterceptor, Shadow's Hound\tB\tgkyCU\t2\nAdeliz, the Cinder Wind\tUR\tsyW\t1\nRafiq of the Many\tWUG\tvkK\t1\nOlivia, Mobilized for War\tBR\tcSK\t2\nMysterio, Master of Illusion\tU\ttyU\t2\nGaladriel, Elven-Queen\tUG\tcrhNU\t3\nEcho, Perceptive Prodigy\tU\tqU\t2\nSilver Sable, Mercenary Leader\tW\tckU\t2\nEvra, Halcyon Witness\tW\t\t1\nZareth San, the Trickster\tUB\tkoyP\t3\nSafana, Calimport Cutthroat\tB\tah\t2\nZndrsplt, Eye of Wisdom\tU\trz\t2\nLocke Cole\tUB\tkrU\t1\nDonna Noble\tR\tU\t2\nThe Fifth Doctor\tWU\tcU\t2\nBruna, Light of Alabaster\tWU\tgevkK\t2\nUltimecia, Time Sorceress\tUB\tgkWU\t3\nThe Mighty Thor, Jane Foster\tWU\tvkrfU\t2\nKurbis, Harvest Celebrant\tG\tcN\t2\nVrondiss, Rage of Ancients\tRG\ttzD\t2\nFarid, Enterprising Salvager\tR\tcaxrh\t3\nUlrich of the Krallenhorde\tRG\tbyS\t3\nCass, Hand of Vengeance\tWR\tgevU\t3\nWar Machine, Avenging Arsenal\tR\tvkRU\t1\nGhost-Spider, Gwen Stacy\tR\tkU\t1\nNiv-Mizzet, Guildpact\tWUBRG\tlkrpbD\t3\nProwl, Stoic Strategist\tW\tcakrRU\t3\nAlrund, God of the Cosmos\tU\tky\t3\nSpider-Man, Peter Parker\tW\tclU\t1\nFaramir, Field Commander\tW\ttrU\t2\nPolukranos, World Eater\tG\tD\t2\nLeori, Sparktouched Hunter\tWUR\tkqC\t2\nThe Squadron Sinister\tUR\tyU\t2\nNick Valentine, Private Eye\tU\taRU\t2\nRoalesk, Apex Hybrid\tUG\tcb\t2\nTempestra, Dame of Games\tR\txqU\t2\nAkawalli, the Seething Tower\tBG\tgbN\t3\nArni Metalbrow\tR\tk\t2\nArcade Gannon\tWU\tgryU\t2\nLucy MacLean, Positively Armed\tW\trqU\t2\nSyr Gwyn, Hero of Ashvale\tWBR\tvrK\t2\nMillicent, Restless Revenant\tWU\ttkyS\t2\nTomik, Distinguished Advokist\tW\td\t2\nRhys, the Evermore\tW\tN\t2\nThe Beast, Deathless Prince\tBR\trobSU\t3\nÓin the Brave\tR\trU\t2\nIron Lad, Diverging Destiny\tU\tarRU\t2\nAnya, Merciless Angel\tWR\tK\t2\nHidetsugu, Devouring Chaos\tBR\txpS\t2\nGylwain, Casting Director\tWG\tevW\t3\nJareth, Leonine Titan\tW\tCD\t1\nLonis, Genetics Expert\tUG\tcxN\t2\nIcingdeath, Frost Tyrant\tW\tvnD\t2\nVraska, Soul of Stone\tWUR\ttsaW\t2\nShiko, Paragon of the Way\tWUR\tgnqSD\t2\nAraumi of the Dead Tide\tUB\tgWP\t2\nScorpion, Seething Striker\tB\tU\t1\nDuskana, the Rage Mother\tWRG\tkrC\t2\nSengir, the Dark Baron\tB\tclxS\t3\nFang, Roku's Companion\tR\tkDU\t3\nLegate Lanius, Caesar's Ace\tBR\tcxnU\t2\nLeonardo da Vinci\tU\tgarqyU\t3\nArachne, Psionic Weaver\tW\tnyU\t2\nIan Malcolm, Chaotician\tUR\tU\t2\nMyojin of Life's Web\tG\tbS\t2\nSpider-Man 2099, Miguel O'Hara\tU\tkrU\t2\nCid, Timeless Artificer\tWU\tgyU\t2\nShe-Hulk, Wallbreaker\tR\tcbyU\t2\nKianne, Corrupted Memory\tUG\tcsr\t2\nHaldan, Avid Arcanist\tU\tsW\t2\nWasitora, Nekoru Queen\tBRG\ttxkbCD\t2\nGrenzo, Dungeon Warden\tBR\tc\t2\nIch-Tekik, Salvage Splicer\tG\ttcy\t2\nAshnod, Flesh Mechanist\tB\ttgaxk\t2\nThe Seventh Doctor\tWU\takU\t3\nMadame Hydra\tBR\ttyU\t1\nIron Man, Master of Machines\tUR\takrRU\t2\nAragorn, Company Leader\tWG\tU\t3\nNorika Yamazaki, the Poet\tW\tgeyK\t1\nScarlet Witch, Chaotic Avenger\tUR\tskWU\t2\nAttuma, Atlantean Warlord\tU\tkryPU\t1\nEgon, God of Death\tB\tgr\t3\nBlim, Comedic Genius\tBR\tkS\t2\nSygg, Wanderwine Wisdom\tWU\tkrWP\t3\nSlogurk, the Overslime\tUG\tcgbd\t3\nThe Astonishing Ant-Man\tUG\ttcrU\t2\nCrystal, Inhuman Princess\tWURG\tspU\t2\nKros, Defense Contractor\tWUG\tbhC\t2\nAkul the Unrepentant\tBR\txbD\t2\nCommander Sofia Daguerre\tW\taU\t2\nMelira, Sylvok Outcast\tG\ti\t2\nCaptain America, Team Leader\tWUR\tcyU\t2\nSabin, Master Monk\tR\tgvU\t2\nVerrak, Warped Sengir\tWB\tqS\t2\nErestor of the Council\tUG\tarhNU\t2\nMiles \"Tails\" Prower\tWU\tarCU\t2\nMagar of the Magic Strings\tBR\tgskq\t3\nSun-Spider, Nimble Webber\tWU\tevU\t2\nZethi, Arcane Blademaster\tWU\tgkq\t3\nZaffai, Thunder Conductor\tUR\ttsz\t3\nTy Lee, Artful Acrobat\tR\tsknU\t1\nKyodai, Soul of Kamigawa\tWUBRG\tSD\t3\nEligeth, Crossroads Augur\tU\trW\t2\nEstrid, the Masked\tWUG\tgev\t3\nVenom, Evil Unleashed\tB\tcgU\t2\nDurnan of the Yawning Portal\tG\t\t3\nGreasefang, Okiba Boss\tWB\tga\t2\nMikey & Don, Party Planners\tUG\tcyCPU\t2\nCult of Skaro\tUBR\ttcakrzpRU\t3\nGenku, Future Shaper\tWU\ttcW\t3\nBohn, Beguiling Balladeer\tUR\thW\t2\nWraith, Vicious Vigilante\tWU\tvU\t1\nKytheon, Hero of Akros\tW\t\t3\nNico Minoru, Runaway\tR\tpWU\t2\nLoot, the Key to Everything\tURG\t\t2\nThe Vision and Scarlet Witch\tR\tcRU\t1\nShang-Chi and the Ten Rings\tWU\tclrU\t2\nCaradora, Heart of Alacria\tWG\tcaK\t2\nAgent Bishop, Man in Black\tW\tcU\t1\nAzor, the Lawbringer\tWU\tslkrnbW\t2\nStorvald, Frost Giant Jarl\tWUG\tkbD\t3\nAugusta, Order Returned\tW\tcgkS\t2\nExtus, Oriq Overlord\tWBR\ttgsvxnpW\t3\nFlash Thompson, Spider-Fan\tW\tnU\t3\nThe Serpent Society\tBG\txniU\t2\nIxidor, Reality Sculptor\tU\tW\t1\nDevil Dinosaur\tG\tbyDU\t1\nWernog, Rider's Chaplain\tWB\tfh\t2\nSlinza, the Spiked Stampede\tRG\tcby\t3\nThe Destined Thief\tU\trU\t3\nMarchesa, Dealer of Death\tUBR\t\t2\nDeathleaper, Terror Weapon\tRG\tvU\t2\nGarland, Knight of Cornelia\tBR\tgsKU\t3\nKemba, Kha Enduring\tW\ttvyC\t2\nIntet, the Dreamer\tURG\tkbD\t3\nElder Owyn Lyons\tWU\tgaKU\t1\nTokka & Rahzar, Unsupervised\tR\tcaCPU\t2\nCaptain America, Wings of Freedom\tW\tkyU\t2\nClan Crafter\tU\tcxr#\t1\nWort, Boggart Auntie\tBR\tgy\t1\nBast, Panther Goddess\tWG\tkbnCU\t2\nMasako the Humorless\tW\t\t1\nEllie, Brick Master\tR\ttU\t2\nSaruman of Many Colors\tWUB\tgnmoWU\t3\nJasmine Boreal of the Seven\tWG\tN\t2\nGerrard, Weatherlight Hero\tWR\tg\t2\nBorborygmos Enraged\tRG\tkbdp\t2\nZimone, All-Questioning\tUG\ttcW\t2\nMyojin of Night's Reach\tB\tS\t2\nMegatron, Tyrant\tWBR\txknRU\t3\nMyojin of Towering Might\tG\tcbS\t2\nAang, Air Nomad\tW\tU\t2\nEloise, Nephalia Sleuth\tUB\tgx\t1\nGoldbug, Humanity's Ally\tWU\tkryRU\t3\nFiresong and Sunspeaker\tWR\tsl\t2\nCommander Mustard\tWR\tbyU\t2\nVadrik, Astral Archmage\tUR\tcsW\t2\nNadier, Agent of the Duskenel\tB\ttcN\t2\nCodie, Vociferous Codex\tWUBRG\tsnR\t3\nJetfire, Ingenious Scientist\tU\tcaRU\t3\nThe Duke, Rebel Sentry\tW\tcU\t2\nTrystan, Callous Cultivator\tBG\tglpyN\t3\nNin, the Pain Artist\tUR\trW\t1\nGorex, the Tombshell\tB\tgkzCSP\t3\nBaron Helmut Zemo\tB\tgqU\t3\nShaile, Dean of Radiance\tWB\tcxrC\t3\nDirector Nick Fury\tWUR\tkyU\t2\nJacob Hauken, Inspector\tU\tr\t3\nGahiji, Honored One\tWRG\tk\t1\nButch DeLoria, Tunnel Snake\tB\tkyU\t2\nSlobad, Iron Goblin\tR\tax\t2\nWillie Lumpkin, Postman\tWU\trnU\t2\nMaster Pakku\tU\tgsmU\t1\nLiving Laser\tR\tkqU\t2\nSenator Peacock\tU\taxrU\t2\nSkanos Dragonheart\tG\tgkbyD\t2\nKitt Kanto, Mayhem Diva\tWRG\ttbhCWN\t3\nVenom, Eddie Brock\tB\tcxrbU\t1\nNarfi, Betrayer King\tUB\ttgySW\t1\nKarn, Silver Golem\tC\taR\t2\nMyojin of Grim Betrayal\tB\tS\t2\nAziza, Mage Tower Captain\tWR\tsqW\t2\nHydro-Man, Fluid Felon\tU\tU\t2\nFar Fortune, End Boss\tBR\tkp\t2\nThe Ghoul, Gunslinger\tB\tamySU\t2\nTri-Sentinel, Act of Vengeance\tC\tgbRU\t2\nHit-Monkey\tG\tCU\t1\nMomir Vig, Simic Visionary\tUG\tWN\t3\nOld Man Willow\tBG\txkdNU\t2\nAmareth, the Lustrous\tWUG\tbD\t2\nThree Dog, Galaxy News DJ\tWR\tevxkqWU\t2\nInvisible Woman, Sue Storm\tW\ttcU\t2\nIngris Stingerquill\tBR\ttkpDW\t2\nZabaz, the Glimmerwasp\tWR\tcanR\t3\nSetzer, Wandering Gambler\tBR\ttakzU\t2\nAnhelo, the Painter\tUBR\tsxS\t1\nAscendant Evincar\tB\tS\t2\nDrana, Kalastria Bloodchief\tB\tS\t1\nVeteran Soldier\tW\tt#\t2\nNarset, Jeskai Waymaster\tWUR\tr\t1\nHeidegger, Shinra Executive\tW\ttyU\t3\nAshling the Pilgrim\tR\tc\t2\nRanar the Ever-Watchful\tWU\ttS\t3\nZaffai and the Tempests\tUR\tsW\t1\nGarland, Royal Kidnapper\tUB\thoKU\t2\nEmmara Tandris\tWG\ttN\t1\nMolimo, Maro-Sorcerer\tG\tbdW\t1\nTorgaar, Famine Incarnate\tB\txb\t2\nWitch-king, Sky Scourge\tBR\tkSU\t2\nDjeru, With Eyes Open\tW\t\t2\nKing of the Oathbreakers\tWB\ttySU\t2\nPolukranos, Unchained\tBG\tcgbSD\t3\nApril O'Neil, Human Element\tU\tsU\t1\nSpider-Girl, Legacy Hero\tWG\ttU\t1\nExdeath, Void Warlock\tBG\tglbSWU\t3\nPlargg, Dean of Chaos\tWR\ttkr\t3\nMadame Web, Clairvoyant\tU\tskyU\t2\nThe Eighth Doctor\tWU\tgU\t3\nSigarda, Champion of Light\tWG\tkbyK\t3\nThe Beamtown Bullies\tBRG\tghS\t2\nSylvia Brightspear\tW\tvK\t2\nAgrus Kos, Spirit of Justice\tWR\tvkS\t2\nBjorna, Nightfall Alchemist\tUR\txh\t1\nAuntie Blyte, Bad Influence\tR\tcpS\t2\nG'raha Tia\tW\taxrCU\t2\nKwia Vigorbloom\tWG\tlbDW\t2\nLiliana the Repentant\tB\tcgW\t2\nThe Ur-Sphinx\tWUB\tkmybW\t3\nYarus, Roar of the Old Gods\tRG\txkrN\t3\nEvin, Waterdeep Opportunist\tB\tax\t3\nCouncil of Reeds\tU\tsqU\t2\nThe Lion-Turtle\tUG\tglnCDPU\t3\nSyr Vondam, the Lucent\tWB\ttkK\t1\nCynette, Jelly Drover\tU\ttW\t1\nOwen Grady, Raptor Trainer\tRG\tbU\t2\nTui and La, Moon and Ocean\tU\tcrSPU\t1\nSilas Renn, Seeker Adept\tUB\tgakR\t2\nLorcan, Warlock Collector\tB\tybS\t3\nMortarion, Daemon Primarch\tB\ttSU\t2\nTyphoid Mary, Fractured\tBR\talkrzpU\t3\nJugan, the Rising Star\tG\tcSD\t1\nWinter Soldier, Reborn Avenger\tW\tcgkU\t2\nLutri, the Spellchaser\tUR\tsqC\t2\nThe Master, Gallifrey's End\tBR\taxqU\t2\nKirri, Talented Sprout\tWRG\tgdyN\t2\nRed Ghost, Intangible Genius\tUR\ttrU\t2\nLynde, Cheerful Tormentor\tUBR\tvrW\t3\nScarlet Spider, Kaine\tBR\tcU\t2\nRiku of Two Reflections\tURG\tsqW\t2\nRashel, Fist of Torm\tW\tevK\t1\nAnt-Man, Elusive Avenger\tUR\takU\t2\nTaeko, the Patient Avalanche\tUB\tcxkCP\t2\nDenzilore Fatehold\tWU\tcgDW\t2\nVenom, Deadly Devourer\tBG\tcgnU\t2\nUmaro, Raging Yeti\tR\ttbrzpU\t3\nAerid Konstrari\tRG\taDW\t2\nDaredevil, Man Without Fear\tWR\tkyU\t2\nAgrus Kos, Eternal Soldier\tWR\tqS\t2\nIzoni, Center of the Web\tBG\ttglkrN\t2\nCait, Cage Brawler\tRG\tckrU\t2\nKellan, Planar Trailblazer\tR\tvk\t3\nKaseto, Orochi Archmage\tUG\tW\t1\nSwarm, Being of Bees\tB\tU\t2\nSally Pride, Lioness Leader\tW\ttckCU\t2\nAkal Pakal, First Among Equals\tU\t\t2\nAlistair, the Brigadier\tWUG\ttkU\t2\nTegan Jovanka\tW\tkU\t2\nCecily, Haunted Mage\tUBR\tskrW\t2\nAegar, the Freezing Flame\tUR\trDW\t2\nKrang & Shredder\tUB\tkbU\t3\nVenser, Corpse Puppet\tUB\ttcaiSW\t3\nGhired, Conclave Exile\tWRG\ttkb\t2\nNicol Bolas\tUBR\tbD\t2\nVislor Turlough\tB\trpoU\t3\nUrza, Powerstone Prodigy\tU\tar\t2\nLaurine, the Diversion\tR\txh\t2\nKadena, Slinking Sorcerer\tUBG\trW\t2\nCyclonus, the Saboteur\tUB\tkRU\t3\nTesak, Judith's Hellhound\tR\tkyC\t3\nWill Kenrith\tU\tsrq\t3\nCaparocti Sunborn\tWR\tkz\t1\nNajal, the Storm Runner\tUR\tskqW\t2\nSeymour Flux\tB\tcrSU\t1\nBasri, Tomorrow's Champion\tW\ttkyK\t2\nAtris, Oracle of Half-Truths\tUB\t\t2\nBeorn, Reluctant Host\tG\tbdCU\t1\nShadowfax, Lord of Horses\tWR\tkyCU\t2\nAsmoranomardicadaistinaculdacar\tBR\txW\t3\nButterbur, Bree Innkeeper\tWG\taU\t1\nPia Nalaar, Chief Mechanic\tURG\ttak\t3\nGeist of Saint Traft\tWU\ttkS\t2\nDoc Ock, Sinister Scientist\tU\tgU\t2\nThe Wondrous Wasp\tU\tU\t2\nRosnakht, Heir of Rohgahh\tR\tt\t1\nKydele, Chosen of Kruphix\tUG\tW\t1\nRosheen Meanderer\tRG\tD\t1\nHuman Torch, Johnny Storm\tR\tcrU\t2\nJirina Kudro\tWBR\tty\t2\nMiriam, Herd Whisperer\tWG\tcaN\t2\nThemberchaud\tR\tkbyD\t2\nZuko, Conflicted\tBR\tcrU\t3\nPrincess Yue\tU\tU\t2\nTidus, Blitzball Star\tWU\tcaknU\t2\nJet, Rebel Leader\tW\tkU\t2\nMelek, Reforged Researcher\tUR\tgs\t2\nMyojin of Seeing Winds\tU\trS\t2\nReno and Rude\tB\txkU\t2\nTadeas, Juniper Ascendant\tWG\tkr\t3\nSophia, Dogged Detective\tWUG\ttcaxkby\t3\nMorbius the Living Vampire\tUB\tgSU\t2\nGalea, Kindler of Hope\tWUG\tevNK\t2\nUltron the Annihilator\tB\ttapRU\t3\nGregor, Shrewd Magistrate\tWU\tkr\t1\nTatsunari, Toad Rider\tUBG\ttelpy\t3\nAlquist Proft, Master Sleuth\tWU\tlxr\t2\nOyobi, Who Split the Heavens\tW\ttS\t1\nVarolz, the Scar-Striped\tBG\tgx\t2\nRyan Sinclair\tR\tU\t3\nMonica Rambeau\tWR\tcsU\t3\nOrmos, Archive Keeper\tU\tcrW\t2\nJarvis, Earth's Mightiest Butler\tU\tryU\t1\nJohann, Apprentice Sorcerer\tUR\tsW\t2\nPsemilla, Meletian Poet\tW\tteW\t2\nJadzi, Steward of Fate\tU\ttcryW\t2\nIb Halfheart, Goblin Tactician\tR\ttxy\t2\nHansk, Slayer Zealot\tRG\trh\t2\nThurid, Mare of Destiny\tW\tqy\t2\nRufus Shinra\tWB\ttkU\t2\nOroku Saki, Shredder Rising\tB\tkrU\t1\nKatara, Heroic Healer\tW\tcU\t1\nThe First Doctor\tWU\tczU\t2\nThe Destined Warrior\tWUB\ttyU\t3\nReed Richards, Smartest Man\tU\trU\t2\nThe Frightful Four\tB\tspU\t1\nQueen Kayla bin-Kroog\tWR\tr\t3\nShriek, Treblemaker\tBR\txnU\t2\nSamut, the Driving Force\tWRG\ts\t3\nToshiro Umezawa\tB\tgxK\t2\nEzio, Brash Novice\tWR\tckU\t2\nMolten Man, Inferno Incarnate\tR\txyU\t2\nNath of the Gilt-Leaf\tBG\ttzN\t2\nSami, Ship's Engineer\tWR\tt\t2\nDonatello, Mutant Mechanic\tU\tcaCPU\t3\nCriminal Past\tB\tg#\t1\nBasandra, Battle Seraph\tWR\tnK\t2\nBelisarius Cawl\tWU\ttaRU\t3\nMathise, Surge Channeler\tU\tsrhzqWN\t3\nAbigale, Poet Laureate\tWB\tcCW\t2\nPreston Garvey, Minuteman\tWRG\tevkU\t3\nJorn, God of Winter\tUBG\tgk\t2\nDáin of the Ancient Halls\tWR\tpyU\t1\nLazav, Familiar Stranger\tUB\tcgq\t2\nUlasht, the Hate Seed\tRG\ttcD\t3\nCaptain Vargus Wrath\tUR\tkyP\t2\nCaptain Marvel, Apex Avenger\tWR\tvU\t2\nThor, Asgard's Avenger\tR\tU\t2\nGandalf, Westward Voyager\tUG\tsbrqWU\t3\nGandalf of the Secret Fire\tWUR\tsWU\t2\nLeatherhead, Swamp Stalker\tG\tkbnU\t2\nRiku of Many Paths\tURG\ttcbW\t3\nStreet Urchin\tR\txp#\t1\nNori, Teller of Tales\tWR\tkWU\t1\nSedris, the Traitor King\tUBR\tgS\t1\nThorin, Company's Leader\tR\tavkyU\t2\nEllyn Harbreeze, Busybody\tW\t\t2\nMai, Jaded Edge\tR\tsvU\t1\nElmar, Ulvenwald Informant\tRG\t\t2\nThe Master, Mesmerist\tUB\tcrhU\t2\nRhino, Barreling Brute\tRG\tkbrU\t1\nBosco, Just a Bear\tG\tcaxbCU\t2\nDonatello, Way with Machines\tU\tcaCPU\t1\nWort, the Raidmother\tRG\tts\t2\nTam, the Possibility\tWUBRG\tcW\t2\nKinzu of the Bleak Coven\tB\txiqS\t2\nFlamewar, Brash Veteran\tBR\tcxkRU\t3\nThe Thing, Ben Grimm\tG\tcbU\t1\nRootha, Mercurial Artist\tUR\tsq\t1\nKarvanista, Loyal Lupari\tG\tckbyCU\t2\nRaff, Weatherlight Stalwart\tWU\ttsrW\t2\nStorrev, Devkarin Lich\tBG\tgkbSWN\t2\nJocasta, Automaton Avenger\tC\tcgkRU\t2\nMalik, Grim Manipulator\tWBR\tax\t2\nIan Chesterton\tW\teU\t1\nTomik, Izzet Sparkmage\tR\tsW\t2\nBolg of the North\tBR\ttxU\t2\nAlaundo the Seer\tUG\tr\t3\nAshad, the Lone Cyberman\tUBR\tcaxRU\t2\nZuko, Avatar Hunter\tR\ttU\t1\nWilfred Mott\tW\tU\t3\nMona Lisa, Ever Adaptable\tG\tCU\t1\nOsgood, Operation Double\tU\taqU\t3\nAzula, Ruthless Firebender\tB\tckU\t2\nZevlor, Elturel Exile\tUBR\tsq\t3\nHalsin, Emerald Archdruid\tG\tN\t2\nNuma, Joraga Chieftain\tG\tcN\t2\nGinger, Queen of Sweets\tC\tlhbR\t2\nDoctor Strange, Surgeon\tW\ttlU\t2\nNikara, Lair Scavenger\tB\tr\t2\nClara Oswald\tC\tfyU\t2\nThe Rani\tUBR\tevkU\t3\nRona, Sheoldred's Faithful\tUB\tgspW\t2\nNiv-Mizzet, Supreme\tWUBRG\tgsD\t1\nInquisitor Eisenhorn\tUB\ttskU\t3\nDynaheir, Invoker Adept\tWUR\tqW\t3\nRulik Mons, Warren Chief\tRG\ttkd\t2\nNyssa of Traken\tU\txkrU\t2\nVadrok, Apex of Thunder\tWUR\tgCD\t2\nTorsten, Founder of Benalia\tWG\ttdb\t3\nBlack Widow, Super Spy\tB\tckU\t3\nMangara of Corondor\tW\tW\t1\nMishra, Excavation Prodigy\tR\tar\t2\nThe Swarmlord\tURG\tcxrU\t2\nRowan Kenrith\tR\tq\t3\nArcee, Sharpshooter\tWR\tcaRU\t3\nMica, Reader of Ruins\tR\tsxq\t2\nSuper-Adaptoid\tC\tvkbRU\t3\nMuzzio, Visionary Architect\tU\ta\t2\nAshnod the Uncaring\tUBR\tq\t2\nPol Jamaar, Illusionist\tU\tryW\t1\nThe Lord of the Eagles\tU\tbCU\t2\nRadagast, Wizard of Wilds\tUG\ttbyWU\t3\nAbomination, World Ravager\tR\tbU\t1\nShredder, Unrelenting\tB\tkbU\t2\nBrigid, Hero of Kinsbaile\tW\t\t1\nEutropia the Twice-Favored\tUG\tceW\t2\nXira, the Golden Sting\tBRG\ttkr\t2\nStitcher Geralf\tU\ttmW\t2\nNazahn, Revered Bladesmith\tWG\tvnC\t3\nLyra, Archangel of Dawn\tW\tclyK\t1\nVogar, Necropolis Tyrant\tB\tcxrSDU\t2\nAradesh, the Founder\tW\tvkrU\t2\nLeonardo, Sewer Samurai\tW\tgvCPKU\t2\nGandalf, Shadow's Foe\tU\tcdrfWU\t2\nPatron of the Orochi\tG\tbS\t1\nArjun, the Shifting Flame\tUR\trW\t1\nUril, the Miststalker\tWRG\tev\t1\nEdea, Possessed Sorceress\tUBR\txrfoWU\t3\nVolrath, the Shapestealer\tUBG\tqb\t2\nPeri Brown\tW\tU\t1\nAmy Pond\tR\tkU\t2\nUltron, Machine Overlord\tC\tyRU\t1\nLandroval, Horizon Witness\tW\tkCU\t1\nPhoton, Mighty Marvel\tR\tkU\t2\nAshling, the Extinguisher\tB\tk\t1\nJerren, Corrupted Bishop\tB\ttxbry\t3\nOrah, Skyclave Hierophant\tWB\tgy\t2\nSundial, Dawn Tyrant\tW\tR\t1\nPia Nalaar\tR\ttxn\t2\nKoth, the Geomancer\tR\tdp\t1\nAlicia Masters, Skilled Sculptor\tR\tsahU\t2\nLong Feng, Grand Secretariat\tBG\tcU\t2\nVrestin, Menoptra Leader\tWG\ttckU\t3\nKirol, History Buff\tWR\tcgbS\t2\nKestia, the Cultivator\tWUG\tvrN\t2\nDon & Leo, Problem Solvers\tWU\taCPU\t2\nShizuko, Caller of Autumn\tG\t\t1\nVisara the Dreadful\tB\tn\t1\nKarona, False God\tWUBRG\tky\t2\nHokori, Dust Drinker\tW\tS\t1\nKangee, Aerie Keeper\tWU\tCW\t3\nSilvar, Devourer of the Free\tBR\tcxCS\t2\nEnnis, Debate Moderator\tW\tcf\t3\nGor Muldrak, Amphinologist\tUG\tt\t2\nCrosis, the Purger\tUBR\tkbD\t2\nSavanti Romero, Time's Exile\tB\tcbrSWU\t2\nSokka, Swordmaster\tW\tvyU\t2\nBlaster, Combat DJ\tRG\tcaRU\t3\nLoran, Disciple of History\tW\tga\t1\nKeskit, the Flesh Sculptor\tB\tx\t2\nWan Shi Tong, All-Knowing\tU\ttnyCSU\t3\nLazav, Wearer of Faces\tUB\tgxkq\t2\nVulture, Scheming Scavenger\tUB\tkyU\t1\nBombur, Gentle Dreamer\tR\tnWU\t1\nFranklin Richards, Ascendant\tR\tszbU\t1\nRisona, Asari Commander\tWR\tkK\t2\nLinvala, the Preserver\tW\ttlK\t2\nRoon of the Hidden Realm\tWUG\tbf\t2\nSnapdax, Apex of the Hunt\tWBR\tvlCSD\t2\nKraven the Hunter\tBG\tcxbrU\t2\nJeleva, Nephalia's Scourge\tUBR\tskSW\t3\nLudevic, Necro-Alchemist\tUR\trW\t1\nPolukranos Reborn\tWG\ttyD\t3\nMimeoplasm, Revered One\tUBG\tcgq\t2\nNick Fury, Agent of S.H.I.E.L.D.\tWUBRG\tcavU\t3\nKasla, the Broken Halo\tWUR\trK\t2\nEverett K. Ross, Hapless Attaché\tW\ttrU\t1\nBebop & Rocksteady\tBG\txkbCU\t1\nJhoira, Weatherlight Corsair\tB\tkpP\t3\nGraham O'Brien\tG\taU\t1\nLeonardo, Big Brother\tW\tCPU\t1\nRinoa Heartilly\tWG\ttkWU\t2\nUyo, Silent Prophet\tU\tsdqW\t2\nLagorin, Soul of Alacria\tWG\tcak\t2\nRigo, Streetwise Mentor\tWUG\tkrC\t2\nKillmonger, Ruthless Usurper\tR\taxkbU\t2\nTana, the Bloodsower\tRG\ttkbN\t2\nJune, Bounty Hunter\tB\taxU\t2\nShu Yun, the Silent Tempest\tWUR\tsv\t1\nNoctis, Heir Apparent\tWUB\tvfU\t3\nTinybones, Pocket Nuisance\tB\tpS\t2\nGhalta the Immovable\tW\tD\t3\nBane, Lord of Darkness\tWUB\txrh\t3\nThe Wasp, Winsome Avenger\tU\tknU\t3\nSigrid, God-Favored\tW\t\t2\nMatt Murdock, Justice Seeker\tW\tcU\t2\nMister Fantastic\tWURG\tsrqU\t2\nMerieke Ri Berit\tWUB\tno\t2\nCrossbones, Malicious Mercenary\tB\tcpyU\t2\nSyr Elenora, the Discerning\tU\trnK\t2\nDack Fayden, Helping Hand\tW\t\t3\nBard the Bowman\tWU\tcrU\t1\nRaphael, Ninja Destroyer\tR\tCPU\t2\nKingpin, Wilson Fisk\tB\taxU\t1\nRosheen, Roaring Prophet\tRG\tD\t3\nGeneral Tazri\tWUBRG\ty\t2\nStorm, Windrider\tWG\tnU\t2\nLagrella, the Magpie\tWUG\tc\t2\nSaint Traft and Rem Karolus\tWUR\ttS\t3\nVhal, Candlekeep Researcher\tU\tW\t2\nThelon of Havenwood\tBG\tgyN\t2\nMisty Knight, Hero for Hire\tR\trU\t1\nEzekiel Sims, Spider-Totem\tG\tyU\t1\nNathan Drake, Treasure Hunter\tUBR\tkoU\t3\nThranduil the Strategist\tUG\ttdyNU\t1\nMonoxa, Midway Manager\tBR\tzS\t2\nSarevok, Deathbringer\tB\tK\t2\nQuicksilver, Brash Blur\tR\tcvU\t2\nBeluna Grandsquall\tURG\tgbD\t2\nGavi, Nest Warden\tWUR\ttr\t2\nJared Carthalion, True Heir\tWRG\tch\t2\nSally Sparrow\tWU\tU\t2\nNiambi, Esteemed Speaker\tWU\tlr\t2\nJalira, Master Polymorphist\tU\txW\t2\nFrodo, Determined Hero\tW\tvkU\t2\nEzrim, Agency Chief\tWU\txK\t2\nFeather, Radiant Arbiter\tWR\tsqK\t3\nOrca, Siege Demon\tBR\tcxbS\t2\nIron Lad, Young Avenger\tUR\tsRU\t1\nSyr Carah, the Bold\tR\tspK\t2\nMomo, Rambunctious Rascal\tW\tCU\t1\nRinoa, Angel Wing\tW\txkWU\t3\nHua Tuo, Honored Physician\tG\tg\t1\nOviya Pashiri, Sage Lifecrafter\tG\tt\t2\nSoundwave, Sonic Spy\tWUB\ttgskqRU\t3\nImaryll, Elfhame Elite\tG\tkyN\t2\nTaniwha\tU\tbdP\t2\nZeriam, Golden Wind\tW\ttky\t1\nDamia, Sage of Stone\tUBG\trnW\t2\nKellan, Daring Traveler\tWG\tak\t3\nUltros, Obnoxious Octopus\tU\tcsnPU\t3\nHawkeye, Trick Shot\tR\tpyU\t2\nAvacyn, Guardian Angel\tW\tK\t3\nMalfegor\tBR\txnbSD\t1\nDrizzt Do'Urden\tWG\ttcvxbN\t2\nRescue, Pepper Potts\tU\tcRU\t2\nLockjaw, Slobbering Teleporter\tU\tcsCU\t2\nMs. Marvel, Kamala Khan\tU\trU\t2\nThor Odinson\tWR\tsU\t1\nEllie and Alan, Paleontologists\tWUG\tgU\t1\nBalthier and Fran\tRG\takCU\t2\nEvelyn, the Covetous\tUBR\toyS\t3\nAnafenza, the Foremost\tWBG\tck\t2\nKang Prime\tUB\tkU\t2\nKa-Zar of the Savage Land\tG\ttcdU\t2\nDuggan, Private Detective\tUG\tkU\t3\nFarideh, Devil's Chosen\tUR\trzW\t2\nIsareth the Awakener\tB\tgW\t3\nMaeve, Insidious Singer\tU\trhP\t1\nSydri, Galvanic Genius\tWUB\ta\t2\nRory Williams\tWU\tU\t2\nLicia, Sanguine Tribune\tWBR\tclS\t2\nVazi, Keen Negotiator\tBRG\tcarh\t3\nSiani, Eye of the Storm\tU\tk\t2\nYoshimaru, Beloved Companion\tW\tcC\t2\nTamiyo, Upriser Crowned\tWR\tvh\t2\nGenghis Frog\tUG\tbyCU\t1\nGimli, Mournful Avenger\tRG\tcxbU\t3\nKroxa and Kunoros\tWBR\tgkbCD\t2\nNight Nurse, Healer of Heroes\tW\tgU\t2\nMirri, Cat Warrior\tG\tC\t1\nZhao, Ruthless Admiral\tBR\ttxU\t1\nKathril, Aspect Warper\tWBG\tcgvbS\t3\nTitania, Proud Pummeler\tR\tkU\t2\nAbsorbing Man and Titania\tRG\tU\t1\nStorm, Queen of Wakanda\tWG\tkU\t2\nUldaros Theorix\tUB\tgqDW\t2\nKosei, Penitent Warlord\tG\tvrK\t2\nHardy Outlander\tG\t#\t2\nHercules, Olympian Hero\tW\tckU\t2\nWolverine, Fierce Fighter\tRG\tbU\t2\nHawkeye, Master Marksman\tR\trnU\t3\nMadame Masque\tB\ttrU\t1\nThrun, the Last Troll\tG\t\t2\nHarbin, Vanguard Aviator\tWU\ttk\t1\nDuchess, Wayward Tavernkeep\tR\takU\t2\nT'Challa, the Black Panther\tWG\tcakU\t2\nAlharu, Solemn Ritualist\tW\ttcx\t2\nGlorfindel, Dauntless Rescuer\tG\tNU\t2\nMyra the Magnificent\tUR\tgs\t3\nAmarant Coral\tRG\tbU\t2\nThe Howling Abomination\tRG\tbp\t2\nEriette, the Beguiler\tWUB\tevoW\t2\nSeifer, Balamb Rival\tBR\tkhU\t2\nSophina, Spearsage Deserter\tWR\tk\t2\nApril O'Neil, Kunoichi Trainee\tW\tU\t1\nThe Fugitive Doctor\tRG\tgsxkU\t2\nVaris, Silverymoon Ranger\tG\ttN\t2\nPage, Loose Leaf\tC\tsR\t2\nSyr Alin, the Lion's Claw\tW\ttkK\t1\nThe Masters of Evil\tB\tyU\t2\nLo and Li, Twin Tutors\tB\tyU\t2\nHurkyl, Master Wizard\tU\tsW\t3\nAnep, Vizier of Hazoret\tR\tkb\t2\nMazzy, Truesword Paladin\tWRG\tevbK\t2\nMoira Brown, Guide Author\tWR\tvkU\t3\nFirebird, Blazing Ranger\tR\tkU\t1\nHurska Sweet-Tooth\tWG\talC\t2\nMayael the Anima\tWRG\tbN\t2\nTuktuk the Explorer\tR\tt\t1\nGandalf, Party Guest\tWUR\tsyWU\t2\nLara Croft, Tomb Raider\tURG\tgakdU\t3\nOri, Keeper of Songs\tW\tWU\t1\nPhelddagrif\tWUG\ttlbrh\t2\nBlack Widow, Deadly Hunter\tB\tkrU\t1\nThe Fourteenth Doctor\tWURG\tgqyU\t3\nBushmaster, Coiled Henchman\tG\tcU\t1\nXande, Dark Mage\tUB\tgWU\t1\nSachi, Daughter of Seshiro\tG\tty\t1\nThe Thing\tWURG\tcskbU\t3\nGreven, Predator Captain\tBR\txkrp\t2\nGollum, Riddle Master\tB\tclrpSU\t3\nMichelangelo, On the Scene\tG\tcbCPU\t2\nGorm the Great\tG\tD\t2\nZuko, Seeking Honor\tBR\tcskU\t2\nCaptain Marvel, Earth's Protector\tW\tcU\t2\nSokka and Suki\tWUR\ttvyU\t2\nFblthp, Impossibly Lost\tU\tr\t2\nRith, the Awakener\tWRG\ttkbD\t2\nMe, the Immortal\tURG\tgU\t3\nLoki Laufeyson\tR\tcsqWU\t2\nTetzin, Gnome Champion\tWUR\ttakbR\t3\nJackal, Genius Geneticist\tUG\tcsbqU\t2\nHazoret the Fervent\tR\tnp\t2\nMoira, Urborg Haunt\tB\tgkSW\t2\nDennick, Pious Apprentice\tWU\tg\t3\nDorothea, Vengeful Victim\tWU\ttgvS\t3\nSnow Villiers\tW\tU\t1\nAbby, Merciless Soldier\tRG\ttU\t2\nTawnos, Solemn Survivor\tWUB\tgxq\t3\nLlawan, Cephalid Empress\tU\tnP\t2\nTaranika, Akroan Veteran\tW\tk\t2\nMJ, Rising Star\tW\tclU\t1\nThromok the Insatiable\tRG\tx\t1\nShanna, Purifying Blade\tWUG\tlr\t2\nVision, Synthezoid Avenger\tC\tcRU\t3\nKate Stewart\tWUR\ttkU\t3\nInvisible Woman\tWURG\ttskU\t3\nAnax and Cymede\tWR\ttb\t2\nLucky the Pizza Dog\tG\tcayCU\t2\nPizza Face, Gastromancer\tBG\tcalRU\t3\nGimbal, Gremlin Prodigy\tURG\ttcab\t2\nCaptain Mar-Vell, Space-Born\tW\tU\t1\nSuki, Kyoshi Captain\tW\tvyU\t1\nMyojin of Cleansing Fire\tW\tnS\t2\nNevinyrral, Urborg Tyrant\tWUB\ttnSW\t2\nShagrat, Loot Bearer\tBR\ttvkU\t2\nDenethor, Stone Seer\tUR\thpU\t1\nTomik, Orzhov Lawmage\tW\tc\t2\nWinter, Cursed Rider\tUB\tgaW\t2\nKonda, Lord of Eiganjo\tW\tK\t1\nBruse Tarl, Roving Rancher\tWR\ttvkdy\t2\nRaksha Golden Cub\tW\ttvyC\t1\nElektra, Daughter of the Hand\tB\tnU\t1\nLieutenant Kirtar\tW\tkC\t1\nIron Man, Modern Marvel\tU\ttakrRU\t2\nUltra Magnus, Tactician\tWRG\tkbRU\t3\nBarktooth Warbeard\tBR\tb\t1\nHulk, Strongest There Is\tG\tcbyU\t2\nMarath, Will of the Wild\tWRG\ttcp\t3\nRomana II\tW\tqU\t2\nSpider-Man, New Champion\tR\tU\t1\nZurgo Bellstriker\tR\tkn\t1\nRegna, the Redeemer\tW\ttK\t2\nJamie McCrimmon\tG\tbU\t2\nM.O.D.O.K., Evil Intellect\tB\txrRU\t1\nViv Vision, Teen Synthezoid\tC\tckrRU\t2\nAmber Gristle O'Maul\tR\tkr\t2\nYasmin Khan\tR\tU\t1\nNardole, Resourceful Cyborg\tU\tsRU\t2\nSilver Surfer, Galactus's Herald\tC\tkU\t3\nShaun & Rebecca, Agents\tWUG\tU\t2\nMoira and Teshar\tWB\tgCS\t2\nTahngarth, First Mate\tRG\to\t3\nCaptain Marvel, Shooting Star\tW\tlkbU\t2\nKratos, Stoic Father\tWR\tckU\t2\nMister Hyde, Monster Within\tG\tcrU\t2\nMarwyn, the Preserver\tG\tgdN\t1\nHuman Torch\tWURG\tsvkU\t3\nCrovax, Ascendant Hero\tW\t\t2\nEllie, Vengeful Hunter\tBR\txU\t2\nAnt-Man, Colony Commander\tUG\ttckU\t2\nOkoye, Mighty and Adored\tWG\tcvbhU\t2\nSaheeli, Jewel of Avishkar\tUR\ttsy\t1\nWolverine, Claws Out\tG\tbyU\t2\nLiving Brain, Mechanical Marvel\tC\tavRU\t2\nVenus, Torn Between Worlds\tUG\tckrCPU\t2\nJurin, Leading the Charge\tR\tk\t2\nCommander Eesha\tW\tC\t1\nStangg, Echo Warrior\tRG\ttevkq\t3\nBhaal, Lord of Murder\tBRG\tcxh\t2\nGreat Goblin, Foul-Hearted\tBR\ttkbyU\t1\nQuicksilver, Speedster\tUR\tvU\t2\nJenny Flint\tUR\tcxU\t3\nThe Fifteenth Doctor\tUR\takU\t2\nShuri, the Black Panther\tWG\ttkrU\t2\nIroh, Firebending Instructor\tR\tkU\t1\nDarigaaz Reincarnated\tBRG\tbD\t3\nAsh, Party Crasher\tWR\tck\t2\nDaredevil, Fearless Fighter\tR\tkU\t2\nCatti-brie of Mithral Hall\tWG\tcv\t3\nMárton Stromgald\tR\tkK\t2\nGlissa Sunseeker\tG\tnN\t1\nHulk, Brutal Brawler\tG\tckU\t1\nTazri, Beacon of Unity\tWUBRG\ty\t3\nHulk, Gamma Goliath\tRG\tcbU\t2\nVenser, Fervent Forger\tR\tsqW\t3\nCrimson Cowl, Master of Evil\tB\ttkyU\t1\nTura Kennerüd, Skyknight\tWU\ttsK\t1\nSpider-Man, To the Rescue\tWG\tU\t2\nVision, Spectral Synthezoid\tU\tyRU\t1\nSensei Golden-Tail\tW\tCK\t2\nRuhan of the Fomori\tWUR\tzbD\t1\nThanos, the Mad Titan\tWUBRG\tcnU\t2\nVish Kal, Blood Arbiter\tWB\tcxS\t2\nGrendel, Spawn of Knull\tB\tDU\t1\nLucius the Eternal\tBR\tU\t2\nJo Grant\tW\tcU\t2\nLuke Cage, Hero for Hire\tR\tabU\t1\nShe-Hulk, Jade Defender\tG\tcbU\t1\nKlaw, Master of Sound\tB\tkU\t3\nThe Most Dangerous Gamer\tBG\tckn\t3\nLeonardo, Leader in Blue\tW\ttCPU\t2\nThor, Guardian of Midgard\tR\tU\t2\nSyr Faren, the Hengehammer\tG\tkK\t1\nScientist Supreme of A.I.M.\tUB\tqU\t2\nCaptain America, Skybound\tW\tckU\t2\nIan the Reckless\tR\tkU\t1\nLady Loki, Agent of Chaos\tR\tsyWU\t3\nMigloz, Maze Crusher\tRG\tn\t3\nSplinter, Aging Champion\tW\trU\t2\nShattergang Brothers\tBRG\tx\t2\nHei Bai, Spirit of Balance\tWB\tcxkCSU\t2\nNazar, the Velvet Fang\tB\tlkrSW\t2\nAppa, Aang's Companion\tW\tkU\t1\nSek'Kuar, Deathkeeper\tBRG\ttx\t1\nKorlash, Heir to Blackblade\tB\tS\t2\nKalitas, Bloodchief of Ghet\tB\ttnS\t2\nSmaug, the Great Calamity\tR\tDU\t1\nÉomer of the Riddermark\tR\ttbKU\t2\nPerrie, the Pulverizer\tWUG\tkb\t2\nThe Chief Warg\tBG\tkbrU\t1\nToluz, Clever Conductor\tWUB\tg\t2\nTyrox, Saurid Tyrant\tR\tD\t1\nStilt-Man, Towering Terror\tR\tkoyU\t2\nNeheb, the Worthy\tBR\tky\t3\nOthelm, Sigardian Outcast\tWG\tg\t2\nWiccan, Rising Magician\tU\tsfWU\t2\nKitsune, Dragon's Daughter\tU\tkbCWU\t2\nCaptain Ripley Vance\tR\tcpP\t1\nAisha of Sparks and Smoke\tWR\ts\t2\nArni Brokenbrow\tR\tb\t1\nStrider, Ranger of the North\tRG\tbdU\t2\nSquall, Gunblade Duelist\tWBR\tkU\t2\nRakdos the Defiler\tBR\tkbyS\t2\nJet, Freedom Fighter\tWR\tcU\t2\nHeidar, Rimewind Master\tU\tnW\t1\nLu Xun, Scholar General\tU\tr\t1\nThe Face of Boe\tWUR\tU\t2\nBlack Widow, Intel Expert\tW\trU\t1\nMinsc, Beloved Ranger\tWRG\ttb\t2\nNeyam Shai Murad\tWB\tgkU\t3\nUchbenbak, the Great Mistake\tUB\tgbS\t2\nHama, the Bloodbender\tUB\tmoWU\t3\nParnesse, the Subtle Brush\tUBR\tshqSW\t3\nZuri, Warrior of Wakanda\tG\tcabU\t1\nUvilda, Dean of Perfection\tUR\tcsoW\t3\nDesdemona, Freedom's Edge\tWR\tgkU\t2\nSosuke, Son of Seshiro\tG\tty\t2\nCodie, Ravenous Codex\tWUBRG\tqR\t2\nNihiloor\tWUB\tlkoS\t3\nLyra, Tolarian Archangel\tU\ttkrWK\t2\nGallia of the Endless Dance\tRG\tkrzyN\t2\nIron Man, Futurist Paragon\tU\tRU\t2\nTigra, Feline Fury\tG\tclbCU\t2\nTawnos, Urza's Apprentice\tUR\tq\t2\nCloud of Darkness\tBG\tgU\t2\nXira Arien\tBRG\trW\t1\nInfernal Kirin\tB\tS\t1\nHargilde, Kindly Runechanter\tWU\ta\t1\nThe Celestial Toymaker\tWUB\tkpU\t3\nChromium, the Mutable\tWUB\tbD\t3\nSethron, Hurloon General\tBR\tty\t2\nSita Varma, Masked Racer\tUG\tc\t2\nShang-Chi, Martial Mentor\tG\tcU\t2\nLoot, the Nexus\tG\t\t1\nKiku, Night's Flower\tB\t\t1\nJaya Ballard, Task Mage\tR\tnp\t3\nTrynn, Champion of Freedom\tW\tt\t2\nNumot, the Devastator\tWUR\tkbD\t1\nIron Man, Tony Stark\tR\ttkRU\t2\nKaust, Eyes of the Glade\tWRG\tkrN\t2\nCromat\tWUBRG\tn\t3\nTaigam, Sidisi's Hand\tUB\tgnW\t2\nWhite Widow, Yelena Belova\tB\tckU\t1\nBorborygmos\tRG\tckb\t1\nKhorvath Brightflame\tR\tD\t2\nRose Tyler\tW\tkU\t2\nKang the Conqueror\tU\tcU\t2\nThanos, Death's Consort\tB\tcxU\t1\nApril O'Neil, Hacktivist\tU\trU\t1\nAkim, the Soaring Wind\tWUR\ttvCD\t2\nSasaya, Orochi Ascendant\tG\td\t2\nShessra, Death's Whisper\tBG\trWN\t2\nOkoye, Dora Milaje Leader\tW\ttkU\t1\nBell Borca, Spectral Sergeant\tWR\tS\t2\nInniaz, the Gale Force\tWU\tkh\t2\nHulk, Always Angry\tR\tbnU\t2\nThalia, the Survivor\tW\tsn\t1\nKels, Fight Fixer\tUB\txrW\t2\nFeldon, Ronom Excavator\tR\tn\t2\nSilver Surfer, Cosmic Voyager\tU\tfU\t2\nBlack Panther, Most Dangerous\tW\ttcU\t2\nMelira, the Living Cure\tWG\tfi\t3\nExava, Rakdos Blood Witch\tBR\tc\t2\nHelmut Zemo, Mastermind\tU\tcgskU\t2\nMichelangelo, Game Master\tG\tcCPU\t2\nCaptain America, Unbowed\tW\tU\t1\nGorion, Wise Mentor\tWUG\tqW\t1\nSyrix, Carrier of the Flame\tBR\tgpy\t2\nBeetle, Legacy Criminal\tU\tcgU\t2\nHammerhead, Maggia Boss\tB\tcxU\t1\nTetsuo, Imperial Champion\tUBR\tsvkpK\t3\nYukora, the Prisoner\tB\tyS\t1\nNamor, Atlantean King\tWU\ttskPU\t2\nZamriel, Seraph of Steel\tW\tvK\t1\nCasey Jones, Jury-Rig Justiciar\tR\taU\t2\nTakeno, Samurai General\tW\tyK\t1\nRhuk, Hexgold Nabber\tR\tvb\t2\nKuro, Pitlord\tB\tbS\t1\nChief of the Wilds\tBG\tcfyU\t2\nKorvold, Gleeful Glutton\tBRG\tcgkbrD\t3\nSongbird, Sonic Screamer\tB\tU\t1\nBard, Heir of Girion\tWU\ttkrU\t2\nNagao, Bound by Honor\tW\ttkyK\t1\nPatriot, Shield Wielder\tW\tU\t1\nSisters of Stone Death\tBG\tnb\t2\nSuper-Skrull\tWUBRG\ttrU\t3\nSanar, Innovative First-Year\tUR\tW\t3\nOpal-Eye, Konda's Yojimbo\tW\tCK\t3\nThe Archimandrite\tWUR\tlry\t3\nIname, Death Aspect\tB\tyS\t1\nNefarox, Overlord of Grixis\tB\txkS\t2\nKatilda and Lier\tWUG\tgsy\t2\nMyojin of Infinite Rage\tR\tnbS\t2\nKaima, the Fractured Calm\tRG\tcehS\t2\nRaphael, Most Attitude\tR\tkCPU\t2\nNamor, Scourge of the Seas\tU\tcyPU\t2\nCircu, Dimir Lobotomist\tUB\tnoW\t2\nHythonia the Cruel\tB\tny\t2\nHyperion, Supreme Hero\tW\tybU\t2\nMedusa, Inhuman Queen\tG\tcsU\t1\nAnnie Flash, the Veteran\tWRG\tg\t2\nDoc Ock, Evil Inventor\tUB\tabU\t2\nJiang Yanggu, Never Alone\tG\ttN\t2\nQueen Mother Ramonda\tW\tnhU\t1\nWhite Widow, Free Agent\tW\tcgeU\t2\nStegron the Dinosaur Man\tR\tDU\t2\nShocker, Unshakable\tR\tU\t2\nHomura, Human Ascendant\tR\ttn\t2\nVhati il-Dal\tBG\t\t1\nXiahou Dun, the One-Eyed\tB\tg\t2\nBilbo Baggins, Burglar\tU\trU\t1\nSygg, River Guide\tWU\tyWP\t1\nWydwen, the Biting Gale\tUB\tW\t2\nTazri, Stalwart Survivor\tWUBRG\tg\t3\nKongming, \"Sleeping Dragon\"\tW\tt\t1\nSpinnerette, Arachnobat\tBG\t\t2\nTomorrow, Azami's Familiar\tU\trS\t2\nW'Kabi, Shield of the Nation\tG\ttkbU\t2\nOrysa, Tide Choreographer\tU\trWP\t1\nIsu the Abominable\tWUG\tc\t2\nPower Pack\tWURG\tgskbzU\t3\nAstonishing Spider-Man\tUR\tkrU\t1\nSyr Armont, the Redeemer\tWG\ttevK\t2\nYasova Dragonclaw\tURG\tbo\t2\nKurkesh, Onakke Ancient\tR\tqS\t2\nCaptain America, Liberator\tW\ttvkU\t2\nRassilon, the War President\tUB\tsU\t2\nLeela, Sevateem Warrior\tG\tcrhU\t2\nMultani, Maro-Sorcerer\tG\tW\t1\nKentaro, the Smiling Cat\tW\tyK\t1\nThe Kingpin of Crime\tWB\tkpU\t2\nAphemia, the Cacophony\tB\ttge\t2\nKraven, Proud Predator\tRG\tU\t1\nWonder Man, Hollywood Hero\tR\tcU\t2\nHaktos the Unscarred\tWR\tzb\t2\nAbsorbing Man\tUG\teqU\t3\nTeo, Spirited Glider\tU\tckrU\t2\nAgrus Kos, Wojek Veteran\tWR\tk\t1\nAbomination, Irradiated Brute\tG\tckbyU\t1\nKarolina Dean, Runaway\tWUBRG\tU\t1\nKylox, Visionary Inventor\tUR\tsxkC\t3\nKagemaro, First to Suffer\tB\tS\t2\nRay Fillet, Man Ray\tU\tcrPU\t2\nHe Who Hungers\tB\txS\t2\nGreen Goblin, Back for More\tB\tU\t2\nRakka Mar\tR\tt\t1\nKaho, Minamo Historian\tU\tW\t2\nSauron, Dino Devotee\tG\tlkSDU\t3\nHawkeye, Avenging Archer\tUR\txrpU\t2\nErtai, the Corrupted\tWUB\txnW\t1\nOhabi Caleria\tWG\tryN\t2\nCaptain Rex Nebula\tWR\taz\t3\nJolrael, Empress of Beasts\tG\t\t1\nPatron of the Nezumi\tB\tbS\t1\nGoddric, Cloaked Reveler\tR\ty\t2\nSpeed, Young Avenger\tR\tsU\t2\nInga Rune-Eyes\tU\trW\t1\nDon & Raph, Hard Science\tUR\tsakCPU\t1\nThe Neutrinos\tWR\tkfNU\t2\nVikya, Scorching Stalwart\tWR\trp\t2\nApril, Reporter of the Weird\tU\tkrU\t1\nStarke of Rath\tR\tn\t1\nBorborygmos and Fblthp\tURG\tkdrb\t2\nThe Fantastic Four\tWURG\ttcrpU\t3\nKamahl, Pit Fighter\tR\tpb\t1\nZirilan of the Claw\tR\tyC\t2\nHans Eriksson\tRG\tkb\t3\nAlhammarret, High Arbiter\tU\tnW\t2\nSekki, Seasons' Guide\tG\ttcgS\t3\nZar Ojanen, Scion of Efrava\tWG\tcdC\t2\nIsperia the Inscrutable\tWU\tkW\t2\nCleon, Merry Champion\tR\tv\t2\nImmortus, Master of Eternity\tU\tcsrU\t2\nImmard, the Stormcleaver\tWUR\tkp\t2\nWiccan, Young Avenger\tR\tsWU\t1\nDan Lewis\tR\tavU\t2\nLeonardo, Worldly Warrior\tW\tvCPU\t1\nErtai, Wizard Adept\tU\tnW\t1\nTeyo, Lightshield Expert\tW\tc\t2\nDonatello, Rad Scientist\tU\tCPU\t1\nMairsil, the Pretender\tUBR\tW\t3\nPalladia-Mors, the Ruiner\tWRG\tbD\t1\nMaximus, Knight Apparent\tR\tvxbKU\t2\nCasey Jones, Vigilante\tR\trzU\t1\nBlack Widow, Double Agent\tWB\tkU\t1\nQuake, Agent of S.H.I.E.L.D.\tW\tsnU\t1\nAmbassador Laquatus\tU\tmWP\t1\nWhiplash, Vengeful Engineer\tB\tvlkpU\t2\nSeton, Krosan Protector\tG\tyN\t1\nSzadek, Lord of Secrets\tUB\tckmS\t2\nStature, Size Shifter\tU\tcU\t1\nAngus Mackenzie\tWUG\t\t1\nRohgahh, Kher Keep Overlord\tBR\tty\t2\nAbomination, Terrifying Titan\tRG\tcbU\t1\nJenara, Asura of War\tWUG\tcK\t1\nBarrin, Master Wizard\tU\txnW\t1\nKotose, the Silent Spider\tUB\tgdo\t3\nSpider-Slayer, Hatred Honed\tC\ttgRU\t2\nZalto, Fire Giant Duke\tR\tbD\t1\nMunda, Ambush Leader\tWR\ty\t3\nKoth of the Homestead\tW\tcld\t2\nRadha, Coalition Warlord\tRG\tdN\t2\nBolg, Erebor's Reckoning\tBR\tbyU\t2\nGyrus, Waker of Corpses\tBRG\tcgknqD\t3\nTokka & Rahzar, Terrible Twos\tBR\tCPU\t2\nLo and Li, Royal Advisors\tUB\tcmyU\t2\nLyzolda, the Blood Witch\tBR\txrp\t2\nThe Spot, Living Portal\tWB\tgU\t2\nNashi, Moon's Legacy\tUBG\tgkqy\t2\nVulture, Feathered Fiend\tU\tckrU\t2\nBlind Seer\tU\tW\t1\nPeggy Carter, Secret Agent\tW\tkU\t1\nM'Baku, Jabari Chieftain\tG\tkbhU\t2\nRadiant, Archangel\tW\tK\t1\nNakia, Wakandan Operative\tG\tcahU\t2\nMassacre Girl, Most Wanted\tB\tclx\t2\nSusan Foreman\tG\tU\t2\nRorix Bladewing\tR\tbD\t1\nChisei, Heart of Oceans\tU\tS\t1\nGhost Council of Orzhova\tWB\tlxfpS\t2\nTocasia, Dig Site Mentor\tWUG\tga\t2\nPako, Arcane Retriever\tRG\tckoC\t2\nRocksteady, Crash Courser\tG\tybU\t2\nMondo Gecko\tU\tkrCU\t2\nYuriko, Blade of the Mighty\tW\tvknK\t2\nGideon the Oathless\tB\t\t2\nTarg Nar, Demon-Fang Gnoll\tRG\tkb\t2\nDakkon Blackblade\tWUB\td\t1\nKodama of the South Tree\tG\tbS\t1\nSpider-Woman, Secret Agent\tWU\tnU\t2\nJenny, Generated Anomaly\tWR\tvkU\t1\nBaru, Fist of Krosa\tG\ttbdN\t2\nRubinia Soulsinger\tWUG\to\t2\nUrgoros, the Empty One\tB\tkrzS\t1\nPatron of the Kitsune\tW\tlkS\t1\nGrim Reaper, Lethal Legionnaire\tB\tgkU\t2\nCho-Manno, Revolutionary\tW\t\t1\nSpider-Man, Web-Spinner\tR\tvknU\t2\nJessica Jones, Private Eye\tR\tU\t2\nCitizen V, Helmut Zemo\tB\tclyU\t1\nThe Master, Formed Anew\tUB\tqU\t2\nAtogatog\tWUBRG\tx\t1\nCloak and Dagger, Entwined\tWB\tU\t2\nDiaochan, Artful Beauty\tR\tn\t2\nThe Ever-Changing 'Dane\tWUB\txq\t1\nOros, the Avenger\tWBR\tkbD\t1\nHulkling, Young Avenger\tR\tsqU\t2\nDonatello, Turtle Techie\tU\trCPU\t1\nArashi, the Sky Asunder\tG\tS\t2\nGerrard Capashen\tW\tln\t2\nSoraya the Falconer\tW\t\t1\nLord Dregg, Insect Invader\tBG\ttxrU\t2\nOdric, Blood-Cursed\tWR\tavbS\t2\nDonnie & April, Adorkable Duo\tU\tgrCPU\t2\nUltimo, Civilization's End\tB\txnbRU\t2\nSoramaro, First to Dream\tU\trS\t2\nNita, Forum Conciliator\tWB\tcgsxo\t3\nTitanbones, Towering Heart\tG\tclSN\t2\nGiant-Man, Gargantuan Genius\tG\tbU\t1\nBounteous Kirin\tG\tlS\t1\nTemmet, Vizier of Naktamun\tWU\ttg\t2\nLin Sivvi, Defiant Hero\tW\tgy\t2\nAlpharael, Dreaming Acolyte\tUB\tar\t2\nKyoki, Sanity's Eclipse\tB\tbS\t1\nRonin, Shadow Stalker\tB\tvxU\t3\nArnim Zola, Bio-Fanatic\tB\ttgRU\t2\nJennika, Bad Apple Big Sister\tW\ttCPU\t1\nLoki, God of Lies\tR\toWU\t2\nBilbo, Unexpected Adventurer\tW\tgkU\t2\nGollum the Abandoned\tB\tgxnpoSU\t2\nTymaret, the Murder King\tBR\tgxS\t2\nDanitha, Sword of Hope\tW\tvrK\t2\nLim-Dûl the Necromancer\tB\txW\t2\nFin Fang Foom\tR\tcsqDU\t2\nVerazol, the Split Current\tUG\tcsqP\t2\nThe Meep\tB\txkU\t2\nSpirit of the Night\tB\tbS\t1\nVorosh, the Hunter\tUBG\tckbD\t1\nKodama of the Center Tree\tG\tyS\t2\nAboshan, Cephalid Emperor\tU\tnyP\t1\nAyesha Tanaka, Armorer\tWU\tak\t3\nMoon Girl and Devil Dinosaur\tUG\tabrDU\t2\nNoyan Dar, Roil Shaper\tWU\tcsP\t2\nJeska, Warrior Adept\tR\tp\t1\nYomiji, Who Bars the Way\tW\tS\t1\nSilvos, Rogue Elemental\tG\tb\t1\nThe Unspeakable\tU\tgkbS\t1\nYuriko, Hope from the Shadows\tU\tg\t3\nSol'kanar the Swamp King\tUBR\tlS\t1\nWinter, Tormented Loner\tB\tgxnW\t2\nCaptain America, Steve Rogers\tW\tckU\t2\nAdamaro, First to Desire\tR\tS\t1\nDee Kay, Finder of the Lost\tUB\tglpS\t3\nSwordsman, Sharp Scoundrel\tB\tvyU\t2\nColleen Wing, Street Samurai\tW\tcKU\t1\nDralnu, Lich Lord\tUB\tgsSW\t2\nSplinter & Leo, Father & Son\tW\ttcCPU\t2\nStick, Fearless Mentor\tR\tU\t2\nSaheeli, Consul of Oversight\tW\ttg\t2\nBatroc the Leaper\tR\tcU\t2\nThe Ruinous Wrecking Crew\tBR\tcxrnpU\t3\nAgent 13, Sharon Carter\tW\tkU\t1\nT'Chaka, Venerable King\tWG\tgdhU\t2\nWinter Soldier, Icy Assassin\tWB\tgvU\t2\nRadiant, Serra Archangel\tW\tbK\t2\nIth, High Arcanist\tWU\tkW\t2\nKoya, Death from Above\tWB\tfCU\t2\nMadame Vastra\tUG\taxCU\t2\nSharkey, Tyrant of the Shire\tUB\tU\t2\nYannik, Scavenging Sentinel\tWG\tc\t2\nNyla, Shirshu Sleuth\tB\tgaCU\t3\nLivio, Oathsworn Sentinel\tW\tK\t2\nRazia, Boros Archangel\tWR\tbK\t2\nBlack Bolt, Inhuman King\tWU\tsnU\t2\nGandalf, Spark Starter\tR\tWU\t1\nNaomi, Pillar of Order\tWB\ttk\t2\nMaga, Traitor to Mortals\tB\tcpW\t1\nProwler, Misguided Mentor\tG\tckU\t2\nGalion, Elvenking's Butler\tG\tkNU\t2\nSevinne, the Chronoclasm\tWUR\tgsqW\t2\nYellowjacket, Heartless Marauder\tB\tyU\t1\nHallar, the Firefletcher\tRG\tcbpN\t2\nStrax, Sontaran Nurse\tRG\tcxbzU\t2\nStarling, Aerial Ally\tW\tU\t1\nHenry Wu, InGen Geneticist\tUBG\taxryU\t2\nRayne, Academy Chancellor\tU\trW\t2\nImpossible Man\tU\tqU\t1\nRose Noble\tU\tryU\t2\nGeth, Thane of Contracts\tB\tgS\t2\nGhost, Spectral Saboteur\tUB\tU\t1\nKaysa\tG\ttN\t1\nIname, Life Aspect\tG\tgyS\t1\nIdris, Soul of the TARDIS\tUR\taU\t2\nIron Fist, Living Weapon\tR\tU\t2\nKarn, Argent Defender\tC\tR\t1\nElektra, Femme Fatale\tR\tU\t1\nShameless Charlatan\tU\tq#\t1\nThe Terror of Serpent's Pass\tU\tbPU\t1\nWar Machine, Legacy of Iron\tWR\tRU\t2\nChong and Lily, Nomads\tR\ttekyWU\t2\nNael, Avizoa Aeronaut\tUG\tkdrN\t3\nSkeleton Ship\tUB\tS\t1\nBlack Tom Cassidy\tG\tlU\t1\nDromar, the Banisher\tWUB\tkbD\t2\nX-23, Deadly Weapon\tG\tcyU\t1\nZog, Triceraton Castaway\tR\tbnDU\t2\nRenet, Temporal Apprentice\tU\tWU\t1\nBlack Panther, Vanguard\tWG\ttyU\t2\nShauku, Endbringer\tB\tcnS\t3\nAang, A Lot to Learn\tWG\tcgxU\t2\nMasumaro, First to Live\tG\tS\t1\nKiora of Salt and Sand\tUG\ttkP\t2\nJem Lightfoote, Sky Explorer\tWU\tr\t1\nJedit Ojanen, Mercenary\tWUG\ttC\t2\nFalcon, Joaquin Torres\tW\tckCU\t1\nTahngarth, Talruum Hero\tR\t\t2\nBlack Panther, Claws of Bast\tW\tckU\t1\nKarn, Gilded Guardian\tWUBRG\tabrR\t1\nNick Fury, Spymaster\tW\tkrU\t2\nRadioactive Man\tB\tkU\t1\nProft, Consulting Detective\tU\tcgr\t1\nAce, Fearless Rebel\tG\tcxkbU\t2\nShisato, Whispering Hunter\tG\txkn\t2\nRasputin, the Oneiromancer\tWU\ttW\t3\nGandalf, Wandering Wizard\tU\trWU\t1\nLudevic, Necrogenius\tUB\tcgkqW\t3\nAlex Wilder, Runaway\tR\tgU\t2\nSol'Kanar the Tainted\tUBR\tlrfpS\t3\nBebop, Warthog Warrior\tB\tyCU\t2\nLuke Cage, Power Man\tW\tkU\t1\nThe Balrog, Flame of Udûn\tBR\tbSU\t1\nMageta the Lion\tW\tn\t1\nEdgar, Ancient Bloodlord\tWB\tclxS\t2\nThe Space Family Goblinson\tRG\tcbz\t1\nBen-Ben, Akki Hermit\tR\tky\t1\nTriad of Fates\tWB\trnfW\t3\nSelenia, Dark Angel\tWB\tK\t1\nBullseye, Death Dealer\tBR\txpU\t2\nSkoa, Embermage\tR\txpW\t2\nLord of Tresserhorn\tUBR\txrhbS\t1\nBlack Widow, Daring Operative\tB\tgkpU\t2\nTreva, the Renewer\tWUG\tlkbD\t2\nVraska, the Cutting Glare\tBG\tan\t2\nWingnut, Bat on the Belfry\tR\tkCU\t2\nKiyomaro, First to Stand\tW\tlS\t2\nHulk, Bruce Banner\tR\tbU\t1\nKrond the Dawn-Clad\tWG\tnbK\t1\nGollum, Silent Slinker\tB\tclSU\t1\nHulkling, Burgeoning Bruiser\tG\tcU\t2\nEnkira, Hostile Scavenger\tBG\tvk\t2\nMabel, Valley Hero\tWR\tcC\t1\nBill Ferny, Bree Swindler\tU\tahyU\t2\nRayami, First of the Fallen\tUBG\tvbS\t3\nBlue, Loyal Raptor\tUG\tyDU\t2\nViper, Cruel Conspirator\tB\tU\t2\nValentina Allegra de Fontaine\tB\tyU\t1\nIizuka the Ruthless\tR\tvxyK\t1\nCelestial Kirin\tW\tnS\t1\nJoel, Resolute Survivor\tBG\ttcxrU\t2\nBrawn, Amadeus Cho\tUG\tcrU\t1\nCasey Jones, Asphalt Hooligan\tR\tvhU\t1\nKatara, Seeking Revenge\tUB\tgrU\t2\nKazarov, Sengir Pureblood\tBR\tcS\t2\nJasmine Boreal\tWG\t\t1\nPianna, Nomad Captain\tW\tk\t1\nThe Mary Janes\tR\tWU\t1\nBucky Barnes, Eager Ally\tW\tvyU\t2\nArni, Humble Scribe\tU\trW\t1\nRasputin Dreamweaver\tWU\tW\t3\nBortuk Bonerattle\tBG\tgd\t2\nJustice, Vance Astrovik\tU\tcU\t2\nKodama of the North Tree\tG\tbS\t1\nSokka, Wolf Cove's Protector\tW\tU\t1\nHellcat, Undying Vigilante\tG\tcU\t2\nIron Fist, Hero for Hire\tR\tcsbU\t2\nDarigaaz, the Igniter\tBRG\tkbD\t2\nMikey & Mona, Mutant Sitters\tG\tcgdCPU\t2\nGlacian, Powerstone Engineer\tU\ta\t2\nVictor Mancha, Runaway\tC\tgRU\t1\nTraxos, Scourge Eternal\tC\tbnDR\t2\nTibor and Lumia\tUR\tW\t2\nKillmonger, Scourge of Wakanda\tBG\tgxnU\t2\nPhoton, Lady of Light\tW\tkfU\t2\nMinotaur, Roxxon CEO\tB\ttU\t1\nMetalhead\tUR\tcxCPRU\t2\nVolrath the Fallen\tB\tb\t1\nHapatra, the Desert Frost\tU\tW\t2\nZuberi, Golden Feather\tW\t\t1\nMockingbird, Ace Agent\tW\tcvU\t1\nMadame Hydra, Reanimated\tB\tgkSU\t2\nTraxos, Academy Guardian\tU\tsDR\t2\nBeast, Erudite Aerialist\tUG\tckrU\t2\nRhino, Terrible Trampler\tG\tcbnU\t2\nAlirios, Enraptured\tU\ttn\t2\nCao Cao, Lord of Wei\tB\t\t1\nRed Guardian, Super-Soldier\tW\tnU\t1\nLady Spider, Maybelle Reilly\tR\tcyU\t1\nSkyfire Kirin\tR\toS\t1\nGoliath, Mass Manipulator\tG\tcbrU\t1\nHazezon Tamar\tWRG\ttd\t2\nGraviton, Fundamental Force\tU\trnU\t2\nChase Stein, Runaway\tR\tU\t1\nStockman, Mad Fly-entist\tU\trU\t2\nAyumi, the Last Visitor\tG\tbS\t1\nIname as One\tBG\tgybS\t3\nKumano, Master Yamabushi\tR\tp\t1\nKuon, Ogre Ascendant\tB\tx\t2\nCasey & Raph, Hotheads\tR\taCPU\t2\nGallia, the Merrymaker\tR\tcN\t2\nStonebrow, Krosan Hero\tRG\tkbN\t1\nSpeedball, New Warrior\tUR\tU\t1\nBoomerang, Blade Flinger\tB\tlkpU\t1\nBob, Reluctant HYDRA Agent\tB\tlkpU\t1\nFlatman\tG\tU\t1\nWhite Tiger, Ava Ayala\tG\ttcU\t2\nRescue Girl, First Responder\tW\t\t1\nLoot, the Anomaly\tB\tgxS\t2\nPia, Determined Rebuilder\tR\tta\t2\nIsao, Enlightened Bushi\tG\tK\t2\nBill Potts\tR\tsqU\t2\nKiora of Fire and Ashes\tR\ttP\t1\nBig Bertha\tG\tcU\t2\nMoku, Meandering Drummer\tR\tsWU\t2\nKianne, Dean of Substance\tUG\ttcdN\t3\nGnostro, Voice of the Crags\tWUR\tl\t3\nMoon-Boy, Dino Rider\tG\tkyU\t2\nAmbassador Blorpityblorpboop\tUG\t\t3\nBaxter Stockman\tUR\ttaU\t2\nJiang Yanggu, Alone\tR\tckr\t2\nFoggy Nelson, On Retainer\tW\tcU\t1\nYoshimaru, Scrappy Stray\tG\tcbC\t2\nAgent Maria Hill\tW\tcrU\t1\nRuric Thar, Biomagus\tU\tsrWP\t2\nAmazing Spider-Girl\tW\tU\t1\nHercules, Prince of Power\tG\tcU\t1\nShe-Hulk, Jennifer Walters\tR\tcxbrU\t1\nMarwyn, the Clearcutter\tR\txrN\t1\nMishra, Artificer Prodigy\tUBR\ta\t2\nDragon Man, Reformed Robot\tWU\tgDRU\t2\nTsabo Tavoc\tBR\tnbS\t1\nOld Hob, Alleycat Blues\tWR\ttkCU\t2\nHapatra, the Desert Fang\tBG\tg\t2\nFblthp, Knows the Way\tG\td\t2\nChorus of the Conclave\tWG\tcN\t2\nColossus, Steel Stalwart\tG\tyU\t1\nIwamori of the Open Fist\tG\tbh\t1\nBrothers Yamazaki\tR\tK\t2\nTiger Shark, Abyssal Hunter\tUB\tkPU\t1\nHixus, Prison Warden\tW\t\t2\nAlexi, Zephyr Mage\tU\t\t1\nShe-Hulk, Attorney-at-Law\tWG\tcU\t1\nVaevictis Asmadi\tBRG\tbD\t3\nHawkeye, Bowslinger\tW\tcU\t1\nEdgar, Moonlit Sovereign\tG\tcS\t2\nRuric Thar, Magecrusher\tG\tb\t2\nDaghatar the Adamant\tWBG\tc\t2\nArcades Sabboth\tWUG\tbD\t3\nFalcon, Winged Wonder\tU\ttgU\t2\nBlue Marvel, Adam Brashear\tU\tcrU\t2\nCloudhoof Kirin\tU\tmS\t1\nRona, Disciple of Gix\tUB\tg\t2\nDong Zhou, the Tyrant\tR\t\t1\nMistform Ultimus\tU\t\t1\nGeneral Thunderbolt Ross\tW\tkU\t1\nAdun Oakenshield\tBRG\tgK\t1\nChromium\tWUB\tbD\t2\nKlaw, Sonic Subjugator\tB\tgU\t2\nAtalya, Samite Master\tW\tl\t2\nMister Immortal\tG\tgU\t1\nGert and Old Lace, Runaways\tRG\tbdDU\t2\nAkuta, Born of Ash\tB\tgxS\t2\nReveka, Wizard Savant\tU\tnpW\t1\nReptil, Dinomorpher\tG\tbU\t2\nAsmira, Holy Avenger\tWG\tc\t2\nZarda, the Power Princess\tW\tU\t1\nGreel, Mind Raker\tB\tzS\t1\nJiwari, the Earth Aflame\tR\tS\t2\nMannichi, the Fevered Dream\tR\tS\t1\nMajor Teroh\tW\tC\t1\nThe Lady of Otaria\tRG\ty\t3\nBaron Sengir\tB\txS\t2\nGwendlyn Di Corci\tUBR\tz\t1\nNamora, the Sea Queen\tU\ttcPU\t1\nLu Bu, Master-at-Arms\tR\t\t1\nGuan Yu, Sainted Warrior\tW\t\t1\nMabel, Bitter Recluse\tB\tCW\t1\nNebuchadnezzar\tUB\tzW\t2\nMaraxus of Keld\tR\td\t1\nStorm, Shaker of Skies\tG\tU\t1\nYuan Shao, the Indecisive\tR\t\t1\nOriss, Samite Guardian\tW\tn\t2\nThe Falcon, Sam Wilson\tW\tcU\t1\nBalthor the Stout\tR\t\t1\nWinter, Team Player\tR\tts\t1\nZhang Fei, Fierce Warrior\tW\t\t1\nThriss, Nantuko Primus\tG\tN\t1\nSun Ce, Young Conquerer\tU\tn\t1\nIceman and Firestar\tUR\trU\t2\nPharaoh Rama-Tut\tU\tsU\t1\nThe Immortal Weapons\tR\tgsU\t2\nMachine Man, Model X-51\tC\tcsRU\t1\nMolly Hayes, Runaway\tR\tcU\t2\nDarwin, Adaptive Mutant\tG\tcU\t1\nJack of Hearts, Volatile Hero\tR\tcrU\t2\nFixer, Techno Terror\tB\trU\t1\nJohan\tWRG\tnW\t2\nDoctor Jane Foster\tW\tgU\t2\nU.S.Agent, John Walker\tWB\tvU\t2\nDoctor Spectrum\tW\ttcnyU\t3\nMACH-1, Swooping Scoundrel\tB\tglRU\t1\nIhsan's Shade\tB\tSK\t1\nPalladia-Mors\tWRG\tbD\t1\nGeneral Traag, Heart of Stone\tR\txbRU\t1\nJedit Ojanen\tWU\tC\t1\nZhao, the Seething Flame\tR\tU\t1\nLiu Bei, Lord of Shu\tW\t\t2\nAnt-Man, Reformed Rogue\tUG\tkbrU\t2\nFaceless One\tC\t#\t1\nZahid, Djinn of the Lamp\tU\ta\t1\nRick Jones, Destined Sidekick\tG\tgeU\t1\nAyesha Tanaka\tWU\tn\t1\nTobias, Doomed Conqueror\tWU\tt\t1\nLady Zhurong, Warrior Queen\tG\t\t1\nJoven\tR\tan\t1\nLu Meng, Wu General\tU\t\t1\nShuri, Vibranium Technologist\tWU\ttrU\t3\nMarvel Boy, Noh-Varr\tWR\tcU\t1\nRohgahh of Kher Keep\tBR\th\t2\nZhao Zilong, Tiger General\tW\t\t1\nOrim, Samite Healer\tW\t\t1\nGabriel Angelfire\tWG\tbK\t1\nShimatsu the Bloodcloaked\tR\tcxS\t1\nArni, Renowned Champion\tR\tb\t1\nGeneral Jarkeld\tW\tk\t3\nPatron of the Akki\tR\ttkS\t1\nVictor Timely, Wily Tycoon\tU\tgU\t2\nCommander Greven il-Vec\tB\txb\t1\nTivadar of Thorn\tW\tnK\t1\nPipsqueak, Rebel Strongarm\tW\tcnU\t1\nWolfsbane, Highland Hero\tG\tbSU\t1\nStangg\tRG\tt\t2\nHakim, Loreweaver\tU\tgevnW\t2\nZhang He, Wei General\tB\tk\t1\nCao Ren, Wei Commander\tB\t\t1\nSidar Jabari\tW\tknK\t1\nChandler\tR\tn\t1\nSpider-Man, Hometown Hero\tR\tU\t1\nCrovax the Cursed\tB\tcxS\t2\nTetsuko Umezawa, Pursuer\tR\tsv\t2\nProft, Sinister Mastermind\tB\tgn\t2\nCabal Patriarch\tB\tgxW\t2\nLady Sun\tU\t\t1\nWar Machine, James Rhodes\tWU\tkRU\t1\nWasp, Shrinking Savior\tU\tkrU\t2\nHisoka, Minamo Sensei\tU\tnW\t1\nMs. Marvel, Elastic Ally\tWG\tkrU\t2\nWinter Soldier, Bucky Barnes\tW\tU\t1\nTitania, Rugged Rumbler\tBG\tU\t1\nMa Chao, Western Warrior\tR\tk\t1\nThe Wasp, Janet Van Dyne\tW\tU\t1\nAnthousa, Setessan Hero\tG\td\t2\nZhuge Jin, Wu Strategist\tU\t\t1\nTeyo, Diamondblade Mage\tB\tcW\t2\nGallowbraid\tB\tbS\t1\nRashida Scalebane\tW\tln\t1\nLinessa, Zephyr Mage\tU\tnW\t2\nWhirlwind, Killer Cyclone\tR\tknU\t2\nDonald Blake, Guise of Thor\tW\tcU\t1\nMorinfen\tB\tS\t1\nLatulla, Keldon Overseer\tR\tp\t1\nTetsuo Umezawa\tUBR\ten\t1\nRamses Overdark\tUB\tvn\t1\nScarlet Witch, Wanda Maximoff\tR\tWU\t1\nYargle, Goliath of Otaria\tU\tCS\t1\nJerrard of the Closed Fist\tRG\tbK\t1\nSir Shandlar of Eberyn\tWG\tK\t1\nHappy Hogan, Dauntless Driver\tR\tU\t1\nLu Su, Wu Advisor\tU\tr\t1\nDoorman\tG\tU\t1\nDanitha, Spear of Agony\tB\tcK\t1\nRagnar\tWUG\t\t1\nNiambi, Faithful Healer\tWU\t\t2\nMockingbird, Bobbi Morse\tW\tcU\t1\nTorsten Von Ursus\tWG\t\t1\nIrini Sengir\tB\tenS\t1\nGarza Zol, Plague Queen\tUBR\tcxkrS\t2\nThe Prismatic Piper\tC\t\t1\nHikari, Twilight Guardian\tW\tfS\t2\nJacques le Vert\tWRG\tt\t1\nLady Evangela\tWUB\t\t1\nSima Yi, Wei Field Marshal\tB\t\t1\nHalfdane\tWUB\t\t2\nSivitri Scarzam\tUB\tb\t1\nTusk and Whiskers\tWG\tcC\t2\nTor Wauki\tBR\t\t1\nRamirez DePietro\tUB\tP\t1\nLady Orca\tBR\tbS\t1\nNighthawk, Dark Defender\tW\tyU\t1\nTobias Andrion\tWU\t\t1\nThe Lady of the Mountain\tRG\tD\t1\nAnt-Man, Scott Lang\tW\tcU\t1\nQuicksilver, Pietro Maximoff\tR\tU\t1\nPurraj of Urborg\tB\tcC\t2\nAtlas, Sizable Stooge\tBG\tlkbU\t1\nEron the Relentless\tR\t\t1\nLady Caleria\tWG\tN\t1\nHappy Hogan, Bodyguard\tU\tU\t2\nSunastian Falconer\tRG\t\t1\nTitanium Man\tB\tkpRU\t2\nMarhault Elsdragon\tRG\tN\t1\nLiving Lightning, Charged Up\tR\tU\t2\nKasimir the Lone Wolf\tWU\t\t1\nThe Fabulous Frog-Man\tG\tU\t1\nHuang Zhong, Shu General\tW\t\t1\nAxelrod Gunnarson\tBR\tlxbD\t2\nBlack Widow, Natasha Romanoff\tR\tU\t1\nMeng Huo, Barbarian King\tG\tt\t1\nBoris Devilboon\tBR\ttSW\t1\nThe Howling Commandos\tW\ttyU\t1\nTelim'Tor\tR\tkK\t1\nGrandmother Sengir\tB\tW\t1\nZhou Yu, Chief Commander\tU\tnb\t1\nRiven Turnbull\tUB\t\t1\nPatriot, Young Avenger\tWR\ttsvU\t1\nHawkeye, Clint Barton\tW\tU\t1\nAutumn Willow\tG\t\t2\nGallia, Tragic Host\tB\tcgSN\t2\nThe Whizzer, Classic Speedster\tR\tU\t1\nZhang Liao, Hero of Hefei\tB\t\t1\nPang Tong, \"Young Phoenix\"\tW\t\t1\nCount Nefaria\tB\tbU\t1\nZuo Ci, the Mocking Sage\tG\t\t1\nHivis of the Scale\tR\toC\t2\nPrincess Lucrezia\tUB\tW\t1\nLivonya Silone\tRG\t\t1\nStature, Young Avenger\tRG\tsU\t1\nKei Takahashi\tWG\t\t1\nWhite Tiger, Amulet Keeper\tG\tgdrU\t1\nXun Yu, Wei Advisor\tB\t\t1\nHazduhr the Abbot\tW\t\t1\nIshi-Ishi, Akki Crackshot\tR\t\t1\nTarox Bladewing\tR\tD\t1\nBartel Runeaxe\tBRG\tebD\t1\nHunding Gjornersen\tWU\t\t1\nVeldrane of Sengir\tB\t\t1\nRoxi, Publicist to the Stars\tUR\tg\t2\nRashka the Slayer\tW\t\t1\nTuknir Deathlock\tRG\tW\t1\nGosta Dirk\tWU\t\t1\nLord Magnus\tWG\tN\t2\nDaughter of Autumn\tWG\t\t1\nUr-Drago\tUB\t\t1\nPavel Maliki\tBR\t\t1\nBrisela, Voice of Nightmares\tW\tnbDK\t1\nHanweir, the Writhing Township\tR\ttkbD\t1\nMishra, Lost to Phyrexia\tBR\takbnpR\t3\nRagnarok, Divine Deliverance\tBG\tgbnU\t2\nTitania, Gaea Incarnate\tG\tcgbd\t3";
 
-const VIEWS = ["standings", "games", "stats", "tables", "discover", "rules", "player", "log"];
+const VIEWS = ["standings", "games", "stats", "tables", "discover", "rules", "rnlog", "player", "log"];
 const VIEW_NAMES = { standings: "Standings", games: "Games", stats: "Stats", tables: "Group generator", discover: "Discover", rules: "Rules nights" };
 /* Where the ledger lives (used when sharing to the group chat), and the Apps Script that keeps the sheet.
    The page sends it requests; the old Apps Script link itself now shows a "we've moved" page. */
@@ -2057,6 +2200,7 @@ const ICON = {
   house: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>',
   star: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z"/></svg>',
   share: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 12.5V20h14v-7.5"/></svg>',
+  hourglass: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/></svg>',
   edit: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>',
   trash: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   camera: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4V8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
@@ -2286,6 +2430,9 @@ const backend = (function () {
     restore: (id) => call("restoreGame", [id]),
     rename: (n) => call("setPodName", [n]),
     saveTables: (t) => call("saveTables", [t]),
+    saveRules: (g) => call("saveRulesGame", [g], 45000),
+    removeRules: (id) => call("deleteRulesGame", [id]),
+    restoreRules: (id) => call("restoreRulesGame", [id]),
   };
 })();
 /* True when a request failed for want of a connection, rather than being turned down by the sheet. */
@@ -2308,6 +2455,9 @@ const state = {
   podName: "",
   roster: [],
   tonight: null,
+  rulesGames: [],
+  rulesReady: false, // false until the sheet's script knows about rules-night games
+  rnEvent: "",
   playerKey: "",
   playerFrom: "standings",
   view: "standings",
@@ -2604,13 +2754,14 @@ function render() {
   renderBanner();
   renderTabs();
   renderTimerPill();
+  rnTimerRender();
   const loading = state.phase === "loading";
   $("#loading").hidden = !loading;
   if (loading) {
     $("#loadingMsg").textContent = state.loadError ? "Couldn't load your pod's games. " + state.loadError : "Loading your pod's games…";
     $("#retryBtn").hidden = !state.loadError;
   }
-  const empty = !loading && state.view !== "log" && state.view !== "tables" && state.view !== "discover" && state.view !== "rules" && !state.games.length;
+  const empty = !loading && ["log", "tables", "discover", "rules", "rnlog"].indexOf(state.view) < 0 && !state.games.length;
   $("#emptyState").hidden = !empty;
   if (empty) {
     $("#emptyState").innerHTML = state.phase === "offline"
@@ -2624,6 +2775,7 @@ function render() {
   if (state.view === "tables") { renderTables(); return; }
   if (state.view === "discover") { renderDiscover(); return; }
   if (state.view === "rules") { renderRules(); return; }
+  if (state.view === "rnlog") { rnChrome(); return; }
   const all = currentGames();
   const games = periodGames(all);
   const st = computeStats(games);
@@ -2841,8 +2993,9 @@ function renderBanner() {
 }
 
 function renderTabs() {
-  for (const t of $$(".tab")) t.setAttribute("aria-current", t.dataset.go === state.view ? "page" : "false");
-  for (const b of $$("#botnav [data-go]")) b.setAttribute("aria-current", b.dataset.go === state.view ? "page" : "false");
+  const at = state.view === "rnlog" ? "rules" : state.view; // the rules-night form is part of Rules nights
+  for (const t of $$(".tab")) t.setAttribute("aria-current", t.dataset.go === at ? "page" : "false");
+  for (const b of $$("#botnav [data-go]")) b.setAttribute("aria-current", b.dataset.go === at ? "page" : "false");
   $("#logBtn").setAttribute("aria-pressed", String(state.view === "log"));
   // On a phone the tabs scroll sideways: keep the current one in view.
   const box = $(".tabs"), cur = $('.tab[aria-current="page"]');
@@ -6020,7 +6173,7 @@ function closeNews() {
 /* The build stamps the page and writes the same stamp to version.json next to it. When the app comes back to the front
    (at most every ten minutes) it checks that file, and if the site has moved on, a banner offers to reload. Otherwise a
    phone that keeps the app open for days, or resumes it from the home screen, could go on showing the old page. */
-const BUILD = "4c2cfe1ebf";
+const BUILD = "5097faf0a9";
 let updateReady = false;
 let versionCheckedAt = 0;
 function checkForUpdate() {
@@ -6071,6 +6224,7 @@ function rnCountdown(iso) {
   return n < 0 ? "" : n === 0 ? "Today!" : n === 1 ? "Tomorrow" : "In " + n + " days";
 }
 function renderRules() {
+  renderRnScores();
   $$("#view-rules [data-rn-countdown]").forEach((el) => {
     el.textContent = rnCountdown(el.dataset.rnCountdown);
     el.hidden = !el.textContent;
@@ -6087,6 +6241,136 @@ function renderRules() {
   });
 }
 
+/* ---------- Rules nights: scores ---------- */
+/* Rules-night games live in the sheet's own "Rules nights" tab and are scored on their own: 1 point for the win (none if
+   the game went to time) and 1 for each player who picks your deck as their favourite at the table. Players who were
+   already out when time ran out don't pick. Games are grouped by the event they were logged for. */
+const rnEventNow = () => $("#view-rules").dataset.rnEvent || "Rules night";
+const rnEventOf = (g) => g.event || "Rules night";
+const sameEvent = (a, b) => norm(a) === norm(b);
+function normaliseRulesGame(d) {
+  if (!d || typeof d !== "object" || !Array.isArray(d.seats)) return null;
+  const seats = d.seats.map((x) => ({ player: tidy(x && x.player, 40), deck: tidy(x && x.deck, 120), vote: tidy(x && x.vote, 40), out: !!(x && x.out) })).filter((x) => x.player);
+  if (!seats.length) return null;
+  const timeUp = !!d.timeUp, w = d.winner;
+  return {
+    id: String(d.id || ""), playedOn: parseISO(d.playedOn) ? d.playedOn : "", createdAt: +d.createdAt || 0, event: tidy(d.event, 80),
+    seats: seats, timeUp: timeUp, winner: !timeUp && Number.isInteger(w) && w >= 0 && w < seats.length ? w : null,
+    minutes: Number.isInteger(d.minutes) && d.minutes > 0 ? d.minutes : null, notes: tidyNotes(d.notes, 600),
+  };
+}
+/* Each seat's points from one game: the win, and the players who picked their deck. */
+function rnScore(g) {
+  const pts = g.seats.map(() => ({ win: 0, votes: 0 }));
+  if (!g.timeUp && g.winner != null) pts[g.winner].win = 1;
+  g.seats.forEach((x, i) => {
+    if (g.timeUp && x.out) return;
+    const to = g.seats.findIndex((y, j) => j !== i && !!norm(x.vote) && norm(y.player) === norm(x.vote));
+    if (to >= 0) pts[to].votes++;
+  });
+  return pts;
+}
+function rnBoard(games) {
+  const m = new Map();
+  games.forEach((g) => {
+    const pts = rnScore(g);
+    g.seats.forEach((x, i) => {
+      const k = norm(x.player);
+      const r = m.get(k) || { name: x.player, points: 0, wins: 0, votes: 0, games: 0, deck: "" };
+      r.wins += pts[i].win;
+      r.votes += pts[i].votes;
+      r.points += pts[i].win + pts[i].votes;
+      r.games++;
+      if (!r.deck) r.deck = x.deck; // the games are newest first, so this is the deck they're on now
+      m.set(k, r);
+    });
+  });
+  return Array.from(m.values()).sort((a, b) => b.points - a.points || b.wins - a.wins || b.votes - a.votes || a.name.localeCompare(b.name));
+}
+/* The event this page is set up for, then any older ones that have games. */
+function rnEvents() {
+  const list = [rnEventNow()];
+  state.rulesGames.forEach((g) => { if (!list.some((e) => sameEvent(e, rnEventOf(g)))) list.push(rnEventOf(g)); });
+  return list;
+}
+const ptsWord = (n) => (n === 1 ? "pt" : "pts");
+function rnGameHTML(g) {
+  const pts = rnScore(g);
+  const how = g.timeUp ? '<span class="rn-chip rn-time">' + ICON.hourglass + "Went to time</span>"
+    : g.winner != null ? '<span class="rn-chip rn-won">' + ICON.trophy + esc(g.seats[g.winner].player) + " won</span>"
+    : '<span class="rn-chip">No winner</span>';
+  const meta = [fmtDate(g.playedOn), g.minutes ? fmtMins(g.minutes) : ""].filter(Boolean).join(" · ");
+  const rows = g.seats.map((x, i) => ({ x: x, p: pts[i] })).sort((a, b) => (b.p.win + b.p.votes) - (a.p.win + a.p.votes));
+  return '<article class="rn-game"><div class="rn-game-top">' + how + '<span class="rn-game-meta">' + esc(meta) + "</span></div><ul>" +
+    rows.map((r) => {
+      const n = r.p.win + r.p.votes, x = r.x;
+      const got = [r.p.win ? "the win" : "", r.p.votes ? plural(r.p.votes, "vote") : ""].filter(Boolean).join(" and ");
+      const gave = g.timeUp && x.out ? "Out when time ran out" : x.vote ? "Gave their point to " + x.vote : "Didn’t give a point";
+      return '<li><span class="rn-gp' + (n ? "" : " is-zero") + '">+' + n + '</span><span class="rn-gw"><b>' + esc(x.player) + "</b>" +
+        (x.deck ? "<small>" + esc(x.deck) + "</small>" : "") + "<small>" + esc((got ? "Got " + got + ". " : "") + gave) + "</small></span></li>";
+    }).join("") + "</ul>" +
+    (g.notes ? '<p class="rn-notes">' + esc(g.notes) + "</p>" : "") +
+    '<div class="rn-game-acts"><button type="button" class="link small" data-rn-edit="' + esc(g.id) + '">Edit</button>' +
+      '<button type="button" class="link small" data-rn-del="' + esc(g.id) + '">Delete</button></div></article>';
+}
+function renderRnScores() {
+  const events = rnEvents();
+  if (!events.some((e) => sameEvent(e, state.rnEvent))) state.rnEvent = events[0];
+  const ev = events.find((e) => sameEvent(e, state.rnEvent));
+  const games = state.rulesGames.filter((g) => sameEvent(rnEventOf(g), ev));
+  $("#rnEventPick").hidden = events.length < 2;
+  // Drawn again only when something changed, so the minute-by-minute refresh doesn't close an open list.
+  const sel = $("#rnEventSel"), sig = events.join("\n") + "\n" + ev;
+  if (sel.dataset.sig !== sig) {
+    sel.innerHTML = events.map((e) => "<option" + (e === ev ? " selected" : "") + ">" + esc(e) + "</option>").join("");
+    sel.dataset.sig = sig;
+  }
+  $("#rnScoresSub").textContent = ev + " · " + (games.length ? plural(games.length, "game") : "no games yet");
+  let html = state.phase === "live" && !state.rulesReady
+    ? '<p class="rn-warn">Saving rules-night games needs a quick one-off update to the ledger’s spreadsheet. Until then the 1.5 hour timer works, but games can’t be saved.</p>' : "";
+  if (!games.length) {
+    html += '<p class="chart-empty">No games logged for this one yet. Log each game as it finishes and the scores add up here.</p>';
+  } else {
+    const board = rnBoard(games);
+    html += '<ol class="rn-board">' + board.map((r) => {
+      const rank = 1 + board.filter((x) => x.points > r.points).length, tied = board.filter((x) => x.points === r.points).length > 1;
+      return '<li class="rn-row' + (rank === 1 && r.points > 0 ? " is-top" : "") + '"><span class="rn-rank">' + (tied ? "=" : "") + rank + "</span>" +
+        '<span class="rn-who"><b>' + esc(r.name) + "</b>" + (r.deck ? '<span class="rn-deck">' + esc(r.deck) + "</span>" : "") + "</span>" +
+        '<span class="rn-pts"><b>' + r.points + "</b> " + ptsWord(r.points) + "</span>" +
+        '<span class="rn-split">' + esc(plural(r.wins, "win") + " · " + plural(r.votes, "vote") + " · " + plural(r.games, "game")) + "</span></li>";
+    }).join("") + "</ol>";
+    const most = Math.max.apply(null, board.map((r) => r.votes));
+    if (most > 0) {
+      const favs = board.filter((r) => r.votes === most).map((r) => r.name + (r.deck ? "’s " + r.deck : ""));
+      html += '<p class="rn-fav">' + ICON.star + "<span><b>Crowd favourite" + (favs.length > 1 ? "s" : "") + ":</b> " + esc(listJoin(favs)) + ", with " + plural(most, "vote") + (favs.length > 1 ? " each" : "") + "</span></p>";
+    }
+    html += '<p class="rn-how">1 point for a win (none if the game goes to time), and 1 for each player who picks your deck as their favourite.</p>' +
+      '<h4 class="rn-games-h">Games</h4><div class="rn-games">' + games.map(rnGameHTML).join("") + "</div>";
+  }
+  if (html !== rnScoresHTML) $("#rnScoresBody").innerHTML = rnScoresHTML = html;
+}
+let rnScoresHTML = null;
+async function deleteRnGame(id) {
+  const g = state.rulesGames.find((x) => x.id === id);
+  if (!g || !window.confirm("Delete this rules-night game (" + fmtDate(g.playedOn) + ": " + g.seats.map((x) => x.player).join(", ") + ")? Its points come off the scores for everyone.")) return;
+  writeGen++;
+  try {
+    applyLedger(await backend.removeRules(id));
+    toast("Game deleted", "Undo", () => restoreRnGame(id));
+  } catch (err) {
+    toast(errorText(err, "Couldn't delete the game."));
+  }
+}
+async function restoreRnGame(id) {
+  writeGen++;
+  try {
+    applyLedger(await backend.restoreRules(id));
+    toast("Game restored");
+  } catch (err) {
+    toast(errorText(err, "Couldn't restore the game."));
+  }
+}
+
 /* ---------- navigation ---------- */
 function go(view) {
   if (VIEWS.indexOf(view) < 0) view = "standings";
@@ -6097,10 +6381,12 @@ function go(view) {
   if (state.view !== "log" && view !== state.view) prevView = state.view;
   state.view = view;
   state.confirmDeleteId = null;
+  if (view !== "rnlog" && rnDraft && rnDraft.editingId) rnDraft = null;
   try { history.replaceState(null, "", "#" + view); } catch (e) { /* not allowed in this frame */ }
   window.scrollTo(0, 0);
   render();
   if (view === "log") buildLogForm();
+  if (view === "rnlog") rnBuild();
 }
 
 /* "Same table again": a new game with the same players in the same seats and the decks they played, dated today, with
@@ -6217,7 +6503,7 @@ function renderTimerPill() {
   const show = (phase === "running" || phase === "paused") && state.view !== "log";
   const pill = $("#gtPill");
   pill.hidden = !show;
-  document.body.classList.toggle("timing", show);
+  syncTiming();
   if (show) {
     const t = clockText(timerMs());
     pill.classList.toggle("is-running", phase === "running");
@@ -6236,6 +6522,473 @@ function tickTimer() {
     $("#gtPillTime").textContent = t;
     $("#gtPill").setAttribute("aria-label", "Game timer going, " + t + ". Open the game");
   }
+}
+
+/* ---------- Rules nights: the 1.5 hour timer ---------- */
+/* A countdown for rules-night games, kept like the game timer (the moment it started, plus any time from before a pause)
+   so it stays right while the phone sleeps. While it runs it keeps the screen awake where the phone allows, and at zero
+   it beeps once (sound needs the tap that started it, and the phone off silent) and says the game goes to time. */
+const RN_TIMER_KEY = "podLedger.rnTimer.v1";
+const RN_LIMIT = 90 * 6e4;
+const blankRnTimer = () => ({ start: 0, acc: 0, rang: false });
+let rnTimer = loadRnTimer();
+let rnTick = 0, rnTimerSig = "", rnWake = null, rnWaking = false, rnAudio = null;
+function loadRnTimer() {
+  try {
+    const t = JSON.parse(localStorage.getItem(RN_TIMER_KEY) || "null");
+    if (!t || typeof t !== "object") return blankRnTimer();
+    const now = Date.now();
+    const start = +t.start > now - TIMER_MAX && +t.start <= now + 6e4 ? +t.start : 0;
+    const acc = +t.acc > 0 && +t.acc < TIMER_MAX ? +t.acc : 0;
+    return { start: start, acc: acc, rang: !!t.rang && !!(start || acc) };
+  } catch (e) { return blankRnTimer(); }
+}
+function saveRnTimer() {
+  try {
+    if (rnTimer.start || rnTimer.acc) localStorage.setItem(RN_TIMER_KEY, JSON.stringify(rnTimer));
+    else localStorage.removeItem(RN_TIMER_KEY);
+  } catch (e) { /* storage blocked: it still works until the page closes */ }
+}
+const rnElapsed = () => rnTimer.acc + (rnTimer.start ? Math.max(0, Date.now() - rnTimer.start) : 0);
+const rnLeftText = () => clockText(Math.ceil(Math.max(0, RN_LIMIT - rnElapsed()) / 1000) * 1000);
+const rnPhase = () => (rnElapsed() >= RN_LIMIT ? "up" : rnTimer.start ? "running" : rnTimer.acc ? "paused" : "idle");
+function rnTimerAction(act) {
+  if (act === "start" || act === "resume") {
+    rnTimer = { start: Date.now(), acc: act === "start" ? 0 : rnElapsed(), rang: false };
+    rnSoundReady();
+  } else if (act === "pause") {
+    rnTimer = { start: 0, acc: rnElapsed(), rang: rnTimer.rang };
+  } else if (act === "reset") {
+    if (rnPhase() !== "up" && !window.confirm("Reset the 1.5 hour timer to the start?")) return;
+    rnTimer = blankRnTimer();
+  } else if (act === "time") {
+    if (!rnDraft) rnDraft = loadRnDraft() || newRnDraft();
+    rnDraft.timeUp = true;
+    rnDraft.winner = "";
+    rnChanged();
+    $("#rnEnd").scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
+    return;
+  }
+  saveRnTimer();
+  rnTimerRender();
+  const next = $("#rnTimerActs button");
+  if (next) next.focus({ preventScroll: true });
+}
+/* Phones only let a page make sound after a tap, so the tap that starts the timer gets the sound ready. */
+function rnSoundReady() {
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!rnAudio && C) rnAudio = new C();
+    if (rnAudio && rnAudio.state === "suspended") rnAudio.resume();
+  } catch (e) { /* no sound on this phone */ }
+}
+function rnRing() {
+  const away = state.view !== "rnlog";
+  toast("Time! The game goes to time: no points for winning.", away ? "Open" : "", away ? () => go("rnlog") : null);
+  try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) { /* no buzz */ }
+  try {
+    rnSoundReady();
+    if (!rnAudio) return;
+    const t0 = rnAudio.currentTime + 0.05;
+    for (let i = 0; i < 6; i++) {
+      const o = rnAudio.createOscillator(), v = rnAudio.createGain(), at = t0 + i * 0.32;
+      o.type = "square";
+      o.frequency.value = i % 2 ? 660 : 880;
+      v.gain.setValueAtTime(0.0001, at);
+      v.gain.exponentialRampToValueAtTime(0.2, at + 0.02);
+      v.gain.exponentialRampToValueAtTime(0.0001, at + 0.26);
+      o.connect(v);
+      v.connect(rnAudio.destination);
+      o.start(at);
+      o.stop(at + 0.28);
+    }
+  } catch (e) { /* no sound on this phone */ }
+}
+/* Keep the screen on while the countdown runs (where the phone allows it), so the beep at zero isn't missed. */
+function rnWakeSync() {
+  const want = rnPhase() === "running" && document.visibilityState === "visible";
+  if (want && !rnWake && !rnWaking && navigator.wakeLock && navigator.wakeLock.request) {
+    rnWaking = true;
+    navigator.wakeLock.request("screen").then((lock) => {
+      rnWake = lock;
+      lock.addEventListener("release", () => { if (rnWake === lock) rnWake = null; });
+      if (rnPhase() !== "running") rnWakeSync();
+    }).catch(() => { /* not allowed just now */ }).finally(() => { rnWaking = false; });
+  } else if (!want && rnWake) {
+    const lock = rnWake;
+    rnWake = null;
+    lock.release().catch(() => {});
+  }
+}
+function rnTimerRender() {
+  const phase = rnPhase();
+  if (phase === "up" && !rnTimer.rang) { rnTimer.rang = true; saveRnTimer(); rnRing(); }
+  const box = $("#rnTimer");
+  box.className = "gtimer rn-timer is-" + phase;
+  $("#rnClock").textContent = rnLeftText();
+  $("#rnBar").style.width = (Math.min(1, rnElapsed() / RN_LIMIT) * 100).toFixed(2) + "%";
+  const marked = !!(rnDraft && rnDraft.timeUp);
+  const sig = phase + "|" + marked;
+  if (sig !== rnTimerSig) {
+    rnTimerSig = sig;
+    $("#rnState").innerHTML = phase === "running" ? '<span class="gt-dot" aria-hidden="true"></span>Running' : phase === "paused" ? "Paused" : phase === "up" ? "Time!" : "1.5 hours";
+    const reset = '<button type="button" class="link" data-rn-timer="reset">Reset the timer</button>';
+    $("#rnTimerActs").innerHTML =
+      phase === "idle" ? '<button type="button" class="btn btn-mythic btn-lg" data-rn-timer="start">' + ICON.play + "Start the 1.5 hour timer</button>"
+      : phase === "running" ? '<button type="button" class="btn btn-quiet" data-rn-timer="pause">' + ICON.pause + "Pause</button>" + reset
+      : phase === "paused" ? '<button type="button" class="btn btn-mythic btn-lg" data-rn-timer="resume">' + ICON.play + "Keep going</button>" + reset
+      : '<p class="gt-done">Time’s up: the game goes to time. No points for winning, and each player still in gives their point.</p>' +
+        (marked ? "" : '<button type="button" class="btn btn-mythic btn-lg" data-rn-timer="time">' + ICON.hourglass + "Mark it as went to time</button>") + reset;
+    rnWakeSync();
+  }
+  rnPillRender();
+  const want = phase === "running";
+  if (want && !rnTick) rnTick = setInterval(rnTickFn, 500);
+  else if (!want && rnTick) { clearInterval(rnTick); rnTick = 0; }
+}
+function rnTickFn() {
+  if (rnPhase() !== "running") { rnTimerRender(); return; }
+  const t = rnLeftText();
+  if ($("#rnClock").textContent !== t) {
+    $("#rnClock").textContent = t;
+    $("#rnBar").style.width = (Math.min(1, rnElapsed() / RN_LIMIT) * 100).toFixed(2) + "%";
+  }
+  if (!$("#rnPill").hidden && $("#rnPillTime").textContent !== t) $("#rnPillTime").textContent = t;
+}
+/* Everywhere but the form, a pill shows the countdown while it's going, paused or up, and opens the form. */
+function rnPillRender() {
+  const phase = rnPhase();
+  const pill = $("#rnPill");
+  const show = phase !== "idle" && state.view !== "rnlog";
+  pill.hidden = !show;
+  if (show) {
+    pill.classList.toggle("is-running", phase === "running");
+    pill.classList.toggle("is-up", phase === "up");
+    pill.classList.toggle("rn-stack", !$("#gtPill").hidden);
+    $("#rnPillLbl").textContent = phase === "up" ? "Time’s up!" : phase === "paused" ? "1.5 hr timer paused" : "1.5 hr timer";
+    $("#rnPillTime").textContent = rnLeftText();
+    pill.setAttribute("aria-label", "1.5 hour timer, " + (phase === "up" ? "time’s up" : rnLeftText() + " left") + ". Open the rules-night game");
+  }
+  syncTiming();
+}
+function syncTiming() {
+  document.body.classList.toggle("timing", !$("#gtPill").hidden || !$("#rnPill").hidden);
+}
+
+/* ---------- Rules nights: logging a game ---------- */
+/* Simpler than the regular log: who played (and their decks), the winner or "went to time" (and who was out by then),
+   and where each player's point went. The game in progress is kept on this phone until it's saved. */
+const RN_DRAFT_KEY = "podLedger.rnDraft.v1";
+const RN_SEATS = 6;
+let rnDraft = null;
+function newRnDraft() {
+  return { id: newClientId(), editingId: null, event: rnEventNow(), playedOn: todayISO(), seats: [], winner: "", timeUp: false, out: [], votes: {}, minutes: "", notes: "" };
+}
+function loadRnDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(RN_DRAFT_KEY) || "null");
+    if (!d || typeof d !== "object" || !Array.isArray(d.seats)) return null;
+    const blank = newRnDraft();
+    return {
+      id: /^c[a-z0-9]{8,24}$/.test(d.id) ? d.id : blank.id, editingId: null,
+      event: typeof d.event === "string" && d.event ? tidy(d.event, 80) : blank.event,
+      playedOn: parseISO(d.playedOn) ? d.playedOn : blank.playedOn,
+      seats: d.seats.filter((x) => x && typeof x.player === "string" && tidy(x.player, 40)).slice(0, RN_SEATS)
+        .map((x) => ({ player: tidy(x.player, 40), deck: typeof x.deck === "string" ? x.deck.slice(0, 120) : "" })),
+      winner: typeof d.winner === "string" ? d.winner : "", timeUp: !!d.timeUp,
+      out: Array.isArray(d.out) ? d.out.filter((k) => typeof k === "string") : [],
+      votes: d.votes && typeof d.votes === "object" ? d.votes : {},
+      minutes: typeof d.minutes === "string" ? d.minutes : "", notes: typeof d.notes === "string" ? d.notes : "",
+    };
+  } catch (e) { return null; }
+}
+function saveRnDraft() {
+  if (!rnDraft || rnDraft.editingId) return;
+  try { localStorage.setItem(RN_DRAFT_KEY, JSON.stringify(rnDraft)); } catch (e) { /* storage blocked */ }
+}
+function clearRnDraft() {
+  try { localStorage.removeItem(RN_DRAFT_KEY); } catch (e) { /* storage blocked */ }
+}
+function rnDraftFromGame(g) {
+  const votes = {};
+  g.seats.forEach((x) => { if (x.vote) votes[norm(x.player)] = norm(x.vote); });
+  return {
+    id: g.id, editingId: g.id, event: g.event || rnEventNow(), playedOn: g.playedOn || todayISO(),
+    seats: g.seats.map((x) => ({ player: x.player, deck: x.deck })),
+    winner: g.winner != null ? norm(g.seats[g.winner].player) : "", timeUp: g.timeUp,
+    out: g.seats.filter((x) => x.out).map((x) => norm(x.player)), votes: votes,
+    minutes: g.minutes ? String(g.minutes) : "", notes: g.notes,
+  };
+}
+function openRnEdit(id) {
+  const g = state.rulesGames.find((x) => x.id === id);
+  if (!g) return;
+  rnDraft = rnDraftFromGame(g);
+  go("rnlog");
+}
+/* The game as the sheet takes it. */
+function rnGameFromDraft() {
+  const d = rnDraft;
+  const seats = d.seats.map((x) => {
+    const k = norm(x.player), out = d.timeUp && d.out.indexOf(k) >= 0;
+    const to = out ? null : d.seats.find((y) => norm(y.player) === d.votes[k] && norm(y.player) !== k);
+    return { player: x.player, deck: tidy(x.deck, 120), vote: to ? to.player : "", out: out };
+  });
+  const w = d.timeUp ? -1 : d.seats.findIndex((x) => norm(x.player) === d.winner);
+  return {
+    id: d.editingId || d.id, playedOn: d.playedOn, event: d.event, seats: seats, winner: w >= 0 ? w : null, timeUp: !!d.timeUp,
+    minutes: /^\d+$/.test(d.minutes) ? +d.minutes : null, notes: tidyNotes(d.notes, 600),
+  };
+}
+/* Everyone on the Players tab, then anyone else who has played a rules night. */
+function rnKnownPlayers() {
+  const names = rosterNames().slice();
+  state.rulesGames.forEach((g) => g.seats.forEach((x) => { if (!names.some((n) => norm(n) === norm(x.player))) names.push(x.player); }));
+  return names;
+}
+/* The deck a player last brought to this event, so it's filled in for them. */
+function rnLastDeck(name) {
+  const k = norm(name);
+  for (const g of state.rulesGames) {
+    if (!sameEvent(rnEventOf(g), rnDraft.event)) continue;
+    const x = g.seats.find((y) => norm(y.player) === k && y.deck);
+    if (x) return x.deck;
+  }
+  return "";
+}
+function rnAdd(name) {
+  const t = canonPlayer(name);
+  if (!t || rnDraft.seats.length >= RN_SEATS) return;
+  if (rnDraft.seats.some((x) => norm(x.player) === norm(t))) { toast(t + " is already in this game"); return; }
+  rnDraft.seats.push({ player: t, deck: rnLastDeck(t) });
+  rnChanged(true);
+}
+function rnRemove(i) {
+  const x = rnDraft.seats[i];
+  if (!x) return;
+  const k = norm(x.player);
+  rnDraft.seats.splice(i, 1);
+  if (rnDraft.winner === k) rnDraft.winner = "";
+  rnDraft.out = rnDraft.out.filter((y) => y !== k);
+  delete rnDraft.votes[k];
+  Object.keys(rnDraft.votes).forEach((v) => { if (rnDraft.votes[v] === k) delete rnDraft.votes[v]; });
+  rnChanged(true);
+}
+function rnChanged(seats) {
+  saveRnDraft();
+  if (seats) rnSeatsRender();
+  rnOutcomeRender();
+  rnTimerRender();
+}
+function rnBuild() {
+  if (!rnDraft) rnDraft = loadRnDraft() || newRnDraft();
+  $("#rn-date").value = rnDraft.playedOn;
+  $("#rn-mins").value = rnDraft.minutes;
+  $("#rn-notes").value = rnDraft.notes;
+  $("#rnErrors").hidden = true;
+  rnSeatsRender();
+  rnOutcomeRender();
+  rnChrome();
+  rnTimerRender();
+}
+function rnChrome() {
+  if (!rnDraft) return;
+  const editing = !!rnDraft.editingId;
+  $("#rnLogTitle").textContent = editing ? "Edit a rules-night game" : "Log a rules-night game";
+  $("#rnLogEvent").textContent = rnDraft.event;
+  $("#rnNotReady").hidden = state.phase !== "live" || state.rulesReady;
+  $("#rnTimer").hidden = editing;
+  $("#rnSave").textContent = saving ? "Saving…" : editing ? "Save changes" : "Save game";
+  $("#rnSave").disabled = saving;
+  $("#rnClear").textContent = editing ? "Cancel changes" : "Start over";
+  rnQuickRender();
+}
+/* The names to tap, drawn again only when they change (the players list can arrive after the form opens), so a name
+   being typed under "Someone else" isn't lost. */
+let rnQuickSig = "";
+function rnQuickRender() {
+  const d = rnDraft, seated = new Set(d.seats.map((x) => norm(x.player)));
+  const names = d.seats.length >= RN_SEATS ? null : rnKnownPlayers().filter((n) => !seated.has(norm(n)));
+  const sig = names ? names.join("\n") : "full";
+  if (sig === rnQuickSig && $("#rnQuick").firstChild) return;
+  rnQuickSig = sig;
+  const typed = $("#rnGuest") ? $("#rnGuest").value : "";
+  $("#rnQuick").innerHTML = !names ? '<span class="muted">That’s six, the most a game can have.</span>'
+    : '<span class="lab">Tap to add</span>' +
+      names.map((n) => '<button type="button" class="chip-btn" data-rn-add="' + esc(n) + '">' + ICON.plus + esc(n) + "</button>").join("") +
+      '<span class="rn-guest"><input class="in" id="rnGuest" placeholder="Someone else" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Someone else’s name" value="' + esc(typed) + '">' +
+      '<button type="button" class="btn btn-quiet" data-rn-add-guest>Add</button></span>';
+}
+function rnSeatsRender() {
+  const d = rnDraft;
+  rnQuickSig = "";
+  const guest = $("#rnGuest");
+  if (guest) guest.value = "";
+  rnQuickRender();
+  $("#rnSeats").innerHTML = d.seats.length ? d.seats.map((x, i) =>
+    '<div class="rn-seat"><div class="rn-seat-head"><b>' + esc(x.player) + "</b>" +
+      '<button type="button" class="icon-btn" data-rn-remove="' + i + '" aria-label="Take ' + esc(x.player) + ' out of this game">' + ICON.x + "</button></div>" +
+      '<input class="in" data-rn-deck="' + i + '" value="' + esc(x.deck) + '" placeholder="Their deck (commanders or a name)" maxlength="120" autocomplete="off" spellcheck="false" aria-label="' + esc(x.player) + '’s deck"></div>').join("")
+    : '<p class="muted rn-empty">Nobody yet. Tap the names above to add the players.</p>';
+}
+function rnPick(attrs, on, label, sub) {
+  return '<button type="button" class="rn-pick" ' + attrs + ' aria-pressed="' + on + '"><span class="rn-pick-main">' + label + "</span>" + (sub ? "<small>" + sub + "</small>" : "") + "</button>";
+}
+function rnOutcomeRender() {
+  const d = rnDraft, seats = d.seats;
+  const few = '<p class="muted rn-empty">Add the players first.</p>';
+  $("#rnEnd").innerHTML = seats.length < 2 ? few
+    : seats.map((x) => rnPick('data-rn-win="' + esc(norm(x.player)) + '"', !d.timeUp && d.winner === norm(x.player), ICON.trophy + esc(x.player) + " won")).join("") +
+      rnPick("data-rn-time", d.timeUp, ICON.hourglass + "Went to time");
+  $("#rnAlive").innerHTML = d.timeUp && seats.length >= 2
+    ? '<p class="hint">Who was still in when time ran out? Tap anyone who was already out: they don’t give a point.</p><div class="rn-picks">' +
+      seats.map((x) => { const k = norm(x.player), out = d.out.indexOf(k) >= 0; return rnPick('data-rn-out="' + esc(k) + '"', !out, esc(x.player), out ? "Out" : "Still in"); }).join("") + "</div>"
+    : "";
+  $("#rnVotes").innerHTML = seats.length < 2 ? few : seats.map((x) => {
+    const k = norm(x.player);
+    if (d.timeUp && d.out.indexOf(k) >= 0) return '<div class="rn-vote is-out"><span class="rn-vote-who"><b>' + esc(x.player) + "</b> was out when time ran out, so has no point to give</span></div>";
+    return '<div class="rn-vote"><span class="rn-vote-who"><b>' + esc(x.player) + "’s point</b> goes to</span><div class=\"rn-picks\">" +
+      seats.filter((y) => y !== x).map((y) => rnPick('data-rn-vote="' + esc(k) + '" data-rn-to="' + esc(norm(y.player)) + '"', d.votes[k] === norm(y.player), esc(y.player), esc(tidy(y.deck, 120)))).join("") +
+      "</div></div>";
+  }).join("");
+  if (seats.length < 2 || (!d.timeUp && !seats.some((x) => norm(x.player) === d.winner))) {
+    $("#rnPreview").innerHTML = "<p class=\"muted\">Pick how it ended and this game’s points show here.</p>";
+    return;
+  }
+  const g = rnGameFromDraft(), pts = rnScore(g);
+  const rows = g.seats.map((x, i) => ({ name: x.player, w: pts[i].win, v: pts[i].votes })).sort((a, b) => (b.w + b.v) - (a.w + a.v));
+  $("#rnPreview").innerHTML = "<h4>Points from this game</h4><ul class=\"rn-prev\">" + rows.map((r) => {
+    const n = r.w + r.v, why = [r.w ? "win" : "", r.v ? plural(r.v, "vote") : ""].filter(Boolean).join(" + ");
+    return "<li><b>" + esc(r.name) + "</b><span>" + n + " " + ptsWord(n) + "</span>" + (why ? "<small>" + why + "</small>" : "") + "</li>";
+  }).join("") + "</ul>";
+}
+function rnValidate() {
+  const d = rnDraft, errs = [];
+  if (d.seats.length < 2) errs.push("Add at least two players.");
+  else if (!d.timeUp && !d.seats.some((x) => norm(x.player) === d.winner)) errs.push("Pick who won, or Went to time.");
+  if (!parseISO(d.playedOn)) errs.push("Pick the date you played.");
+  if (d.minutes && !(/^\d+$/.test(d.minutes) && +d.minutes >= 1 && +d.minutes <= 1440)) errs.push("The length needs to be a number of minutes.");
+  return errs;
+}
+function rnShowErrors(errs) {
+  const box = $("#rnErrors");
+  box.hidden = !errs.length;
+  box.innerHTML = errs.length ? "<strong>" + (errs.length === 1 ? "One thing to fix" : "A few things to fix") + "</strong><ul>" + errs.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+  if (errs.length) box.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
+}
+async function saveRnGame(e) {
+  e.preventDefault();
+  if (saving || !rnDraft) return;
+  const d = rnDraft, editing = !!d.editingId;
+  if (!editing && !d.minutes && rnPhase() !== "idle" && rnElapsed() >= 3e4) {
+    d.minutes = String(Math.min(1440, Math.max(1, Math.round(rnElapsed() / 6e4))));
+    $("#rn-mins").value = d.minutes;
+  }
+  const errs = rnValidate();
+  rnShowErrors(errs);
+  if (errs.length) return;
+  const game = rnGameFromDraft();
+  const timed = !editing && rnPhase() !== "idle";
+  saving = true;
+  writeGen++;
+  rnChrome();
+  try {
+    const res = await backend.saveRules(game);
+    saving = false;
+    if (!editing) {
+      clearRnDraft();
+      if (timed) { rnTimer = blankRnTimer(); saveRnTimer(); }
+    }
+    rnDraft = null;
+    state.rnEvent = game.event;
+    applyLedger(res && res.ledger);
+    toast(editing ? "Game updated" : "Game saved, and the scores are updated");
+    go("rules");
+    $("#rnScores").scrollIntoView({ block: "start" });
+  } catch (err) {
+    saving = false;
+    rnChrome();
+    rnShowErrors([/did not understand/i.test(String((err && err.message) || err))
+      ? "The ledger’s spreadsheet needs a quick update before rules-night games can be saved. This game stays here, so it can be saved once that’s done."
+      : errorText(err, "Couldn’t save the game. Try again.")]);
+  }
+}
+function bindRnForm() {
+  const form = $("#rnForm");
+  form.addEventListener("submit", saveRnGame);
+  form.addEventListener("click", (e) => {
+    const t = e.target;
+    let el;
+    if ((el = t.closest("[data-rn-timer]"))) { rnTimerAction(el.dataset.rnTimer); return; }
+    if (!rnDraft) return;
+    if ((el = t.closest("[data-rn-add]"))) { rnAdd(el.dataset.rnAdd); return; }
+    if (t.closest("[data-rn-add-guest]")) {
+      const v = tidy($("#rnGuest").value, 40);
+      if (v) { rnAdd(v); const g = $("#rnGuest"); if (g) g.focus(); } else $("#rnGuest").focus();
+      return;
+    }
+    if ((el = t.closest("[data-rn-remove]"))) { rnRemove(+el.dataset.rnRemove); return; }
+    let again = "";
+    if ((el = t.closest("[data-rn-win]"))) {
+      rnDraft.timeUp = false;
+      rnDraft.winner = el.dataset.rnWin;
+      again = '[data-rn-win="' + el.dataset.rnWin + '"]';
+    } else if (t.closest("[data-rn-time]")) {
+      rnDraft.timeUp = true;
+      rnDraft.winner = "";
+      again = "[data-rn-time]";
+    } else if ((el = t.closest("[data-rn-out]"))) {
+      const k = el.dataset.rnOut, out = rnDraft.out.indexOf(k) >= 0;
+      rnDraft.out = out ? rnDraft.out.filter((y) => y !== k) : rnDraft.out.concat([k]);
+      again = '[data-rn-out="' + k + '"]';
+    } else if ((el = t.closest("[data-rn-vote]"))) {
+      const v = el.dataset.rnVote, to = el.dataset.rnTo;
+      if (rnDraft.votes[v] === to) delete rnDraft.votes[v]; else rnDraft.votes[v] = to;
+      again = '[data-rn-vote="' + v + '"][data-rn-to="' + to + '"]';
+    } else if (t.closest("#rnClear")) {
+      if (rnDraft.editingId) { rnDraft = null; go("rules"); return; }
+      if ((rnDraft.seats.length || rnDraft.notes) && !window.confirm("Clear this game and start again? The timer keeps going.")) return;
+      rnDraft = newRnDraft();
+      clearRnDraft();
+      rnBuild();
+      return;
+    } else return;
+    rnChanged();
+    // The buttons are drawn again, so keep the one just tapped focused.
+    const back = again && $("#rnForm " + again.replace(/="([^"]*)"/g, (m, v) => '="' + v.replace(/["\\]/g, "\\$&") + '"'));
+    if (back) back.focus({ preventScroll: true });
+  });
+  form.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!rnDraft) return;
+    if (t.dataset.rnDeck != null) {
+      const x = rnDraft.seats[+t.dataset.rnDeck];
+      if (x) { x.deck = t.value.slice(0, 120); saveRnDraft(); rnOutcomeRender(); }
+      return;
+    }
+    if (t.id === "rn-date") rnDraft.playedOn = t.value;
+    else if (t.id === "rn-mins") { const v = t.value.replace(/\D/g, "").slice(0, 4); if (v !== t.value) t.value = v; rnDraft.minutes = v; }
+    else if (t.id === "rn-notes") rnDraft.notes = t.value.slice(0, 600);
+    else return;
+    saveRnDraft();
+  });
+  // Enter adds the name typed under "Someone else", and otherwise moves on rather than sending the form.
+  form.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if (e.key !== "Enter" || t.tagName !== "INPUT") return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (t.id === "rnGuest") {
+      const v = tidy(t.value, 40);
+      if (v && rnDraft) { rnAdd(v); const g = $("#rnGuest"); if (g) g.focus(); }
+      return;
+    }
+    const fields = $$("#rnForm .in").filter((el) => !el.disabled && el.offsetParent !== null);
+    const k = fields.indexOf(t);
+    if (k >= 0 && fields[k + 1]) fields[k + 1].focus(); else t.blur();
+  });
+  $("#rnEventSel").addEventListener("change", (e) => { state.rnEvent = e.target.value; renderRules(); });
+  document.addEventListener("visibilitychange", rnWakeSync);
 }
 
 /* ---------- the log form ---------- */
@@ -6923,6 +7676,8 @@ function applyLedger(ledger, fromCache) {
       host: t && typeof t.host === "string" ? tidy(t.host, 40) : "",
     })).filter((t) => t.players.length),
   } : null;
+  state.rulesReady = !!(ledger && Array.isArray(ledger.rulesGames));
+  state.rulesGames = state.rulesReady ? ledger.rulesGames.map(normaliseRulesGame).filter(Boolean).sort(byNewest) : [];
   state.phase = "live";
   state.loadError = "";
   state.refreshError = false;
@@ -6965,6 +7720,10 @@ function bindEvents() {
       toggleStar(star.dataset.star);
       return;
     }
+    const rnEdit = t.closest("[data-rn-edit]");
+    if (rnEdit) { openRnEdit(rnEdit.dataset.rnEdit); return; }
+    const rnDel = t.closest("[data-rn-del]");
+    if (rnDel) { deleteRnGame(rnDel.dataset.rnDel); return; }
     const rnJump = t.closest("[data-rn-jump]");
     if (rnJump) { const el = $("#" + rnJump.dataset.rnJump); if (el) el.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); return; }
     const nfm = t.closest("[data-nfm]");
@@ -7242,6 +8001,7 @@ function bindEvents() {
     go(prevView && prevView !== "log" ? prevView : "standings");
   });
 
+  bindRnForm();
   const form = $("#logForm");
   form.addEventListener("submit", saveGame);
 
@@ -7450,6 +8210,7 @@ function start() {
     setTimeout(checkForUpdate, 4000);
   }
   if (fromHash === "log") openLog();
+  if (state.view === "rnlog") go("rnlog");
   setUpOffline();
   if (!newsSeen()) setTimeout(openNews, 350);
 }

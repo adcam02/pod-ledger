@@ -33,7 +33,7 @@ Every game is stored as one row in a Google Sheet that you own, so nobody else n
 | `src/site/` | The app icons, the web app manifest, `sw.js` (keeps the page on phones so it opens without signal) and `rules-budget.webp` (the budget explainer on Rules nights), copied into `docs/` by the build |
 | `src/icons/` | Versions of the icon for iPhones and Android; `sh tools/icons.sh` turns them into the PNGs in `src/site/` |
 | `docs/` | The published site (built; don't edit by hand) |
-| `apps-script/Code.gs` | The server: reads and writes the "Games" tab, stores photos, answers the page's requests |
+| `apps-script/Code.gs` | The server: reads and writes the "Games" tab (and the "Rules nights" tab), stores photos, answers the page's requests |
 | `apps-script/Index.html` | The moved page (built from `src/moved.html`) |
 | `apps-script/appsscript.json` | The Apps Script manifest: time zone, web app settings, the Drive service and the two permissions the script asks for |
 | `tools/commanders.py` | `python3 tools/commanders.py` rebuilds `src/commanders.tsv`; add `--check` to print the tags for some well-known commanders |
@@ -75,7 +75,9 @@ If a new server version misbehaves, go back to **Manage deployments**, edit the 
 previous version number. The site needs version 14 or later, since older versions can't answer its requests;
 version 13 is the last one that served the whole app from the old link. Version 15 keeps the id the page gives a
 new game (`CLIENT_ID` in `Code.gs`), so a game sent twice updates one row; with version 14 the page still works but
-a resent game could be logged twice.
+a resent game could be logged twice. The first version deployed after 30 November 2026 adds rules-night games
+(`saveRulesGame`, `deleteRulesGame`, `restoreRulesGame` and `rulesGames` in the ledger); with an older one the Rules
+nights tab still shows the rules and the 1.5 hour timer works, but the page says games can't be saved yet.
 
 ## Setting it up from scratch
 
@@ -144,7 +146,23 @@ web apps. Use a personal Google account instead.
   the Scryfall searches it suggests) and **Some ideas** (pairs of cards, pictures from Scryfall). It's all written out
   by hand in `#view-rules` in the template, so for each new event change the date (the calendar box, the
   `data-rn-countdown` date, the line under the box's title and the theme's subtitle), the theme and the ideas
-  (`data-rn-card` takes a card's exact Scryfall name), and add it to What's new. Nothing is stored in the sheet.
+  (`data-rn-card` takes a card's exact Scryfall name), and add it to What's new. The event's name is `data-rn-event` on
+  `#view-rules`: new games are scored under it, so changing it starts the scores afresh (older events stay in the
+  Scores panel's Event list).
+- **Rules-night scoring:** added on 30 November 2026. Rules-night games are kept apart from the regular ones, in the
+  sheet's "Rules nights" tab (made the first time one is saved; one row per game with the event, date, winner or "Went
+  to time", minutes, notes and, for up to six players, their deck, who they gave their point to and whether they were
+  out when time ran out), so they never touch the standings or stats. The **Scores** panel totals each event: 1 point
+  for a win (none if the game went to time) and 1 for each player who picked your deck as their favourite, with
+  players who were out at time giving no point; ties share a place. It also names the crowd favourite (most votes)
+  and lists the games, each with Edit and Delete (with Undo). **Log a game** opens a simpler form (`#view-rnlog`):
+  tap the players in (decks are filled in from their last game at the event), pick the winner or Went to time (and
+  who was out by then), pick each player's favourite deck, and the points for that game show before saving. The game
+  in progress is kept on the phone (`podLedger.rnDraft.v1`) until it's saved. At the top is the **1.5 hour timer**, a
+  countdown kept like the game timer (`podLedger.rnTimer.v1`, so it survives the phone sleeping or the page being
+  closed); while it runs it keeps the screen awake where the phone allows, a pill shows it on every other page, and
+  at zero it beeps (once a tap has started it, and not on silent), buzzes where the phone can, and offers "Mark it as
+  went to time". Saving a timed game fills in the length and resets the timer.
 - **Discover:** taken out on 27 September 2026 and brought back on 20 October 2026 at Adam's request. Four panels:
   **Random commander** rolls any commander that can lead a deck, filtered by colours (with "Exactly these colours"),
   theme and popularity, and shows the whole card with a "Rolled before" row; the **Commander quiz** asks six questions
