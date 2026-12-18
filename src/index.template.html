@@ -2084,10 +2084,6 @@ select.in.first-pick { max-width: 20rem; }
           <label class="field"><span>Length in minutes</span><input class="in" id="f-mins" inputmode="numeric" maxlength="4" placeholder="e.g. 90"><span class="gt-mins-note" id="minsNote" hidden></span></label>
         </div>
         <label class="field"><span>Game summary</span><textarea class="in" id="f-notes" rows="4" maxlength="1200" placeholder="The story of the game. It shows on the game card as flavour text."></textarea></label>
-        <div class="field">
-          <span class="lab" id="photo-label">Board photo</span>
-          <div class="photo-pick" id="photoPick" aria-labelledby="photo-label"></div>
-        </div>
       </fieldset>
 
       <div class="form-errors" id="formErrors" role="alert" hidden></div>
@@ -7219,7 +7215,7 @@ const photoView = (id, width) => "https://drive.google.com/thumbnail?id=" + enco
 const photoLink = (id) => "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view";
 function renderPhotoPick() {
   const box = $("#photoPick");
-  if (!draft) return;
+  if (!draft || !box) return;
   const input = '<input type="file" accept="image/*" id="photoInput" class="sr" tabindex="-1">';
   if (draft.photoData || (draft.photoId && !draft.photoRemoved)) {
     const src = draft.photoData || photoView(draft.photoId, 800);
