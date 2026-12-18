@@ -2032,11 +2032,6 @@ select.in.first-pick { max-width: 20rem; }
         <div class="gt-actions" id="gtActions"></div>
       </section>
 
-      <div class="field-row">
-        <label class="field"><span>Date played</span><input class="in" type="date" id="f-date" required></label>
-        <label class="field"><span>Ended on turn</span><input class="in" id="f-turn" inputmode="numeric" maxlength="2" placeholder="e.g. 9"></label>
-      </div>
-
       <fieldset class="block">
         <legend>Who played</legend>
         <p class="hint">One row per player. Pick “Someone else…” for a guest, and tap the trophy for the winner.</p>
@@ -2058,6 +2053,11 @@ select.in.first-pick { max-width: 20rem; }
           <div class="mull-rows" id="mullRows" role="group" aria-labelledby="mull-label"></div>
         </div>
       </fieldset>
+
+      <div class="field-row">
+        <label class="field"><span>Date played</span><input class="in" type="date" id="f-date" required></label>
+        <label class="field"><span>Ended on turn</span><input class="in" id="f-turn" inputmode="numeric" maxlength="2" placeholder="e.g. 9"></label>
+      </div>
 
       <fieldset class="block">
         <legend>How it ended</legend>
@@ -6173,7 +6173,7 @@ function closeNews() {
 /* The build stamps the page and writes the same stamp to version.json next to it. When the app comes back to the front
    (at most every ten minutes) it checks that file, and if the site has moved on, a banner offers to reload. Otherwise a
    phone that keeps the app open for days, or resumes it from the home screen, could go on showing the old page. */
-const BUILD = "04addb6b06";
+const BUILD = "17ab6ba3ca";
 let updateReady = false;
 let versionCheckedAt = 0;
 function checkForUpdate() {
